@@ -2,12 +2,14 @@ import logging
 import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from .config import settings
+from .countries import help_lines
 from .db import migrate
+from .legal import training_default
 from .routes import appointments, assessments, care, me, trends
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
@@ -66,7 +68,9 @@ def health():
 
 
 @app.get("/api/region")
-def region(request: Request):
-    """Best guess of the visitor's country, used only to preselect it at sign-up."""
-    country = request.headers.get("x-vercel-ip-country", "")
-    return {"country": country if len(country) == 2 and country.isalpha() else None}
+def region(request: Request, country: str = Query("", pattern="^([A-Z]{2})?$")):
+    """Help numbers and defaults for a country. With none given, guesses the visitor's. Needs no sign-in."""
+    country = country or request.headers.get("x-vercel-ip-country", "").upper()
+    if not (len(country) == 2 and country.isalpha()):
+        country = None
+    return {"country": country, "help": help_lines(country), "training_default": bool(country) and training_default(country)}

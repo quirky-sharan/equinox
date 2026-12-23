@@ -41,6 +41,10 @@ def onboard(body: Onboarding, user: User = Depends(current_user), db: Session = 
 @router.patch("")
 def update(body: MeUpdate, user: User = Depends(consented_user), db: Session = Depends(get_db)):
     changes = body.model_dump(exclude_unset=True, exclude_none=True)
+    # Moving to a country where training must be opted into resets a choice that was only on by default.
+    if (changes.get("country") and not legal.training_default(changes["country"])
+            and legal.training_default(user.country) and "training_opt_in" not in changes):
+        changes["training_opt_in"] = False
     if "training_opt_in" in changes and changes["training_opt_in"] != user.training_opt_in:
         legal.record(db, user, {"training": changes["training_opt_in"]})
         if not changes["training_opt_in"]:  # turning it off also withdraws past assessments

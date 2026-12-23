@@ -32,8 +32,9 @@ _EMERGENCIES: list[tuple[str, list[str]]] = [
         r"(bleed|blood).{0,30}(won'?t stop|not stopping|heavily|a lot|everywhere|pouring|gushing)|(vomit|cough|throw)\w*.{0,15}(up )?blood|"
         r"khoon ki ulti|black (tarry )?(stool|poop)|vomito sangre"]),
     ("Possible severe allergic reaction", [
-        r"(throat|tongue|face|lips?).{0,20}(swell|swollen|clos)|anaphyla", 
-        r"allerg|ate|eat|sting|stung|bee|nut|breath|medicine|tablet|swallow|hives|closing|anaphyla|sudden"]),
+        r"(throat|tongue|face|lips?).{0,20}(swell|swollen|clos)|(swell|swollen).{0,20}(throat|tongue|face|lips?)|anaphyla",
+        r"allerg|\bate\b|\beat|sting|stung|\bbee|\bnuts?\b|peanut|breath|medicine|tablet|(can'?t|cannot|unable to) swallow|hives|rash|"
+        r"itch|clos(ing|ed)|anaphyla|sudden|tongue|lips?|now\b"]),
     ("Loss of consciousness or seizure", [
         r"unconscious|passed out|blacked out|won'?t wake|not (waking|responding)|unresponsive|seizure|convuls|behosh|desmay"]),
     ("Possible poisoning or overdose", [

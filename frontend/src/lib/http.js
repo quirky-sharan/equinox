@@ -1,0 +1,29 @@
+export class ApiError extends Error {
+  constructor(message, status, code) {
+    super(message)
+    this.status = status
+    this.code = code
+  }
+}
+
+/** Calls our own API without signing in. Kept apart from Firebase so public pages stay light. */
+export async function publicApi(path, { method = 'GET', body, headers = {} } = {}) {
+  let response
+  try {
+    response = await fetch(`/api${path}`, {
+      method,
+      headers: body ? { ...headers, 'Content-Type': 'application/json' } : headers,
+      body: body && JSON.stringify(body),
+      signal: AbortSignal.timeout(65_000),
+    })
+  } catch {
+    throw new ApiError(
+      navigator.onLine ? "We couldn't reach Pulse. Please try again." : 'You seem to be offline.', 0)
+  }
+  if (response.status === 204) return null
+  const data = await response.json().catch(() => null)
+  if (response.ok) return data
+  const detail = data?.detail
+  throw new ApiError(detail?.message || (typeof detail === 'string' ? detail : 'Something went wrong. Please try again.'),
+    response.status, detail?.code)
+}

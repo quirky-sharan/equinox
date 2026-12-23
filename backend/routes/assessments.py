@@ -101,7 +101,7 @@ def answer(assessment_id: str, body: Answer, user: User = Depends(consented_user
         raise HTTPException(503, _BUSY)
 
     if turn.emergency and not assessment.red_flags:
-        new_flags = ["What you describe could need urgent care"]
+        new_flags = ["Possible emergency, noticed by the AI"]
         assessment.red_flags = new_flags
     assessment.search_terms = list(dict.fromkeys([*turn.search_terms, *assessment.search_terms]))[:16]
     assessment.ready, assessment.language = turn.ready, turn.language

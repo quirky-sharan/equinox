@@ -1,20 +1,26 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import App from "./App.jsx";
-import "./index.css";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import '@fontsource-variable/instrument-sans/wght.css'
+import '@fontsource/instrument-serif/latin-400-italic.css'
+import './styles/base.css'
+import './styles/app.css'
+import App from './App'
 
-const queryClient = new QueryClient({
-  defaultOptions: { queries: { retry: 1, staleTime: 30000 } },
-});
+const queries = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      retry: (count, error) => count < 2 && (!error.status || error.status >= 500) && error.status !== 503,
+    },
+  },
+})
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <QueryClientProvider client={queries}>
+      <BrowserRouter><App /></BrowserRouter>
     </QueryClientProvider>
-  </React.StrictMode>
-);
+  </StrictMode>,
+)

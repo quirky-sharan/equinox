@@ -208,6 +208,18 @@ def test_turning_training_off_withdraws_past_data(person, ai):
         assert db.query(Assessment).filter_by(training_ok=True).count() == 0
 
 
+def test_moving_to_europe_turns_training_off(person, ai):
+    assert person.patch("/me", json={"country": "US"}).json()["training_opt_in"] is True
+    assert person.patch("/me", json={"country": "DE"}).json()["training_opt_in"] is False
+
+
+def test_region_is_public(_app):
+    got = _app.get("/api/region?country=DE").json()
+    assert got["help"]["emergency"] == "112" and got["training_default"] is False
+    assert _app.get("/api/region").json() == {**_app.get("/api/region").json(), "country": None, "training_default": False}
+    assert _app.get("/api/region?country=<script>").status_code == 422
+
+
 def test_export_and_delete_account(person, ai):
     complete(person)
     data = person.get("/me/export").json()

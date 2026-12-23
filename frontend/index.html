@@ -2,47 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pulse: talk through your symptoms, calmly</title>
+    <meta name="description" content="Describe how you feel in your own words and language. Pulse asks careful questions, explains what to look out for, and prepares a clear page for your doctor. For information, not diagnosis." />
+    <meta name="theme-color" content="#f6f3ec" />
+    <meta property="og:title" content="Pulse: talk through your symptoms, calmly" />
+    <meta property="og:description" content="Careful questions, plain answers with sources, and a page to take to your doctor." />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Pulse — Intelligent Symptom Analysis & Risk Assessment Platform. AI-powered clinical interview engine." />
-    <title>Pulse — Intelligent Health Assessment</title>
-    <!-- Preload critical fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" />
-    <style>
-      /* Inline critical CSS for instant splash screen */
-      body { margin: 0; background: #050507; }
-      #root-loader {
-        position: fixed; inset: 0; z-index: 99998;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 1.5rem; background: #050507;
-      }
-      .rl-icon {
-        width: 60px; height: 60px;
-        border: 1px solid rgba(14, 165, 233, 0.3);
-        border-top-color: #0ea5e9;
-        border-radius: 50%;
-        animation: rl-spin 1.5s linear infinite;
-      }
-      .rl-text {
-        font-family: -apple-system, sans-serif;
-        font-size: 0.75rem; color: #52525b;
-        letter-spacing: 0.1em; text-transform: uppercase;
-      }
-      @keyframes rl-spin {
-        to { transform: rotate(360deg); }
-      }
-    </style>
+    <script src="/theme.js"></script>
   </head>
   <body>
-    <div id="root">
-      <!-- Shown instantly while JS bundles download -->
-      <div id="root-loader">
-        <div class="rl-icon"></div>
-        <div class="rl-text">Loading Pulse…</div>
-      </div>
-    </div>
+    <div id="root"></div>
+    <noscript>Pulse needs JavaScript. If this is an emergency, call your local emergency number (112 in most countries).</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

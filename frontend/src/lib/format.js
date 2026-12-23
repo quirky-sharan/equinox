@@ -1,0 +1,12 @@
+export const day = (iso) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
+export const when = (iso) => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
+export const distance = (m) => (m == null ? '' : m < 950 ? `${Math.round(m / 50) * 50} m` : `${(m / 1000).toFixed(1)} km`)
+export const tel = (number) => `tel:${String(number).replace(/[^\d+]/g, '')}`
+
+export const URGENCY = {
+  self_care: { label: 'Fine to manage at home', short: 'Home care' },
+  routine: { label: 'Book a routine visit', short: 'Routine visit' },
+  soon: { label: 'See a doctor in 2 to 3 days', short: 'See a doctor soon' },
+  urgent: { label: 'Get care today', short: 'Care today' },
+  emergency: { label: 'Get emergency help now', short: 'Emergency' },
+}

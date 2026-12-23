@@ -16,6 +16,8 @@ EMERGENCY = [
     "the bleeding won't stop",
     "I've been vomiting blood since morning",
     "my throat is swelling up after eating peanuts",
+    "my lips and throat are swelling now",
+    "sudden swelling of my tongue",
     "she passed out and won't wake up",
     "he had a seizure",
     "I took too many paracetamol tablets",
@@ -39,6 +41,9 @@ NOT_EMERGENCY = [
     "I'm pregnant and have back ache",
     "stomach ache after dinner",
     "my nose bled for a minute",
+    "my throat is swollen and sore, it hurts to swallow",
+    "No swelling of the face, no trouble breathing, I had eczema as a child",
+    "my ankle is swollen after a long walk",
     "I have a fever but no stiff neck",
 ]
 CRISIS = [
