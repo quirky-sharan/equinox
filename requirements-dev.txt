@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=9
+defusedxml>=0.7
+pgserver>=0.1.4

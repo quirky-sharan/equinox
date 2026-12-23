@@ -1,47 +1,72 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from .database import engine, Base
-from .models import user, session, memory, feedback, training  # noqa: F401 - ensure models are registered
-from .routes.auth import router as auth_router
-from .routes.session import router as session_router
-from .routes.memory import router as memory_router
-from .routes.feedback import router as feedback_router
-from .routes.admin import router as admin_router
-from .routes.appointments import router as appointments_router
-from .config import settings
+import logging
+import uuid
+from contextlib import asynccontextmanager
 
-# Create all tables
-Base.metadata.create_all(bind=engine)
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from .config import settings
+from .db import migrate
+from .routes import appointments, assessments, care, me, trends
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)  # its request lines would include API keys in URLs
+log = logging.getLogger("pulse")
+
+MAX_BODY = 64 * 1024
+MAX_WEBHOOK_BODY = 2 * 1024 * 1024
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    settings.check()
+    migrate()
+    yield
+
 
 app = FastAPI(
-    title="Pulse API",
-    description="Intelligent Symptom Analysis & Risk Assessment Platform",
-    version="1.0.0",
+    title="Pulse API", version="1.0.0", lifespan=lifespan,
+    docs_url=None if settings.is_production else "/api/docs",
+    openapi_url=None if settings.is_production else "/api/openapi.json", redoc_url=None,
 )
+for module in (me, assessments, appointments, care, trends):
+    app.include_router(module.router, prefix="/api")
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173", 
-        "http://127.0.0.1:5173", 
-        "https://pulse-api.vercel.app"
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
-app.include_router(auth_router, prefix="/api")
-app.include_router(session_router, prefix="/api")
-app.include_router(memory_router, prefix="/api")
-app.include_router(feedback_router, prefix="/api")
-app.include_router(admin_router, prefix="/api")
-app.include_router(appointments_router, prefix="/api")
+@app.middleware("http")
+async def guard(request: Request, call_next):
+    limit = MAX_WEBHOOK_BODY if request.url.path == "/api/appointments/webhook" else MAX_BODY
+    length = request.headers.get("content-length", "0")
+    if not length.isdigit() or int(length) > limit:
+        return JSONResponse({"detail": "That request is too large."}, 413)
+    try:
+        response = await call_next(request)
+    except Exception:
+        reference = uuid.uuid4().hex[:8]
+        log.exception("unhandled error %s on %s", reference, request.url.path)
+        response = JSONResponse({"detail": f"Something went wrong on our side. Reference: {reference}"}, 500)
+    # Health data must never sit in a browser or proxy cache.
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
 
-@app.get("/")
-def root():
-    return {"status": "Pulse API running", "version": "1.0.0"}
 
-@app.get("/health")
+@app.exception_handler(RequestValidationError)
+async def invalid(_: Request, error: RequestValidationError):
+    """Say which field is wrong without echoing back what was sent."""
+    first = error.errors()[0]
+    field = " ".join(str(part) for part in first["loc"][1:]).replace("_", " ")
+    return JSONResponse({"detail": f"{field}: {first['msg'].removeprefix('Value error, ')}".strip(": ")}, 422)
+
+
+@app.get("/api/health")
 def health():
-    return {"status": "healthy"}
+    return {"status": "ok"}
+
+
+@app.get("/api/region")
+def region(request: Request):
+    """Best guess of the visitor's country, used only to preselect it at sign-up."""
+    country = request.headers.get("x-vercel-ip-country", "")
+    return {"country": country if len(country) == 2 and country.isalpha() else None}
