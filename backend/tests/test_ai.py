@@ -53,6 +53,11 @@ def test_library_understands_everyday_words():
     assert index().search("qwertyuiop") == []
 
 
+@pytest.fixture(autouse=True)
+def rested():
+    llm._resting.clear()
+
+
 def reply(content, status=200, **headers):
     return httpx.Response(status, headers=headers, request=httpx.Request("POST", "https://x"),
                           json={"choices": [{"message": {"content": content}}]})
@@ -76,6 +81,59 @@ def test_bad_output_is_never_passed_on(monkeypatch):
     monkeypatch.setattr(httpx, "post", lambda *a, **k: reply('{"confirmed": "maybe"}'))
     with pytest.raises(llm.ModelsUnavailable):
         llm.ask([], engine.CallOutcome)
+
+
+@pytest.fixture
+def cloudflare(monkeypatch):
+    monkeypatch.setattr(llm.settings, "CLOUDFLARE_ACCOUNT_ID", "acc")
+    monkeypatch.setattr(llm.settings, "CLOUDFLARE_API_TOKEN", "token")
+
+
+@pytest.mark.parametrize("failure", [429, 500, 401, 404, 400, "timeout", "offline"])
+def test_a_second_company_answers_when_the_first_is_down(monkeypatch, cloudflare, failure):
+    def post(url, headers, **_):
+        if "groq" in url:
+            if failure == "timeout":
+                raise httpx.ReadTimeout("slow")
+            if failure == "offline":
+                raise httpx.ConnectError("down")
+            return reply("", failure)
+        assert url == "https://api.cloudflare.com/client/v4/accounts/acc/ai/v1/chat/completions"
+        assert headers["Authorization"] == "Bearer token"  # each company only ever sees its own key
+        return reply(GOOD)
+    monkeypatch.setattr(httpx, "post", post)
+    assert llm.ask([], engine.CallOutcome).confirmed
+
+
+def test_a_model_out_of_quota_is_not_asked_first_again(monkeypatch):
+    seen = []
+
+    def post(url, json, **_):
+        seen.append(json["model"])
+        return reply("", 429, **{"retry-after": "3600"}) if "qwen" in json["model"] else reply(GOOD)
+    monkeypatch.setattr(httpx, "post", post)
+    llm.ask([], engine.CallOutcome)
+    llm.ask([], engine.CallOutcome)
+    assert [("qwen" in name) for name in seen] == [True, False, False]
+
+
+def test_gives_up_before_the_server_would_cut_the_request(monkeypatch, cloudflare):
+    clock = [0.0]
+
+    def post(*_, timeout, **__):
+        clock[0] += timeout
+        raise httpx.ReadTimeout("slow")
+    monkeypatch.setattr(llm.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(httpx, "post", post)
+    with pytest.raises(llm.ModelsUnavailable):
+        llm.ask([], engine.CallOutcome)
+    assert clock[0] <= 55
+
+
+@pytest.mark.parametrize("content", ["```json\n" + GOOD + "\n```", "Here you go: " + GOOD, json.loads(GOOD)])
+def test_reads_answers_that_come_wrapped(monkeypatch, content):
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: reply(content))
+    assert llm.ask([], engine.CallOutcome).confirmed
 
 
 def test_schema_is_strict_enough_for_the_provider():

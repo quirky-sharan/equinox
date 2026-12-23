@@ -30,7 +30,10 @@ class Settings(BaseSettings):
     FIREBASE_AUTH_EMULATOR_HOST: str = ""  # local testing only
 
     GROQ_API_KEY: str = ""
-    # Optional second provider, used when Groq's free quota runs out (any OpenAI-compatible API)
+    # Optional backups for when Groq's free quota runs out. Cloudflare is free and does not train on prompts.
+    CLOUDFLARE_ACCOUNT_ID: str = ""
+    CLOUDFLARE_API_TOKEN: str = ""
+    # Any other OpenAI-compatible provider; several model names can be separated by commas.
     FALLBACK_LLM_URL: str = ""
     FALLBACK_LLM_KEY: str = ""
     FALLBACK_LLM_MODEL: str = ""

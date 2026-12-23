@@ -10,6 +10,7 @@ flowchart LR
   R -->|otherwise| E[Interview and summary]
   E --> K[(MedlinePlus topics, in the app)]
   E --> G[Groq models]
+  E -.->|if Groq is busy| CF[Cloudflare models]
   A --> D[(Neon Postgres)]
   A --> M[Geoapify]
   A --> C[Vapi: AI booking calls]
@@ -24,7 +25,8 @@ flowchart LR
 | Neon Postgres | Free, does not expire, and its pooled address suits short-lived functions. |
 | Firebase for sign-in | We never store passwords. The API checks the signature of every token itself. |
 | Topics file with keyword search (BM25) | Replaces a vector database and a 400 MB model. Loads in under half a second, needs no server. The interview turns any language into English medical terms first, which is what makes simple search work. |
-| Several Groq models in a chain | Each has its own free quota. If one is busy the next answers. A second provider can be added with three settings. |
+| A chain of AI models from two companies | Three Groq models, then three on Cloudflare once its key is added. Each Groq model has its own free quota. A busy, slow or broken model is skipped and rested for a while, and the whole chain gives up before the server's time limit so nobody waits on a dead page. |
+| No Google Gemini or similar free tiers | Their free plans may use what people type to train models. Cloudflare states that it does not. |
 
 ## One answer, step by step
 

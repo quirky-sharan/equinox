@@ -46,7 +46,7 @@ export default function Care() {
       <div className="stack">
         <div className="row">
           <button className="btn" onClick={locate} disabled={locating}><LocateFixed size={19} aria-hidden /> {locating ? 'Finding you…' : 'Use my location'}</button>
-          <form className="box" style={{ flex: '1 1 17rem', maxWidth: '26rem' }} onSubmit={(e) => { e.preventDefault(); if (query.trim().length > 1) setAsked(query.trim()) }}>
+          <form className="box" style={{ flex: '1 1 16rem', minWidth: 0, maxWidth: '26rem' }} onSubmit={(e) => { e.preventDefault(); if (query.trim().length > 1) setAsked(query.trim()) }}>
             <input aria-label="Town or area" placeholder="or type a town or area" value={query} maxLength={100} onChange={(e) => setQuery(e.target.value)}
               style={{ flex: 1, minWidth: 0, border: 0, background: 'none', outline: 'none', paddingInline: '.9rem' }} />
             <button className="btn quiet" style={{ minHeight: '2.6rem' }}>Search</button>

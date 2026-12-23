@@ -6,4 +6,3 @@ const CODES = ('AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO B
   'VN YE ZM ZW').split(' ')
 const names = new Intl.DisplayNames(['en'], { type: 'region' })
 export const COUNTRIES = CODES.map((code) => ({ code, name: names.of(code) })).sort((a, b) => a.name.localeCompare(b.name))
-export const countryName = (code) => (code ? names.of(code) : '')

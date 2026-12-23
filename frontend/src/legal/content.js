@@ -114,7 +114,7 @@ export const PRIVACY = {
     ['Who processes data for us', [[
       'Google Firebase: sign-in.',
       'Vercel: hosting. Neon: database.',
-      'Groq: runs the AI models. It receives your answers and the relevant parts of your profile (age, sex, country, conditions, medicines and similar), but not your name or email. A similar AI provider may step in when Groq is unavailable.',
+      'Groq: runs the AI models. It receives your answers and the relevant parts of your profile (age, sex, country, conditions, medicines and similar), but not your name or email. Cloudflare, or a similar AI provider, may step in with the same information when Groq is busy or unavailable.',
       'Geoapify: finds places near you. OpenStreetMap: map images, which means it sees your IP address and the area you view.',
       'Vapi and its phone, voice and AI suppliers: only if you use AI booking calls.',
       'Your browser’s maker: if you use the microphone or read-aloud buttons, your browser may send speech to its own service, such as Google or Apple.',
@@ -134,9 +134,38 @@ export const PRIVACY = {
       'Pulse does not make automated decisions with legal effects about you.',
     ]],
     ['Cookies', [
-      'We use no advertising or analytics cookies. Pulse keeps only what it needs in your browser: your sign-in, your theme and your voice setting.',
+      'We use no advertising or analytics cookies. Pulse keeps essentials such as your sign-in in your browser, and remembers your theme and voice settings between visits only if you allow it. The Cookie policy lists everything.',
     ]],
     ['Children', ['Pulse is for people aged 18 or over. If you think a child has used it, write to us and we will delete the account.']],
     ['Changes', ['If we change this policy in an important way, we will show it to you and ask again before you continue.']],
+  ],
+}
+
+export const COOKIES = {
+  title: 'Cookie policy',
+  lead: 'What Pulse keeps in your browser, what it is for, and how to change it.',
+  sections: [
+    ['In short', [[
+      'No advertising, no analytics, no tracking across websites.',
+      'Pulse mostly uses your browser’s own storage, which works like cookies but is not sent with every request.',
+      'You choose whether your preferences are remembered. Everything works either way.',
+    ]]],
+    ['Essential, always on', ['Pulse cannot work without these, so they do not need your permission:', [
+      'Your sign-in, kept by Google Firebase until you sign out.',
+      'A yes or no saying that you are signed in, so the home page shows the right button.',
+      'Your cookie choice, so we don’t ask again.',
+      'The first sentence you type on the home page. It stays in that tab only until your check starts.',
+    ]]],
+    ['Preferences, only if you agree', ['Without your permission these are forgotten when you close the tab:', [
+      'Light or dark theme.',
+      'Whether Pulse reads its questions aloud.',
+    ]]],
+    ['Other companies', [[
+      'Google may set its own cookies in the window that opens when you choose "Continue with Google". Its own policy covers those.',
+      'Vercel, our host, and OpenStreetMap, which supplies the maps, see your IP address as any website does. We do not ask them to track you.',
+    ]]],
+    ['Changing your mind', [
+      'Use the switch at the top of this page at any time. You can also clear everything in your browser’s settings, which signs you out of Pulse.',
+    ]],
   ],
 }

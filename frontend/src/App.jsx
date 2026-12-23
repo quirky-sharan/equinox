@@ -1,5 +1,6 @@
 import { Component, Suspense, lazy, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { CookieNotice } from './components/Cookies'
 import { Loading } from './components/ui'
 
 const Landing = lazy(() => import('./pages/Landing'))
@@ -45,34 +46,36 @@ function ScrollToTop() {
 export default function App() {
   return (
     <Boundary>
-        <ScrollToTop />
-        <Suspense fallback={<Loading full />}>
-          <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/terms" element={<Legal doc="terms" />} />
-            <Route path="/privacy" element={<Legal doc="privacy" />} />
-            <Route path="/disclaimer" element={<Legal doc="disclaimer" />} />
-            <Route path="/help" element={<Help />} />
-            <Route element={<SessionRoot />}>
-              <Route path="/sign-in" element={<SignIn />} />
-              <Route path="/welcome" element={<Welcome />} />
-              <Route element={<Private />}>
-                <Route path="/app" element={<AppShell />}>
-                  <Route index element={<Home />} />
-                  <Route path="check/:id?" element={<Check />} />
-                  <Route path="results/:id" element={<Result />} />
-                  <Route path="history" element={<History />} />
-                  <Route path="appointments" element={<Appointments />} />
-                  <Route path="care" element={<Care />} />
-                  <Route path="trends" element={<Trends />} />
-                  <Route path="profile" element={<Profile />} />
-                </Route>
+      <ScrollToTop />
+      <Suspense fallback={<Loading full />}>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/terms" element={<Legal doc="terms" />} />
+          <Route path="/privacy" element={<Legal doc="privacy" />} />
+          <Route path="/disclaimer" element={<Legal doc="disclaimer" />} />
+          <Route path="/cookies" element={<Legal doc="cookies" />} />
+          <Route path="/help" element={<Help />} />
+          <Route element={<SessionRoot />}>
+            <Route path="/sign-in" element={<SignIn />} />
+            <Route path="/welcome" element={<Welcome />} />
+            <Route element={<Private />}>
+              <Route path="/app" element={<AppShell />}>
+                <Route index element={<Home />} />
+                <Route path="check/:id?" element={<Check />} />
+                <Route path="results/:id" element={<Result />} />
+                <Route path="history" element={<History />} />
+                <Route path="appointments" element={<Appointments />} />
+                <Route path="care" element={<Care />} />
+                <Route path="trends" element={<Trends />} />
+                <Route path="profile" element={<Profile />} />
               </Route>
             </Route>
-            <Route path="/login" element={<Navigate to="/sign-in" replace />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+          </Route>
+          <Route path="/login" element={<Navigate to="/sign-in" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+      <CookieNotice />
     </Boundary>
   )
 }

@@ -1,6 +1,6 @@
 # Progress
 
-Updated 23 December 2026. **Built and tested on this computer. Not online yet.**
+Updated 23 December 2026. **Online on Vercel.** New versions go live when they reach the `main` branch.
 
 | Part | Status |
 | --- | --- |
@@ -9,7 +9,8 @@ Updated 23 December 2026. **Built and tested on this computer. Not online yet.**
 | AI call results | Done, tested with a pretend phone service. Needs one real call |
 | Terms, privacy, consent, data controls | Done. Needs a lawyer's review |
 | New design with 3D doctor, light and dark, phone and computer | Done. Needs a look on a real phone |
-| Going online | Next: [docs/DEPLOY.md](docs/DEPLOY.md) |
+| Going online | Done: website, API and database |
+| Cookie notice and policy, footer, profile reminder, backup AI models | Done. Cloudflare backup starts when its key is added |
 
 ## What was wrong, and what changed
 
@@ -32,4 +33,3 @@ Removed on purpose: demo critical page, feedback analytics page, four-theme pick
 
 - Team photos: tell Claude which one is Sharan and which is Devatman. Devatman's links are blank.
 - Menus in other languages (the conversation already works in many).
-- `screenshots/` still shows the old design.

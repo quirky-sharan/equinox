@@ -76,28 +76,6 @@ export function SiteHeader({ children }) {
   )
 }
 
-export function SiteFooter() {
-  return (
-    <footer className="foot">
-      <div className="wrap">
-        <div className="row between">
-          <Logo />
-          <nav className="row" style={{ '--gap': '1.4rem' }} aria-label="Footer">
-            <Link to="/disclaimer">Medical disclaimer</Link><Link to="/terms">Terms</Link>
-            <Link to="/privacy">Privacy</Link><Link to="/help">Urgent help</Link>
-            <a href="mailto:imsharansoni@gmail.com">Contact</a>
-          </nav>
-        </div>
-        <p className="muted small" style={{ maxWidth: '60rem' }}>
-          Pulse gives general health information made with AI. It does not diagnose, treat or replace a doctor. In an
-          emergency, call your local emergency number. Health topics from MedlinePlus, National Library of Medicine, which
-          does not endorse Pulse.
-        </p>
-      </div>
-    </footer>
-  )
-}
-
 // eslint-disable-next-line react-refresh/only-export-components
 export function usePageTitle(title) {
   useEffect(() => { document.title = title ? `${title} · Pulse` : 'Pulse: talk through your symptoms, calmly' }, [title])

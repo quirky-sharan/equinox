@@ -4,8 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { SiteFooter, SiteHeader, usePageTitle } from '../components/ui'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import SiteFooter from '../components/SiteFooter'
+import { SiteHeader, usePageTitle } from '../components/ui'
 import Doctor from '../doctor/Doctor'
 import { draft, recall } from '../lib/store'
 import '../styles/landing.css'
@@ -84,6 +85,7 @@ export default function Landing() {
   usePageTitle()
   const root = useRef(null)
   const navigate = useNavigate()
+  const { hash, key } = useLocation()
   const [text, setText] = useState('')
   const [mood, setMood] = useState('greet')
   const [step, setStep] = useState(0)
@@ -104,6 +106,9 @@ export default function Landing() {
     gsap.ticker.add(tick)
     return () => { gsap.ticker.remove(tick); lenis.destroy() }
   }, [])
+
+  // Footer links such as /#how, from this page or any other.
+  useEffect(() => { if (/^#\w+$/.test(hash)) document.querySelector(hash)?.scrollIntoView() }, [hash, key])
 
   useGSAP(() => {
     gsap.utils.toArray('.step').forEach((node, i) => ScrollTrigger.create({
@@ -146,7 +151,7 @@ export default function Landing() {
                 onChange={(e) => { setText(e.target.value); setMood('listening') }} onBlur={() => setMood('idle')} />
               <button className="btn">Start <ArrowRight size={19} aria-hidden /></button>
             </form>
-            <p className="small muted">For adults. Information, not a diagnosis. <Link className="link" to="/help">In an emergency, call for help now.</Link></p>
+            <p className="small muted"><Link className="link" to="/help">In an emergency, call for help now.</Link> For adults. Information, not a diagnosis.</p>
           </div>
           <div className="hero-doctor"><Doctor mood={mood} /></div>
         </section>
@@ -171,6 +176,24 @@ export default function Landing() {
               ))}
             </ol>
             <div className={`stage s${step}`}><Example step={step} /></div>
+          </div>
+        </section>
+
+        <section className="history wrap">
+          <div className="stack rise" style={{ '--gap': '1.4rem' }}>
+            <h2 className="h1">It helps more when it <em>knows you</em></h2>
+            <p className="lead">The same headache can mean different things for different people. Add your medicines, allergies, past conditions and family history once, and every check takes them into account.</p>
+            <p className="muted">It’s optional, private to your account, and you can delete it whenever you like.</p>
+            <Link className="btn" to={known ? '/app/profile' : '/sign-in?new=1&next=/app/profile'}>Complete your profile <ArrowRight size={19} aria-hidden /></Link>
+          </div>
+          <div className="history-card rise" aria-hidden>
+            <p className="label">Example profile</p>
+            <dl>
+              <div><dt>Medicines</dt><dd>Birth control pill</dd></div>
+              <div><dt>Allergies</dt><dd>Penicillin</dd></div>
+              <div><dt>Family history</dt><dd>Stroke</dd></div>
+            </dl>
+            <p className="history-note"><strong>What Pulse adds</strong>Zigzag lights with a headache matter more on this pill. Tell your doctor about both, soon.</p>
           </div>
         </section>
 
@@ -203,7 +226,7 @@ export default function Landing() {
           </ul>
         </section>
 
-        <section className="faq wrap">
+        <section className="faq wrap" id="questions">
           <h2 className="h1 rise">Fair <em>questions</em></h2>
           <div>
             {FAQ.map(([q, a]) => <details key={q}><summary className="h3">{q}</summary><p className="muted">{a}</p></details>)}

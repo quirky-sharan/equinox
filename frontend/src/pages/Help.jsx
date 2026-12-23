@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { CrisisCall, EmergencyCall } from '../components/HelpLines'
-import { SiteFooter, SiteHeader, usePageTitle } from '../components/ui'
+import SiteFooter from '../components/SiteFooter'
+import { SiteHeader, usePageTitle } from '../components/ui'
 import { publicApi } from '../lib/http'
 import { COUNTRIES } from '../lib/countries'
 

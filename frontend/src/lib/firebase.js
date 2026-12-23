@@ -5,7 +5,7 @@ import {
   reauthenticateWithPopup, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup,
   signOut, updateProfile,
 } from 'firebase/auth'
-import { ApiError } from './http'
+import { ApiError, unreachable } from './http'
 
 const env = import.meta.env
 export const auth = initializeAuth(initializeApp({
@@ -24,7 +24,11 @@ google.setCustomParameters({ prompt: 'select_account' })
 export async function idToken() {
   await auth.authStateReady()
   if (!auth.currentUser) throw new ApiError('Please sign in.', 401)
-  return auth.currentUser.getIdToken()
+  try {
+    return await auth.currentUser.getIdToken()
+  } catch (error) {
+    throw error.code === 'auth/network-request-failed' ? unreachable() : error
+  }
 }
 
 export const withGoogle = () => signInWithPopup(auth, google, browserPopupRedirectResolver)

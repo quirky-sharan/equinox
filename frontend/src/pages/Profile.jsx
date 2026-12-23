@@ -31,7 +31,7 @@ function Details() {
   const field = (key) => ({ className: 'input', value: form[key] ?? '', onChange: (e) => { setForm({ ...form, [key]: e.target.value }); setSaved(false) } })
   return (
     <form className="card stack" style={{ '--gap': '1.5rem' }} onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
-      <div><h2 className="h2">About you</h2><p className="muted">Health details are optional. Pulse uses them to make answers safer.</p></div>
+      <div><h2 className="h2">About you</h2><p className="muted">The more Pulse knows about your health history, the better its questions and the safer its answers. Health details are optional; write “none” where nothing applies.</p></div>
       <div className="form-grid">
         <label className="field full"><span>Name</span><input required maxLength={100} autoComplete="name" {...field('name')} /></label>
         <label className="field"><span>Country</span><select {...field('country')}>{COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
@@ -106,7 +106,7 @@ export default function Profile() {
         <ErrorNote error={training.error || download.error} />
         <div className="row"><button className="btn quiet" disabled={download.isPending} onClick={() => download.mutate()}><Download size={18} aria-hidden /> Download my data</button>
           <button className="btn quiet" onClick={() => setDeleting(true)}>Delete my account</button></div>
-        <p className="small row" style={{ '--gap': '.2rem 1.2rem' }}><Link className="link" to="/privacy">Privacy policy</Link><Link className="link" to="/terms">Terms</Link><Link className="link" to="/disclaimer">Medical disclaimer</Link><Link className="link" to="/app/trends">Trends</Link></p>
+        <p className="small row" style={{ '--gap': '.2rem 1.2rem' }}><Link className="link" to="/privacy">Privacy policy</Link><Link className="link" to="/terms">Terms</Link><Link className="link" to="/cookies">Cookies</Link><Link className="link" to="/disclaimer">Medical disclaimer</Link><Link className="link" to="/app/trends">Trends</Link></p>
       </section>
       {deleting && <DeleteAccount onClose={() => setDeleting(false)} />}
     </div>

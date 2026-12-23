@@ -10,7 +10,10 @@ import App from './App'
 
 const queries = new QueryClient({
   defaultOptions: {
+    // Say so at once when offline. The default holds requests back silently, which looks like endless thinking.
+    mutations: { networkMode: 'always' },
     queries: {
+      networkMode: 'always',
       staleTime: 30_000,
       retry: (count, error) => count < 2 && (!error.status || error.status >= 500) && error.status !== 503,
     },

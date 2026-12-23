@@ -1,9 +1,41 @@
 import { readFileSync } from 'node:fs'
-import { expect, test } from 'vitest'
+import { beforeEach, expect, test, vi } from 'vitest'
 import { UPDATED } from '../legal/content'
 import { COUNTRIES } from './countries'
 import { distance, tel } from './format'
-import { safeNext } from './store'
+import { profileProgress } from './profile'
+import { chooseCookies, recall, remember, safeNext } from './store'
+
+const storage = () => {
+  const data = new Map()
+  return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)), removeItem: (k) => data.delete(k) }
+}
+beforeEach(() => { vi.stubGlobal('localStorage', storage()); vi.stubGlobal('sessionStorage', storage()) })
+
+test('preferences outlive the tab only after a yes', () => {
+  remember('theme', 'dark')
+  expect([recall('theme'), localStorage.getItem('pulse.theme')]).toEqual(['dark', null])
+  chooseCookies('all')
+  expect(localStorage.getItem('pulse.theme')).toBe('dark')
+  chooseCookies('essential')
+  expect([recall('theme'), localStorage.getItem('pulse.theme')]).toEqual(['dark', null])
+})
+
+test('essentials are kept whatever the choice, and blocked storage is harmless', () => {
+  chooseCookies('essential')
+  remember('signedIn', '1')
+  expect(localStorage.getItem('pulse.signedIn')).toBe('1')
+  vi.stubGlobal('localStorage', undefined)
+  vi.stubGlobal('sessionStorage', undefined)
+  chooseCookies('all')
+  expect(recall('theme')).toBe(null)
+})
+
+test('the profile reminder goes away once everything is answered', () => {
+  expect(profileProgress(undefined)).toEqual({ done: 0, total: 6 })
+  const all = { sex: 'female', allergies: 'none', medications: 'none', conditions: 'none', family_history: 'none', habits: 'none' }
+  expect(profileProgress(all).done).toBe(6)
+})
 
 const next = (value) => safeNext(new URLSearchParams({ next: value }))
 

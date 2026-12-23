@@ -6,6 +6,9 @@ export class ApiError extends Error {
   }
 }
 
+export const unreachable = () => new ApiError(
+  navigator.onLine ? "We couldn't reach Pulse. Please try again." : 'You seem to be offline. Check your connection and try again.', 0)
+
 /** Calls our own API without signing in. Kept apart from Firebase so public pages stay light. */
 export async function publicApi(path, { method = 'GET', body, headers = {} } = {}) {
   let response
@@ -17,8 +20,7 @@ export async function publicApi(path, { method = 'GET', body, headers = {} } = {
       signal: AbortSignal.timeout(65_000),
     })
   } catch {
-    throw new ApiError(
-      navigator.onLine ? "We couldn't reach Pulse. Please try again." : 'You seem to be offline.', 0)
+    throw unreachable()
   }
   if (response.status === 204) return null
   const data = await response.json().catch(() => null)
