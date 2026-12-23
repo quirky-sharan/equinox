@@ -104,6 +104,11 @@ def test_lost_call_does_not_spin_forever(caller, vapi, ai):
     assert caller.get(f"/appointments/{a['id']}").json()["status"] == "failed"
 
 
+def test_times_carry_their_zone(caller, vapi):
+    a = caller.post("/appointments/calls", json=BODY).json()
+    assert caller.get(f"/appointments/{a['id']}").json()["created_at"].endswith(("Z", "+00:00"))
+
+
 def test_refused_call_is_reported(caller, vapi):
     vapi.created = 400
     assert caller.post("/appointments/calls", json=BODY).json()["status"] == "failed"

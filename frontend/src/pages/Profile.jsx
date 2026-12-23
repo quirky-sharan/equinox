@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { Download } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Dialog, ErrorNote, usePageTitle } from '../components/ui'
 import { api } from '../lib/api'
 import { COUNTRIES } from '../lib/countries'
@@ -31,7 +31,7 @@ function Details() {
   const field = (key) => ({ className: 'input', value: form[key] ?? '', onChange: (e) => { setForm({ ...form, [key]: e.target.value }); setSaved(false) } })
   return (
     <form className="card stack" style={{ '--gap': '1.5rem' }} onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
-      <div><h2 className="h2">About you</h2><p className="muted">Everything under your name is optional. Pulse uses it to make answers safer.</p></div>
+      <div><h2 className="h2">About you</h2><p className="muted">Health details are optional. Pulse uses them to make answers safer.</p></div>
       <div className="form-grid">
         <label className="field full"><span>Name</span><input required maxLength={100} autoComplete="name" {...field('name')} /></label>
         <label className="field"><span>Country</span><select {...field('country')}>{COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
@@ -49,7 +49,6 @@ function Details() {
 }
 
 function DeleteAccount({ onClose }) {
-  const navigate = useNavigate()
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -61,7 +60,7 @@ function DeleteAccount({ onClose }) {
       await confirmIdentity(password) // first, so nothing is deleted if this fails
       await api('/me', { method: 'DELETE' })
       await deleteLogin()
-      navigate('/', { replace: true })
+      location.replace('/')
     } catch (e) {
       setError(explain(e) || 'Please confirm it’s you to delete the account.')
       setBusy(false)

@@ -1,0 +1,35 @@
+# Progress
+
+Updated 23 December 2026. **Built and tested on this computer. Not online yet.**
+
+| Part | Status |
+| --- | --- |
+| Security, sign-in, online-ready database | Done |
+| AI interview, summary and medical sources | Done |
+| AI call results | Done, tested with a pretend phone service. Needs one real call |
+| Terms, privacy, consent, data controls | Done. Needs a lawyer's review |
+| New design with 3D doctor, light and dark, phone and computer | Done. Needs a look on a real phone |
+| Going online | Next: [docs/DEPLOY.md](docs/DEPLOY.md) |
+
+## What was wrong, and what changed
+
+| Before | Now |
+| --- | --- |
+| Call screen stopped before the result arrived and saved nothing | Result is always saved and announced on any page |
+| Vapi key written in public code | Keys only in settings. **You still need to cancel the old key** |
+| A built-in demo token skipped sign-in; anyone could place calls | Verified sign-in everywhere; only approved people and numbers |
+| AI models had been switched off by their provider | Three current models with automatic fallback |
+| 13 conditions, and an empty search database | 986 medical topics with source links |
+| "I feel like I'm dying" with chest pain opened the suicide page | Emergencies and crisis are told apart |
+| A severe result phoned a made-up doctor by itself | Nothing is called without a clear yes |
+| Invented doctors, reviews and statistics | Removed |
+| Data in a file on one computer | Postgres, ready for Neon |
+| No terms, and privacy text that contradicted the app | Separate consents, recorded with version and date |
+
+Removed on purpose: demo critical page, feedback analytics page, four-theme picker, separate voice server.
+
+## Left for later
+
+- Team photos: tell Claude which one is Sharan and which is Devatman. Devatman's links are blank.
+- Menus in other languages (the conversation already works in many).
+- `screenshots/` still shows the old design.

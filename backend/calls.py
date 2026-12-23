@@ -4,7 +4,7 @@ A result can arrive two ways: Vapi's webhook, or us asking Vapi whenever someone
 Both end in apply(), so the answer is saved even if the page was closed or the webhook never came.
 """
 import logging
-from datetime import timedelta, timezone
+from datetime import timedelta
 
 import httpx
 from sqlalchemy.orm import Session
@@ -106,13 +106,8 @@ def refresh(db: Session, a: Appointment) -> None:
         _give_up_if_lost(db, a)
 
 
-def _age(a: Appointment):
-    created = a.created_at if a.created_at.tzinfo else a.created_at.replace(tzinfo=timezone.utc)  # SQLite drops the zone
-    return now() - created
-
-
 def _give_up_if_lost(db: Session, a: Appointment) -> None:
-    if _age(a) > _LOST_AFTER:
+    if now() - a.created_at > _LOST_AFTER:
         _finish(a, "failed", "We lost track of this call. Please phone the clinic to check.")
         db.commit()
 
@@ -132,7 +127,6 @@ def apply(db: Session, a: Appointment, call: dict) -> None:
     transcript = ((call.get("artifact") or {}).get("transcript") or call.get("transcript") or "").strip()
     if a.ended_at is None:
         a.ended_at = now()
-    ended = a.ended_at if a.ended_at.tzinfo else a.ended_at.replace(tzinfo=timezone.utc)
 
     if reason in _NO_ANSWER:
         _finish(a, "no_answer", "Nobody picked up, so nothing is booked. You can try again or phone the clinic yourself.")
@@ -141,7 +135,7 @@ def apply(db: Session, a: Appointment, call: dict) -> None:
         _read(a)
     elif "error" in reason or "failed" in reason:
         _finish(a, "failed", "The call couldn't be connected, so nothing is booked.")
-    elif now() - ended > _TRANSCRIPT_WAIT:
+    elif now() - a.ended_at > _TRANSCRIPT_WAIT:
         _finish(a, "not_confirmed", "The call ended but no conversation was recorded. Please phone the clinic to check.")
     else:
         a.status = "processing"

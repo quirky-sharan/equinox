@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, TypeDecorator
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -19,6 +19,15 @@ def _owner(nullable: bool = False):
     return mapped_column(String(36), ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=nullable)
 
 
+class UtcDateTime(TypeDecorator):
+    """Always timezone-aware. SQLite forgets the zone, and a browser would then show the wrong hour."""
+    impl = DateTime(timezone=True)
+    cache_ok = True
+
+    def process_result_value(self, value, dialect):
+        return value.replace(tzinfo=timezone.utc) if value and value.tzinfo is None else value
+
+
 class User(Base):
     __tablename__ = "users"
 
@@ -30,7 +39,7 @@ class User(Base):
     birth_year: Mapped[int | None] = mapped_column(Integer)
     profile: Mapped[dict] = mapped_column(JSON, default=dict)  # validated by schemas.HealthProfile
     training_opt_in: Mapped[bool] = mapped_column(Boolean, default=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
 
 
 class Consent(Base):
@@ -43,7 +52,7 @@ class Consent(Base):
     version: Mapped[str] = mapped_column(String(20))
     granted: Mapped[bool] = mapped_column(Boolean)
     country: Mapped[str | None] = mapped_column(String(2))
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
 
 
 class Assessment(Base):
@@ -63,8 +72,8 @@ class Assessment(Base):
     training_ok: Mapped[bool] = mapped_column(Boolean, default=False)
     rating: Mapped[int | None] = mapped_column(Integer)
     rating_text: Mapped[str | None] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, index=True)
-    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now, index=True)
+    completed_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
 
     messages: Mapped[list["Message"]] = relationship(
         order_by="Message.seq", cascade="all, delete-orphan", passive_deletes=True)
@@ -101,8 +110,8 @@ class Appointment(Base):
     summary: Mapped[str | None] = mapped_column(Text)
     transcript: Mapped[str | None] = mapped_column(Text)
     seen: Mapped[bool] = mapped_column(Boolean, default=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
-    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+    ended_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
 
 
 class RateLimit(Base):

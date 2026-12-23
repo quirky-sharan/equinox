@@ -2,7 +2,7 @@
 import time
 
 import jwt
-from fastapi import Depends, HTTPException, Request
+from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
@@ -69,13 +69,6 @@ def consented_user(user: User = Depends(current_user), db: Session = Depends(get
     if not has_accepted(db, user):
         raise HTTPException(403, {"code": "consent_required", "message": "Please accept the current terms first."})
     return user
-
-
-def client_ip(request: Request) -> str:
-    # Vercel sets x-real-ip itself, so visitors cannot fake it there.
-    if settings.is_production and (ip := request.headers.get("x-real-ip")):
-        return ip
-    return request.client.host if request.client else "unknown"
 
 
 def rate_limit(db: Session, key: str, limit: int, seconds: int, message: str | None = None) -> None:

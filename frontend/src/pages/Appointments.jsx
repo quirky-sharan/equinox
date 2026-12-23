@@ -28,7 +28,7 @@ function Booking({ onPlaced }) {
   return (
     <form className="card stack" onSubmit={(e) => { e.preventDefault(); call.mutate() }}>
       <h2 className="h2">Ask Pulse to call</h2>
-      <div className="form-grid">
+      <div className="form-grid" style={{ '--min': '19rem' }}>
         <label className="field"><span>Clinic</span><select {...field('clinic_id')}>{clinics.data.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
         <label className="field"><span>Name for the booking</span><input required maxLength={100} {...field('patient_name')} /></label>
         <label className="field"><span>Reason (optional)</span><input maxLength={300} placeholder="Repeated headaches" {...field('reason')} /></label>

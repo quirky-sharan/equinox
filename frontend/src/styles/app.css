@@ -93,12 +93,12 @@ a.tile:hover { border-color: var(--ink); transform: translateY(-3px); }
 .care { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.25rem; align-items: start; }
 .map { height: min(36rem, 70svh); border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); position: sticky; top: 1.5rem; z-index: 0; background: var(--sunken); }
 [data-theme='dark'] .map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.88); }
-.pin { background: var(--ink); color: var(--on-ink); border: 2px solid var(--bg); border-radius: 50%; display: grid; place-items: center; font: 600 .8rem var(--sans); }
-.pin.me { background: var(--accent); } .pin.on { background: var(--accent); }
+.map .pin { background: var(--ink); color: var(--on-ink); border: 2px solid var(--bg); border-radius: 50%; display: grid; place-items: center; font: 600 .8rem/1 var(--sans); }
+.map .pin.me, .map .pin.on { background: var(--accent); }
 @media (max-width: 900px) { .care { grid-template-columns: 1fr; } .map { position: static; height: 17rem; } }
 .segments { display: inline-flex; background: var(--sunken); border-radius: 99px; padding: .25rem; max-width: 100%; overflow-x: auto; }
 .segments button { padding: .5rem 1.1rem; border-radius: 99px; font-weight: 550; white-space: nowrap; } .segments button[aria-pressed='true'] { background: var(--surface); box-shadow: var(--shadow); }
-.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.15rem; } .form-grid .full { grid-column: 1 / -1; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 14rem)), 1fr)); gap: 1.15rem; } .form-grid .full { grid-column: 1 / -1; }
 .bar { display: grid; gap: .4rem; } .bar i { display: block; height: .7rem; border-radius: 0 6px 6px 0; background: var(--accent); }
 .auth { min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
 .auth-form { display: grid; align-content: center; gap: 1.4rem; width: min(100%, 27rem); margin-inline: auto; padding: 2rem 1.25rem; }
