@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
+import * as m from 'framer-motion/m'
 import { ArrowRight, MapPin, NotebookText, Pill, Salad } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Item, Stagger } from '../components/motion'
 import SiteFooter from '../components/SiteFooter'
 import { ErrorNote, Loading, usePageTitle } from '../components/ui'
 import Doctor from '../doctor/Doctor'
@@ -22,14 +24,14 @@ export default function Home() {
   return (
     <>
       <div className="page">
-        <section className="hello">
+        <m.section className="hello" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}>
           <div>
             <h1 className="h1">{greeting()}, <em>{me.name.split(' ')[0]}</em></h1>
             <p>Tell me what’s bothering you. It usually takes about three minutes.</p>
             <Link className="btn big" to="/app/check">Start a check <ArrowRight size={20} aria-hidden /></Link>
           </div>
           <Doctor mood="greet" />
-        </section>
+        </m.section>
         {done < total && (
           <section className="knows">
             <div>
@@ -43,30 +45,30 @@ export default function Home() {
             </div>
           </section>
         )}
-        <div className="tiles">
-          <Link className="card tile" to="/app/care"><MapPin aria-hidden /><h2 className="h3">Find care nearby</h2>
-            <p className="muted small">Hospitals, clinics and pharmacies, with phone numbers when we have them.</p></Link>
-          <Link className="card tile" to="/app/diet"><Salad aria-hidden /><h2 className="h3">Diet and lifestyle</h2>
-            <p className="muted small">What to eat, what to avoid and daily habits for 31 conditions, with foods from your country.</p></Link>
-          <Link className="card tile" to="/app/medicines"><Pill aria-hidden /><h2 className="h3">Already diagnosed?</h2>
-            <p className="muted small">Add your medicines to see side effects and what helps, what to eat, and “can I eat this?”.</p></Link>
-          <Link className="card tile" to="/app/history"><NotebookText aria-hidden /><h2 className="h3">Take it to your doctor</h2>
-            <p className="muted small">Every finished check has a page you can print or save.</p></Link>
-        </div>
+        <Stagger className="tiles home-tiles" inView delay={0.1}>
+          <Item className="tile-wrap"><Link className="card tile" to="/app/care"><MapPin aria-hidden /><h2 className="h3">Find care nearby</h2>
+            <p className="muted small">Hospitals, clinics and pharmacies, with phone numbers when we have them.</p></Link></Item>
+          <Item className="tile-wrap"><Link className="card tile" to="/app/diet"><Salad aria-hidden /><h2 className="h3">Diet and lifestyle</h2>
+            <p className="muted small">What to eat, what to avoid and daily habits for 31 conditions, with foods from your country.</p></Link></Item>
+          <Item className="tile-wrap"><Link className="card tile" to="/app/medicines"><Pill aria-hidden /><h2 className="h3">Already diagnosed?</h2>
+            <p className="muted small">Add your medicines to see side effects and what helps, what to eat, and “can I eat this?”.</p></Link></Item>
+          <Item className="tile-wrap"><Link className="card tile" to="/app/history"><NotebookText aria-hidden /><h2 className="h3">Take it to your doctor</h2>
+            <p className="muted small">Every finished check has a page you can print or save.</p></Link></Item>
+        </Stagger>
         <section className="stack">
           <h2 className="h2">Recent checks</h2>
           {history.isPending && <Loading />}
           <ErrorNote error={history.error} retry={history.refetch} />
           {history.data?.length === 0 && <p className="muted">Nothing yet. Your finished checks will show up here, visible only to you.</p>}
           {history.data?.length > 0 && (
-            <ul className="list">
+            <Stagger as="ul" className="list">
               {history.data.slice(0, 3).map((item) => (
-                <li key={item.id} className="entry">
+                <Item as="li" key={item.id} className="entry">
                   <Link className="main" to={`/app/results/${item.id}`}><span className="h3">{item.headline}</span><span className="small muted">{day(item.created_at)}</span></Link>
                   <span className={`pill u-${item.urgency}`}>{URGENCY[item.urgency].short}</span>
-                </li>
+                </Item>
               ))}
-            </ul>
+            </Stagger>
           )}
         </section>
       </div>

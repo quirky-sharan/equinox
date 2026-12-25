@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Item, Stagger } from '../components/motion'
 import { Confirm, ErrorNote, Loading, usePageTitle } from '../components/ui'
 import { api } from '../lib/api'
 import { day, URGENCY } from '../lib/format'
@@ -29,18 +30,18 @@ export default function History() {
       {months.map(([month, items]) => (
         <section key={month} className="stack" style={{ '--gap': '.6rem' }}>
           <h2 className="label">{month}</h2>
-          <ul className="list">
+          <Stagger as="ul" className="list" gap={0.05}>
             {items.map((item) => (
-              <li key={item.id} className="entry">
+              <Item as="li" key={item.id} className="entry">
                 <Link className="main" to={`/app/results/${item.id}`}>
                   <span className="h3">{item.headline}</span>
                   <span className="small muted">{day(item.created_at)} · {item.possibilities.join(', ')}</span>
                   <span className={`pill u-${item.urgency}`}>{URGENCY[item.urgency].short}</span>
                 </Link>
                 <button className="icon-btn" aria-label={`Delete check from ${day(item.created_at)}`} onClick={() => { remove.reset(); setRemoving(item) }}><Trash2 size={18} /></button>
-              </li>
+              </Item>
             ))}
-          </ul>
+          </Stagger>
         </section>
       ))}
       {removing && (

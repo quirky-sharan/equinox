@@ -1,7 +1,12 @@
-import { CircleAlert, Moon, Sun } from 'lucide-react'
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { CircleAlert, Menu, Moon, Sun } from 'lucide-react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
-import { remember } from '../lib/store'
+import { recall, remember } from '../lib/store'
+
+// Loaded on first tap, so the public pages stay light.
+const loadMenu = () => import('./SiteMenu')
+const SiteMenu = lazy(loadMenu)
+const noChange = () => () => {}
 
 export const Dots = ({ label = 'Loading' }) => <span className="dots" role="status" aria-label={label}><i /><i /><i /></span>
 export const Loading = ({ full }) => <div className={`loading ${full ? 'full' : ''}`}><Dots /></div>
@@ -85,10 +90,21 @@ export function Confirm({ title, children, action, busy, error, onConfirm, onClo
 }
 
 export function SiteHeader({ children }) {
+  const [open, setOpen] = useState(false)
+  const [used, setUsed] = useState(false) // stays mounted after the first tap, so it can slide away again
+  const close = useCallback(() => setOpen(false), [])
+  const known = useSyncExternalStore(noChange, () => recall('signedIn'), () => null)
   return (
     <header className="site-head">
       <a className="skip" href="#main">Skip to content</a>
-      <div className="wrap"><Logo /><nav aria-label="Main">{children}<ThemeButton /></nav></div>
+      <div className="wrap">
+        <Logo />
+        <nav aria-label="Main">
+          {children}<ThemeButton />
+          <button className="icon-btn menu-btn" aria-label="Menu" aria-expanded={open} onPointerDown={loadMenu} onClick={() => { setUsed(true); setOpen(true) }}><Menu size={22} /></button>
+        </nav>
+      </div>
+      {used && <Suspense><SiteMenu open={open} onClose={close} known={known} /></Suspense>}
     </header>
   )
 }

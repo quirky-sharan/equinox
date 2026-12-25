@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, FileText, ListChecks, MapPin, Printer, Salad,
 import { useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { EmergencyCall } from '../components/HelpLines'
+import { Item, Stagger } from '../components/motion'
 import ResultPlan, { usePlanFor } from '../components/ResultPlan'
 import { ErrorNote, Loading, usePageTitle } from '../components/ui'
 import { api } from '../lib/api'
@@ -137,24 +138,24 @@ export default function Result() {
   if (data.status !== 'completed') return <Navigate to={`/app/check/${id}`} replace />
 
   const { result, urgency } = data
-  const list = (title, items) => items.length > 0 && <section className="card"><h2 className="h3">{title}</h2><ul className="ticks">{items.map((item) => <li key={item}>{item}</li>)}</ul></section>
+  const list = (title, items) => items.length > 0 && <Item as="section" className="card"><h2 className="h3">{title}</h2><ul className="ticks">{items.map((item) => <li key={item}>{item}</li>)}</ul></Item>
   return (
     <div className="page">
-      <section className={`verdict u-${urgency} no-print`}>
+      <m.section className={`verdict u-${urgency} no-print`} initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}>
         <span className="pill">{URGENCY[urgency].label}</span>
         <h1 className="h1">{result.headline}</h1>
         <p className="lead">{result.explanation}</p>
         <p><strong>{result.who_to_see}</strong>{result.when_to_go && <>, {result.when_to_go.charAt(0).toLowerCase() + result.when_to_go.slice(1)}</>}</p>
-      </section>
+      </m.section>
       {(urgency === 'emergency' || urgency === 'urgent') && (
         <section className="card stack no-print">
           {result.red_flags.length > 0 && <p>Warning signs: <strong>{result.red_flags.join('; ')}</strong></p>}
           {urgency === 'emergency' ? <EmergencyCall help={me.help} /> : <p>If it gets worse or comes back, call <a className="link" href={`tel:${me.help.emergency}`}>{me.help.emergency}</a>.</p>}
         </section>
       )}
-      <div className="row no-print">
-        <Link className="btn" to="/app/care"><MapPin size={19} aria-hidden /> Find care nearby</Link>
-        <button className="btn quiet" onClick={() => window.print()}><Printer size={19} aria-hidden /> Print or save as PDF</button>
+      <div className="row actions no-print">
+        <Link className="btn" to="/app/care"><MapPin size={19} aria-hidden /> Find care <span className="wide-text">nearby</span></Link>
+        <button className="btn quiet" onClick={() => window.print()}><Printer size={19} aria-hidden /> <span className="wide-text">Print or save as PDF</span><span className="phone-text">Print or PDF</span></button>
       </div>
       <Views views={urgency === 'emergency' ? ['causes', 'todo', 'doctor'] : ['causes', 'todo', 'food', 'doctor']}>
         {(view) => ({
@@ -162,28 +163,28 @@ export default function Result() {
             <section className="no-print">
               <h2 className="h2">What it could be</h2>
               <p className="muted">Things to raise with a doctor. This is not a diagnosis.</p>
-              <ul>
+              <Stagger as="ul" gap={0.08} delay={0.1}>
                 {result.possibilities.map((p) => (
-                  <li key={p.name} className="maybe">
+                  <Item as="li" key={p.name} className="maybe">
                     <div className="row between"><h3 className="h3">{p.name}</h3>
                       <span className="row small" style={{ '--gap': '.6rem' }}><span className="fit" aria-hidden>{[1, 2, 3].map((n) => <i key={n} className={n <= FIT[p.fit][0] ? 'on' : ''} />)}</span>{FIT[p.fit][1]}</span></div>
                     <p>{p.why}</p>
                     {p.sources.length > 0
                       ? <p className="row small" style={{ '--gap': '.2rem 1rem' }}>{p.sources.map((n) => result.sources[n - 1]).filter(Boolean).map((s) => <a key={s.url} className="link" href={s.url} target="_blank" rel="noreferrer">{s.publisher || 'MedlinePlus'}: {s.title} <ArrowUpRight size={13} style={{ display: 'inline' }} aria-hidden /></a>)}</p>
                       : <p className="small muted">No source found for this one. Treat it with extra care.</p>}
-                  </li>
+                  </Item>
                 ))}
-              </ul>
+              </Stagger>
             </section>
           ),
           todo: (
-            <div className="columns no-print">
+            <Stagger className="columns no-print" gap={0.07}>
               {list('Get help sooner if', result.watch_for)}
               {list('What can help', result.do)}
               {list('Better to avoid', result.avoid)}
               {!(plan.data?.plan || plan.data?.ai_plan) && list('Food and drink', result.food_and_drink)}
-              {result.profile_notes.length > 0 && <section className="card"><h2 className="h3">Because of your profile</h2><ul className="ticks">{result.profile_notes.map((n) => <li key={n.title}><strong>{n.title}.</strong> {n.detail}</li>)}</ul></section>}
-            </div>
+              {result.profile_notes.length > 0 && <Item as="section" className="card"><h2 className="h3">Because of your profile</h2><ul className="ticks">{result.profile_notes.map((n) => <li key={n.title}><strong>{n.title}.</strong> {n.detail}</li>)}</ul></Item>}
+            </Stagger>
           ),
           food: <ResultPlan id={id} />,
           doctor: (

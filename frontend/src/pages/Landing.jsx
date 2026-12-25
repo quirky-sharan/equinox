@@ -51,17 +51,20 @@ const Words = ({ children }) => children.split(' ').map((raw, i) => {
   )
 })
 
-function Example({ step }) {
+/** The sticky example on wide screens shows one step at a time. On phones each step carries its own (only). */
+function Example({ step, only }) {
+  const scene = (n) => (only === undefined ? `scene ${step === n ? 'on' : ''}` : 'scene on')
+  const shows = (n) => only === undefined || only === n
   return (
-    <div className="example" aria-hidden>
+    <div className={`example ${only === undefined ? '' : 'static'}`} aria-hidden>
       <p className="label">Example</p>
-      <div className={`scene ${step === 0 ? 'on' : ''}`}>
+      {shows(0) && <div className={scene(0)}>
         <p className="line you">Splitting headache behind my right eye, light makes it worse</p>
         <p className="line pulse">That sounds rough. Did you notice anything just before it started, like flashing lights or tingling?</p>
         <p className="line you">Zigzag lights, yes</p>
         <p className="line pulse">And have you had headaches like this before?</p>
-      </div>
-      <div className={`scene ${step === 1 ? 'on' : ''}`}>
+      </div>}
+      {shows(1) && <div className={scene(1)}>
         <span className="pill u-routine">Book a routine visit</span>
         <p className="h2">This could be a <em>migraine</em></p>
         <p className="muted">Throbbing on one side, trouble with light and zigzag lines beforehand often go together.</p>
@@ -69,8 +72,8 @@ function Example({ step }) {
         <hr />
         <p className="label">Get help sooner if</p>
         <p>One side of your body feels weak, or your speech is slurred</p>
-      </div>
-      <div className={`scene ${step === 2 ? 'on' : ''}`}>
+      </div>}
+      {shows(2) && <div className={scene(2)}>
         <p className="h3">For your doctor</p>
         <p className="muted small">In your words</p>
         <p>“Splitting headache behind my right eye, light makes it worse”</p>
@@ -78,7 +81,7 @@ function Example({ step }) {
         <p className="muted small">Worth asking</p>
         <p>What could be setting these off?</p>
         <p>Does my current medicine change anything?</p>
-      </div>
+      </div>}
     </div>
   )
 }
@@ -110,6 +113,18 @@ export default function Landing() {
     return () => { gsap.ticker.remove(tick); lenis.destroy() }
   }, [])
 
+  // FAQ answers ease open instead of jumping.
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const open = (event) => {
+      const answer = event.target.open && event.target.querySelector('p')
+      if (answer) gsap.fromTo(answer, { height: 0, autoAlpha: 0, y: -6 }, { height: 'auto', autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out', clearProps: 'height' })
+    }
+    const all = root.current.querySelectorAll('.faq details')
+    all.forEach((node) => node.addEventListener('toggle', open))
+    return () => all.forEach((node) => node.removeEventListener('toggle', open))
+  }, [])
+
   // Footer links such as /#how, from this page or any other.
   useEffect(() => { if (/^#\w+$/.test(hash)) document.querySelector(hash)?.scrollIntoView() }, [hash, key])
 
@@ -135,6 +150,33 @@ export default function Landing() {
       gsap.utils.toArray('.never li').forEach((node) => gsap.fromTo(node.querySelector('.strike'), { scaleX: 0 }, {
         scaleX: 1, ease: 'none', scrollTrigger: { trigger: node, start: 'top 80%', end: 'top 52%', scrub: 0.4 },
       }))
+      // The doctor drifts up a little slower than the page as the hero scrolls away.
+      gsap.to('.hero-doctor', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+      gsap.from('.history-card dl > div', {
+        x: 28, autoAlpha: 0, stagger: 0.1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.history-card', start: 'top 78%' },
+      })
+      gsap.from('.history-note', {
+        scale: 0.9, y: 16, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.history-note', start: 'top 90%' },
+      })
+      gsap.utils.toArray('.team li, .faq details').forEach((node, i) => gsap.from(node, {
+        y: 26, autoAlpha: 0, duration: 0.7, delay: (i % 5) * 0.06, ease: 'power3.out', scrollTrigger: { trigger: node, start: 'top 92%' },
+      }))
+      gsap.fromTo('.last', { scale: 0.9 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.last', start: 'top 98%', end: 'top 50%', scrub: 0.5 } })
+    })
+    // Phones: each step and its example come in as they are reached.
+    media.add('(max-width: 860px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray('.step').forEach((node, i) => {
+        const example = node.querySelector('.step-example')
+        gsap.from(node.querySelectorAll('.step-no, h3, .lead'), {
+          y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: node, start: 'top 86%' },
+        })
+        gsap.from(example, {
+          y: 70, rotate: i % 2 ? 2.5 : -2.5, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: example, start: 'top 94%' },
+        })
+        gsap.from(example.querySelectorAll('.scene > *'), {
+          y: 16, autoAlpha: 0, stagger: 0.14, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: example, start: 'top 72%' },
+        })
+      })
     })
     document.fonts?.ready.then(() => ScrollTrigger.refresh())
   }, { scope: root })
@@ -179,8 +221,10 @@ export default function Landing() {
             <ol>
               {STEPS.map((s, i) => (
                 <li key={s.tab} className={`step ${step === i ? 'on' : ''}`}>
+                  <p className="step-no label">{String(i + 1).padStart(2, '0')} · {s.tab}</p>
                   <h3 className="h2">{s.title}</h3>
                   <p className="lead">{s.text}</p>
+                  <div className={`step-example s${i}`}><Example only={i} /></div>
                 </li>
               ))}
             </ol>

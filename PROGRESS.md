@@ -18,6 +18,7 @@ Updated 25 December 2026. **Online on Vercel.** New versions go live when they r
 | Results in four tabs (possible causes, what to do, food and habits, doctor's notes) that slide in, stay put on refresh, and still print the doctor's page | Done 25 December. Not yet online |
 | "Can I eat this?": any food or drink, rated from avoid to good for you. Reviewed plans answer first, with no AI cost; AI answers the rest. Allergies and high-potassium foods are checked in code | Done 25 December. Not yet online |
 | Already diagnosed: add your medicines to see common side effects and what eases each, food and drink to watch, when to call a doctor, plus what to eat. Never gives doses or tells anyone to stop a medicine | Done 25 December. Not yet online |
+| Phones: a menu on public pages, a More tab in the app (diet, medicines, trends, sign out), smaller headings, roomier chat that makes way for the keyboard, "How it works" readable, bottom sheets instead of pop-ups; GSAP scroll animations and Framer Motion page and list transitions | Done 25 December. Not yet online. Checked in a phone-sized browser, not yet on a real phone |
 
 ## What was wrong, and what changed
 

@@ -4,6 +4,7 @@ import { ArrowUp, Mic, Square, Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { CrisisCall, EmergencyCall } from '../components/HelpLines'
+import { Item, Stagger } from '../components/motion'
 import { Dialog, Dots, ErrorNote, Loading, usePageTitle } from '../components/ui'
 import Doctor from '../doctor/Doctor'
 import { api } from '../lib/api'
@@ -156,6 +157,9 @@ function Conversation({ id }) {
     hush()
     send.mutate(clean)
   }
+  // Keeps the answer box focused (and the phone keyboard up) when a button beside it is tapped:
+  // otherwise the layout shifts back for a moment under the finger.
+  const keepTyping = (e) => e.preventDefault()
   const toggleMic = () => {
     if (stopListening) return stopListening()
     hush()
@@ -208,20 +212,24 @@ function Conversation({ id }) {
             </div>
           ) : (
             <>
-              {choices.length > 0 && !text && <div className="chips">{choices.map((c) => <button key={c} className="chip" disabled={busy} onClick={() => submit(c)}>{c}</button>)}</div>}
+              {choices.length > 0 && !text && (
+                <Stagger key={choices.join('|')} className="chips" gap={0.05} delay={0.15}>
+                  {choices.map((c) => <Item as="button" key={c} className="chip" disabled={busy} onMouseDown={keepTyping} onClick={() => submit(c)}>{c}</Item>)}
+                </Stagger>
+              )}
               {data.ready && (
-                <div className="ready-note">
+                <m.div className="ready-note" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}>
                   <span><strong>Your summary is ready.</strong> Each extra answer makes it more accurate.</span>
-                  <button className="btn quiet" disabled={busy} onClick={() => finish.mutate()}>{finish.isPending ? 'Writing…' : 'See summary'}</button>
-                </div>
+                  <button className="btn quiet" disabled={busy} onMouseDown={keepTyping} onClick={() => finish.mutate()}>{finish.isPending ? 'Writing…' : 'See summary'}</button>
+                </m.div>
               )}
               <form className="box" onSubmit={(e) => { e.preventDefault(); submit(text) }}>
                 <label className="sr" htmlFor="answer">Your answer</label>
-                <textarea id="answer" ref={input} rows={1} maxLength={2000} value={text} placeholder={stopListening ? 'Listening…' : 'Type your answer'}
+                <textarea id="answer" ref={input} rows={1} maxLength={2000} enterKeyHint="send" value={text} placeholder={stopListening ? 'Listening…' : 'Type your answer'}
                   onChange={(e) => setText(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(text) } }} />
-                {canListen && <button type="button" className={`icon-btn ${stopListening ? 'live' : ''}`} aria-label={stopListening ? 'Stop listening' : 'Speak your answer'} onClick={toggleMic}>{stopListening ? <Square size={17} /> : <Mic size={20} />}</button>}
-                <button className="icon-btn send" aria-label="Send" disabled={busy || !text.trim()}><ArrowUp size={21} /></button>
+                {canListen && <button type="button" className={`icon-btn ${stopListening ? 'live' : ''}`} aria-label={stopListening ? 'Stop listening' : 'Speak your answer'} onMouseDown={keepTyping} onClick={toggleMic}>{stopListening ? <Square size={17} /> : <Mic size={20} />}</button>}
+                <button className="icon-btn send" aria-label="Send" disabled={busy || !text.trim()} onMouseDown={keepTyping}><ArrowUp size={21} /></button>
               </form>
             </>
           )}

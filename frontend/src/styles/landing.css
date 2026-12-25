@@ -34,11 +34,20 @@
 .scene.on { opacity: 1; transform: none; }
 .scene hr { border: 0; border-top: 1px solid var(--line); width: 100%; margin: .2rem 0; }
 .scene .line { font-size: 1rem; } .scene .h2 { font-size: 1.6rem; }
+.step-example { display: none; }
+.step-no { color: var(--accent); letter-spacing: .02em; }
 @media (max-width: 860px) {
-  .steps { grid-template-columns: 1fr; gap: 0; }
-  .stage { order: -1; top: 5rem; height: auto; padding: 1rem; border-radius: 28px; z-index: 1; }
-  .example { min-height: 23.5rem; padding: 1.1rem; } .scene { inset: 3rem 1.1rem 1rem; gap: .65rem; } .scene .line, .scene p:not(.h2, .h3) { font-size: .95rem; }
-  .step { min-height: 42vh; align-content: end; padding-bottom: 2rem; }
+  /* No sticky stage on phones: it covered the words. Each step shows its own example under it. */
+  .steps { grid-template-columns: 1fr; gap: 0; margin-top: 1.5rem; }
+  .steps ol { display: grid; gap: 3.25rem; }
+  .stage { display: none; }
+  .step { min-height: 0; opacity: 1; gap: .7rem; padding: 0; }
+  .step h3 { font-size: clamp(1.6rem, 7.5vw, 2.1rem); }
+  .step-example { display: block; margin-top: .9rem; padding: .85rem; border-radius: 26px; background: var(--sky); }
+  .step-example.s1 { background: var(--lilac); } .step-example.s2 { background: var(--butter); }
+  .example.static { width: 100%; min-height: 0; padding: 1.05rem; border-radius: 20px; }
+  .example.static .scene { position: static; inset: auto; opacity: 1; transform: none; margin-top: .75rem; gap: .65rem; }
+  .scene .line, .scene p:not(.h2, .h3) { font-size: .95rem; } .scene .h2 { font-size: 1.4rem; }
 }
 
 .history { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(2rem, 6vw, 5rem) clamp(5rem, 11vw, 9rem); }
@@ -57,7 +66,8 @@
 .never .display { font-size: clamp(2rem, 5vw, 4.4rem); white-space: nowrap; }
 .never .display span { position: relative; display: inline-block; }
 .never .strike { position: absolute; left: -.06em; right: -.06em; top: 56%; height: .075em; background: #e58b66; border-radius: 9px; transform-origin: left; }
-@media (max-width: 760px) { .never li { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .never li { grid-template-columns: 1fr; gap: .5rem; } .never .display { font-size: clamp(1.6rem, 8.4vw, 2.3rem); } }
+.faq details p { overflow: hidden; }
 
 .team { padding-block: clamp(5rem, 11vw, 9rem) 0; }
 .team ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 3rem; margin-top: 2.5rem; }
@@ -72,4 +82,19 @@
 .faq details[open] summary::after { transform: translateY(.25rem) rotate(-135deg); }
 .faq details p { padding: 0 2rem 1.4rem 0; }
 @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
-.last { background: var(--blush); border-radius: 40px; padding: clamp(3rem, 9vw, 7rem) 1.5rem; display: grid; justify-items: center; gap: 1.8rem; text-align: center; }
+.last { background: var(--blush); border-radius: 40px; transform-origin: 50% 100%; padding: clamp(3rem, 9vw, 7rem) 1.5rem; display: grid; justify-items: center; gap: 1.8rem; text-align: center; }
+
+@media (max-width: 600px) {
+  .hero-type { padding-top: 1.4rem; gap: 1.1rem; }
+  .ask input { font-size: 1rem; padding-inline: .9rem; }
+  .ask .btn { padding-inline: 1.05rem; }
+  .statement { padding-block: 4.5rem 5rem; }
+  .history { padding-block: 1rem 4.5rem; gap: 2rem; }
+  .history-card { border-radius: 26px; }
+  .never { padding-block: 4rem; }
+  .team { padding-top: 4.5rem; }
+  .faq { padding-block: 3.5rem; gap: 1.25rem; }
+  .faq summary { padding: 1.05rem 0; }
+  .faq details p { padding-right: 0; }
+  .last { border-radius: 28px; padding: 3rem 1.25rem; gap: 1.4rem; }
+}
