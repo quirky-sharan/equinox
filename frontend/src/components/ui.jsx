@@ -1,18 +1,28 @@
 import { CircleAlert, Moon, Sun } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { remember } from '../lib/store'
 
 export const Dots = ({ label = 'Loading' }) => <span className="dots" role="status" aria-label={label}><i /><i /><i /></span>
 export const Loading = ({ full }) => <div className={`loading ${full ? 'full' : ''}`}><Dots /></div>
 
+/**
+ * Every failure offers a way out: "Try again" when the caller can safely repeat the action,
+ * otherwise "Refresh page" when the problem was the connection or our server rather than what was typed.
+ */
 export function ErrorNote({ error, retry }) {
   const message = typeof error === 'string' ? error : error?.message
   if (!message) return null
+  const status = typeof error === 'object' ? error.status : undefined
+  const refresh = !retry && status !== undefined && (status === 0 || status >= 500)
   return (
     <div className="note bad" role="alert">
       <CircleAlert size={19} aria-hidden />
-      <span>{message} {retry && <button type="button" onClick={() => retry()}>Try again</button>}</span>
+      <span>
+        {message}{' '}
+        {retry && <button type="button" onClick={() => retry()}>Try again</button>}
+        {refresh && <button type="button" onClick={() => location.reload()}>Refresh page</button>}
+      </span>
     </div>
   )
 }
@@ -27,14 +37,21 @@ export const Logo = ({ to = '/' }) => (
   </Link>
 )
 
+/** Follows <html data-theme>, which theme.js sets before the first paint. */
+const watchTheme = (change) => {
+  const watcher = new MutationObserver(change)
+  watcher.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  return () => watcher.disconnect()
+}
+
 export function ThemeButton() {
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme)
+  // Pre-rendered pages are drawn in the light theme; the browser switches the icon right after it takes over.
+  const theme = useSyncExternalStore(watchTheme, () => document.documentElement.dataset.theme, () => 'light')
   const next = theme === 'dark' ? 'light' : 'dark'
   return (
     <button className="icon-btn" aria-label={`Switch to ${next} theme`} onClick={() => {
       document.documentElement.dataset.theme = next
       remember('theme', next)
-      setTheme(next)
     }}>{theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}</button>
   )
 }
@@ -76,7 +93,9 @@ export function SiteHeader({ children }) {
   )
 }
 
+export const HOME_TITLE = 'Pulse: free AI symptom checker. Talk through how you feel'
+
 // eslint-disable-next-line react-refresh/only-export-components
 export function usePageTitle(title) {
-  useEffect(() => { document.title = title ? `${title} · Pulse` : 'Pulse: talk through your symptoms, calmly' }, [title])
+  useEffect(() => { document.title = title ? `${title} · Pulse` : HOME_TITLE }, [title])
 }

@@ -1,12 +1,16 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { chooseCookies, recall } from '../lib/store'
+
+const noChange = () => () => {}
 
 /** Asks once, on public pages. Never in the way of urgent help or a conversation. */
 export function CookieNotice() {
   const { pathname } = useLocation()
   const [closed, setClosed] = useState(false)
-  if (closed || recall('cookies') || /^\/(app|help|cookies|welcome)/.test(pathname)) return null
+  // Wait until the page is running in the browser: pre-rendered pages can't know the stored choice.
+  const ready = useSyncExternalStore(noChange, () => true, () => false)
+  if (!ready || closed || recall('cookies') || /^\/(app|help|cookies|welcome)/.test(pathname)) return null
   const choose = (choice) => { chooseCookies(choice); setClosed(true) }
   return (
     <section className="cookies" aria-label="Cookie choice">

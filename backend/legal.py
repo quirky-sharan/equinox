@@ -7,7 +7,7 @@ from .models import Consent, User
 
 # Change this whenever the Terms, Privacy Policy or Disclaimer change in substance:
 # everyone is then asked to accept again. Keep in step with frontend/src/legal/content.js.
-LEGAL_VERSION = "2026-12-23"
+LEGAL_VERSION = "2026-12-25"
 REQUIRED = ("adult", "terms", "privacy", "disclaimer", "health_data")
 
 

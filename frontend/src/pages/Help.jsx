@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { CrisisCall, EmergencyCall } from '../components/HelpLines'
 import SiteFooter from '../components/SiteFooter'
 import { SiteHeader, usePageTitle } from '../components/ui'
@@ -7,6 +7,7 @@ import { publicApi } from '../lib/http'
 import { COUNTRIES } from '../lib/countries'
 
 // Shown at once and whenever our server can't be reached: help must never wait for a request.
+const noChange = () => () => {}
 const ANYWHERE = { emergency: '112', emergency_known: false, crisis_directory: 'https://findahelpline.com' }
 
 export default function Help() {
@@ -14,6 +15,8 @@ export default function Help() {
   const [picked, setPicked] = useState('')
   const { data } = useQuery({ queryKey: ['region', picked], queryFn: () => publicApi(`/region?country=${picked}`), staleTime: Infinity })
   const help = data?.help || ANYWHERE
+  // Country names come from the browser's own locale data, which differs from the build machine's: list them once live.
+  const live = useSyncExternalStore(noChange, () => true, () => false)
   return (
     <>
       <SiteHeader />
@@ -24,7 +27,7 @@ export default function Help() {
             <span>Where are you?</span>
             <select className="input" value={picked || data?.country || ''} onChange={(e) => setPicked(e.target.value)}>
               <option value="">Choose your country</option>
-              {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+              {live && COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
             </select>
           </label>
         </div>

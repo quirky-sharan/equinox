@@ -1,6 +1,6 @@
 // When any of this changes in substance, also change LEGAL_VERSION in backend/legal.py:
 // that asks everyone to accept the new version.
-export const UPDATED = '23 December 2026'
+export const UPDATED = '25 December 2026'
 export const CONTACT = 'imsharansoni@gmail.com'
 
 export const DISCLAIMER = {
@@ -100,10 +100,12 @@ export const PRIVACY = {
       'Consent records: what you agreed to, which version and when.',
       'Location: only when you use the care finder. It is rounded to roughly 100 metres, sent to find places near you, and not saved to your account.',
       'Technical: short-lived counters that prevent abuse, and the usual server logs of our hosting provider, which include IP addresses.',
+      'Visit statistics: which pages are opened, the site you came from, and your country, browser and type of device. Vercel Web Analytics counts these without cookies and does not keep anything that identifies you. It never receives what you write, your health information, or the ids of your checks.',
     ]]],
     ['Why we use it, and our legal ground', [[
       'To give you health information: with your explicit consent to process health data.',
       'To run your account and keep Pulse safe: because it is needed to provide the service and protect it.',
+      'To count visits and see which pages help people: our legitimate interest in running and improving the site, using only the anonymous statistics above.',
       'To improve Pulse: only when "Help improve Pulse" is on. In the EU, EEA, UK and Switzerland it is off unless you turn it on.',
     ], 'You can withdraw consent at any time by changing the setting or deleting your account. This does not undo earlier use that was lawful.']],
     ['Helping improve Pulse', [
@@ -113,7 +115,7 @@ export const PRIVACY = {
     ]],
     ['Who processes data for us', [[
       'Google Firebase: sign-in.',
-      'Vercel: hosting. Neon: database.',
+      'Vercel: hosting and anonymous visit statistics. Neon: database.',
       'Groq: runs the AI models. It receives your answers and the relevant parts of your profile (age, sex, country, conditions, medicines and similar), but not your name or email. Cloudflare, or a similar AI provider, may step in with the same information when Groq is busy or unavailable.',
       'Geoapify: finds places near you. OpenStreetMap: map images, which means it sees your IP address and the area you view.',
       'Vapi and its phone, voice and AI suppliers: only if you use AI booking calls.',
@@ -134,7 +136,7 @@ export const PRIVACY = {
       'Pulse does not make automated decisions with legal effects about you.',
     ]],
     ['Cookies', [
-      'We use no advertising or analytics cookies. Pulse keeps essentials such as your sign-in in your browser, and remembers your theme and voice settings between visits only if you allow it. The Cookie policy lists everything.',
+      'We use no advertising or analytics cookies; visits are counted without cookies. Pulse keeps essentials such as your sign-in in your browser, and remembers your theme and voice settings between visits only if you allow it. The Cookie policy lists everything.',
     ]],
     ['Children', ['Pulse is for people aged 18 or over. If you think a child has used it, write to us and we will delete the account.']],
     ['Changes', ['If we change this policy in an important way, we will show it to you and ask again before you continue.']],
@@ -146,7 +148,7 @@ export const COOKIES = {
   lead: 'What Pulse keeps in your browser, what it is for, and how to change it.',
   sections: [
     ['In short', [[
-      'No advertising, no analytics, no tracking across websites.',
+      'No advertising cookies and no tracking across websites. Visits are counted anonymously, without cookies.',
       'Pulse mostly uses your browser’s own storage, which works like cookies but is not sent with every request.',
       'You choose whether your preferences are remembered. Everything works either way.',
     ]]],
@@ -163,6 +165,7 @@ export const COOKIES = {
     ['Other companies', [[
       'Google may set its own cookies in the window that opens when you choose "Continue with Google". Its own policy covers those.',
       'Vercel, our host, and OpenStreetMap, which supplies the maps, see your IP address as any website does. We do not ask them to track you.',
+      'Vercel Web Analytics counts page visits for us without setting cookies or storing anything in your browser, and without identifying you.',
     ]]],
     ['Changing your mind', [
       'Use the switch at the top of this page at any time. You can also clear everything in your browser’s settings, which signs you out of Pulse.',

@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { Component, Suspense, lazy, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { CookieNotice } from './components/Cookies'
@@ -20,6 +21,17 @@ const Appointments = lazy(() => import('./pages/Appointments'))
 const Care = lazy(() => import('./pages/Care'))
 const Trends = lazy(() => import('./pages/Trends'))
 const Profile = lazy(() => import('./pages/Profile'))
+
+/**
+ * Visitor counts (Vercel Web Analytics: no cookies, nothing stored about the person). Only the page type is sent:
+ * no query strings, and no assessment or booking ids.
+ */
+const anonymous = (event) => {
+  const url = new URL(event.url)
+  url.search = ''
+  url.pathname = url.pathname.replace(/^\/app\/(check|results)\/[^/]+/, '/app/$1/[id]')
+  return { ...event, url: url.toString() }
+}
 
 class Boundary extends Component {
   state = { failed: false }
@@ -76,6 +88,7 @@ export default function App() {
         </Routes>
       </Suspense>
       <CookieNotice />
+      <Analytics beforeSend={anonymous} />
     </Boundary>
   )
 }

@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SiteFooter from '../components/SiteFooter'
 import { SiteHeader, usePageTitle } from '../components/ui'
@@ -12,6 +12,8 @@ import { draft, recall } from '../lib/store'
 import '../styles/landing.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
+
+const noChange = () => () => {}
 
 const STEPS = [
   { tab: 'Talk', title: <>Say it <em>your way</em></>, text: 'Type or speak in your own language. Pulse asks one short question at a time and remembers what you already said.' },
@@ -89,7 +91,8 @@ export default function Landing() {
   const [text, setText] = useState('')
   const [mood, setMood] = useState('greet')
   const [step, setStep] = useState(0)
-  const known = recall('signedIn')
+  // Pre-rendered for a newcomer; a returning visitor's buttons switch once the page is live.
+  const known = useSyncExternalStore(noChange, () => recall('signedIn'), () => null)
   const go = known ? '/app' : '/sign-in?new=1'
 
   const begin = (event) => {
@@ -115,9 +118,14 @@ export default function Landing() {
       trigger: node, start: 'top 55%', end: 'bottom 55%', onToggle: (self) => self.isActive && setStep(i),
     }))
     const media = gsap.matchMedia()
+    // A pre-rendered hero is already on screen: hiding it again to animate it in would only flicker.
+    const shown = 'hydrating' in document.getElementById('root').dataset
+    delete document.getElementById('root').dataset.hydrating
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.hero-type > *', { y: 36, autoAlpha: 0, duration: 0.95, stagger: 0.09, ease: 'power3.out' })
-      gsap.from('.hero .doctor', { yPercent: 45, duration: 1.3, ease: 'back.out(1.25)', delay: 0.15 })
+      if (!shown) {
+        gsap.from('.hero-type > *', { y: 36, autoAlpha: 0, duration: 0.95, stagger: 0.09, ease: 'power3.out' })
+        gsap.from('.hero .doctor', { yPercent: 45, duration: 1.3, ease: 'back.out(1.25)', delay: 0.15 })
+      }
       gsap.fromTo('.statement .word', { opacity: 0.14 }, {
         opacity: 1, stagger: 0.06, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 78%', end: 'bottom 62%', scrub: 0.5 },
       })

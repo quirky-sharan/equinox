@@ -31,3 +31,6 @@ Thumbs.db
 .idea/
 .vscode/
 .claude/
+
+# Build-time pre-render
+frontend/dist-ssr/
