@@ -18,6 +18,8 @@
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/cookies", "destination": "/cookies.html" },
+    { "source": "/diet-and-lifestyle", "destination": "/app.html" },
+    { "source": "/diet-and-lifestyle/:path*", "destination": "/app.html" },
     { "source": "/app", "destination": "/app.html" },
     { "source": "/app/:path*", "destination": "/app.html" },
     { "source": "/(sign-in|welcome|login)", "destination": "/app.html" }

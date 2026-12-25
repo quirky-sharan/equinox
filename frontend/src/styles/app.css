@@ -125,3 +125,28 @@ a.tile:hover { border-color: var(--ink); transform: translateY(-3px); }
 .call-news > svg { flex: none; } .call-news p { flex: 1; line-height: 1.4; } .call-news .link:hover { color: inherit; } .call-news .icon-btn:hover { background: rgb(128 128 128 / .3); }
 @media (min-width: 861px) { .call-news { top: auto; left: auto; bottom: 1.5rem; right: 1.5rem; translate: none; } }
 @media print { .call-news { display: none; } }
+
+/* Diet and lifestyle plans */
+.input.slim { min-height: 2.5rem; padding: .3rem .75rem; width: auto; max-width: 15rem; }
+.search { position: relative; display: block; max-width: 36rem; }
+.search svg { position: absolute; left: .95rem; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+.search .input { padding-left: 2.75rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; } .legend li { display: flex; align-items: center; gap: .45rem; }
+.harm-severe { background: var(--danger); color: var(--bg); } .harm-very_high { background: var(--blush); }
+.harm-high { background: var(--butter); } .harm-moderate { background: var(--sunken); }
+.foods { display: grid; gap: .85rem; }
+.food { display: grid; gap: .55rem; padding: 1.1rem 1.3rem; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 18px; }
+.food:has(.harm-severe) { border-left-color: var(--danger); } .food:has(.harm-very_high) { border-left-color: var(--accent); }
+.food:has(.harm-high) { border-left-color: #d9b44a; } .foods.good .food { border-left-color: var(--sky); }
+.eg { display: flex; flex-wrap: wrap; gap: .4rem; }
+.eg li { padding: .28rem .75rem; border-radius: 99px; background: var(--sunken); font-size: .9rem; line-height: 1.35; }
+.myths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.myths .card { display: grid; gap: .35rem; align-content: start; }
+.myths .myth { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); margin-bottom: .6rem; }
+.day { border-left: 2px solid var(--line); margin-left: .35rem; }
+.day li { position: relative; display: grid; gap: .2rem; padding: 0 0 1.2rem 1.5rem; }
+.day li:last-child { padding-bottom: 0; }
+.day li::before { content: ''; position: absolute; left: -.45rem; top: .25rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.habit h4 svg { color: var(--accent); flex: none; }
+.plan-card .food { background: var(--bg); }
+@media print { .food, .myths .card, .habit { break-inside: avoid; } }

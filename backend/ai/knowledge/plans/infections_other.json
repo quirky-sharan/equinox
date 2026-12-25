@@ -1,0 +1,1732 @@
+[
+ {
+  "id": "typhoid",
+  "title": "Typhoid fever",
+  "category": "Infections",
+  "aka": [
+   "enteric fever",
+   "typhoid",
+   "miyadi bukhar",
+   "salmonella typhi"
+  ],
+  "match": [
+   "typhoid",
+   "enteric fever",
+   "paratyphoid",
+   "salmonella typhi"
+  ],
+  "intro": "Typhoid needs antibiotics from a doctor. Good food and safe water help you recover and stop it spreading to others.",
+  "avoid": [
+   {
+    "food": "unsafe_street",
+    "level": "severe",
+    "why": "Typhoid spreads through contaminated water and food; you can also pass it to others.",
+    "amount": "Only boiled, filtered or bottled water; only freshly cooked, hot food."
+   },
+   {
+    "food": "alcohol",
+    "level": "very_high",
+    "why": "Strains the liver and gut while they recover."
+   },
+   {
+    "food": "spicy",
+    "level": "high",
+    "why": "Irritates an inflamed gut."
+   },
+   {
+    "food": "fried",
+    "level": "high",
+    "why": "Hard to digest during the illness."
+   },
+   {
+    "food": "fatty_meals",
+    "level": "high",
+    "why": "Heavy meals worsen nausea and belly discomfort."
+   }
+  ],
+  "eat": [
+   {
+    "food": "rehydration",
+    "why": "Fever and loose stools drain fluids.",
+    "amount": "Drink regularly through the day; ORS if you have diarrhoea."
+   },
+   {
+    "food": "bland",
+    "why": "Soft, high-energy meals keep strength up without upsetting the gut.",
+    "amount": "Small meals every 2 to 3 hours."
+   },
+   {
+    "food": "lean_protein",
+    "why": "Soft protein like eggs, dal and curd helps rebuild strength."
+   },
+   {
+    "food": "fermented",
+    "why": "Curd and buttermilk are gentle and nourishing."
+   },
+   {
+    "food": "fruits",
+    "why": "Fruit you peel yourself, like banana or papaya, is safe and gives energy."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "With typhoid you should eat only liquids.",
+    "fact": "Small, frequent, soft meals with enough calories and protein help you recover faster."
+   },
+   {
+    "myth": "You can stop antibiotics once the fever goes.",
+    "fact": "Stopping early can cause relapse and resistance. Finish the full course."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "habit",
+    "title": "Finish the full antibiotic course",
+    "detail": "Take every dose exactly as prescribed, even after you feel better."
+   },
+   {
+    "kind": "sleep",
+    "title": "Rest",
+    "detail": "Rest at home until the fever is gone and your energy returns; no gym or heavy work during recovery."
+   },
+   {
+    "kind": "protect",
+    "title": "Protect your family",
+    "detail": "Wash hands with soap after the toilet and before touching food. Don't cook for others until your doctor says it's safe, as some people carry the germ after recovery."
+   },
+   {
+    "kind": "protect",
+    "title": "Ask about the vaccine for others",
+    "detail": "A typhoid vaccine is available. Ask a doctor about it for family members, especially children, in areas where typhoid is common."
+   },
+   {
+    "kind": "track",
+    "title": "Track the fever",
+    "detail": "Note temperatures twice a day. Tell your doctor if fever isn't settling 3 to 5 days after starting treatment."
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Temperature check, medicines, a glass of safe water.",
+    "foods": [
+     "rehydration"
+    ]
+   },
+   {
+    "when": "Breakfast",
+    "what": "Soft and easy, with protein.",
+    "foods": [
+     "bland",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Every 2 to 3 hours",
+    "what": "A small meal or snack and fluids.",
+    "foods": [
+     "fruits",
+     "rehydration"
+    ]
+   },
+   {
+    "when": "Lunch and dinner",
+    "what": "Soft rice or porridge-type meals with curd or dal.",
+    "foods": [
+     "bland",
+     "fermented"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "Temperature check; rest."
+   }
+  ],
+  "doctor": [
+   "Severe or worsening belly pain, or a swollen, hard belly: get urgent help",
+   "Blood in stool or black stools, or vomiting blood",
+   "Confusion, extreme drowsiness or fainting",
+   "Fever not settling after 3 to 5 days of treatment, or coming back"
+  ],
+  "sources": [
+   {
+    "publisher": "WHO",
+    "title": "Typhoid fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid"
+   },
+   {
+    "publisher": "NHS",
+    "title": "Typhoid fever",
+    "url": "https://www.nhs.uk/conditions/typhoid-fever/"
+   }
+  ]
+ },
+ {
+  "id": "dengue",
+  "title": "Dengue",
+  "category": "Infections",
+  "aka": [
+   "dengue fever",
+   "breakbone fever",
+   "low platelets fever"
+  ],
+  "match": [
+   "dengue"
+  ],
+  "intro": "Most dengue gets better with rest and fluids. The dangerous days are often when the fever drops, around days 3 to 7, so keep watching for warning signs.",
+  "avoid": [
+   {
+    "food": "alcohol",
+    "level": "severe",
+    "why": "Strains the liver, dehydrates you and can raise bleeding risk.",
+    "amount": "None until fully recovered."
+   },
+   {
+    "food": "fatty_meals",
+    "level": "high",
+    "why": "Hard to digest with nausea and a stressed liver."
+   },
+   {
+    "food": "fried",
+    "level": "high",
+    "why": "Worsens nausea and loss of appetite."
+   },
+   {
+    "food": "caffeine",
+    "level": "moderate",
+    "why": "Can add to dehydration in large amounts."
+   }
+  ],
+  "eat": [
+   {
+    "food": "rehydration",
+    "why": "Fluids are the main treatment for dengue.",
+    "amount": "Drink steadily all day; you should pass urine at least every 4 to 6 hours."
+   },
+   {
+    "food": "bland",
+    "why": "Soft, easy meals when appetite is low."
+   },
+   {
+    "food": "fruits",
+    "why": "Fruit gives fluid and energy."
+   },
+   {
+    "food": "warm_fluids",
+    "why": "Soups and warm drinks count towards fluids."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Papaya leaf juice, kiwi or goat milk will cure dengue or reliably raise platelets.",
+    "fact": "Evidence for these is weak, and platelets usually recover on their own. Fluids and watching for warning signs are what matter. Never let a remedy delay care."
+   },
+   {
+    "myth": "Any painkiller is fine for dengue pain.",
+    "fact": "Aspirin, ibuprofen and similar painkillers raise bleeding risk in dengue. Ask a doctor or pharmacist which painkiller is safe."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "protect",
+    "title": "Avoid aspirin and ibuprofen",
+    "detail": "WHO advises against these painkillers in dengue because of bleeding risk. Ask a doctor or pharmacist what's safe for fever and pain."
+   },
+   {
+    "kind": "sleep",
+    "title": "Rest fully",
+    "detail": "Rest at home; no gym, sport or heavy work until a week or so after recovery, as tiredness can last weeks."
+   },
+   {
+    "kind": "protect",
+    "title": "Stop mosquitoes biting you while ill",
+    "detail": "Sleep under a mosquito net and use repellent even while sick, so mosquitoes don't spread it to your family."
+   },
+   {
+    "kind": "protect",
+    "title": "Clear standing water",
+    "detail": "Empty coolers, pots, tyres and plant trays once a week; dengue mosquitoes breed in clean standing water and bite in the daytime."
+   },
+   {
+    "kind": "protect",
+    "title": "Cover up in the daytime",
+    "detail": "Full sleeves and long trousers, especially early morning and late afternoon."
+   },
+   {
+    "kind": "track",
+    "title": "Check warning signs daily",
+    "detail": "Especially when the fever starts to settle. Your doctor may repeat blood counts."
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Temperature and a check for warning signs; a large glass of fluid.",
+    "foods": [
+     "rehydration"
+    ]
+   },
+   {
+    "when": "Every hour",
+    "what": "Sips of water, ORS, coconut water, soup or juice.",
+    "foods": [
+     "rehydration",
+     "warm_fluids"
+    ]
+   },
+   {
+    "when": "Meals",
+    "what": "Small, soft meals and fruit.",
+    "foods": [
+     "bland",
+     "fruits"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "Check urine output and warning signs; sleep under a net."
+   }
+  ],
+  "doctor": [
+   "Severe belly pain or vomiting again and again: go to hospital now",
+   "Bleeding gums or nose, blood in vomit or stool, or black stools",
+   "Fast breathing, cold or clammy skin, restlessness or extreme drowsiness",
+   "No urine for 4 to 6 hours",
+   "Fever drops but you feel worse"
+  ],
+  "sources": [
+   {
+    "publisher": "WHO",
+    "title": "Dengue and severe dengue",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Dengue",
+    "url": "https://medlineplus.gov/dengue.html"
+   }
+  ]
+ },
+ {
+  "id": "viral-hepatitis",
+  "title": "Jaundice from hepatitis A or E",
+  "category": "Infections",
+  "aka": [
+   "jaundice",
+   "piliya",
+   "hepatitis A",
+   "hepatitis E",
+   "viral hepatitis",
+   "yellow eyes"
+  ],
+  "match": [
+   "hepatitis (a|e)\\b",
+   "viral hepatitis",
+   "acute hepatitis",
+   "jaundice",
+   "piliya"
+  ],
+  "intro": "Hepatitis A and E usually clear on their own in weeks. Rest, safe food and no alcohol give the liver the best chance to heal.",
+  "note": "Jaundice has many causes. A doctor should confirm what's behind it.",
+  "avoid": [
+   {
+    "food": "alcohol",
+    "level": "severe",
+    "why": "Adds direct damage to an inflamed liver.",
+    "amount": "None until your doctor says your liver tests are normal."
+   },
+   {
+    "food": "unsafe_street",
+    "level": "severe",
+    "why": "Hepatitis A and E spread through contaminated water and food.",
+    "amount": "Only safe water and freshly cooked food."
+   },
+   {
+    "food": "fatty_meals",
+    "level": "high",
+    "why": "Rich, greasy food worsens nausea."
+   },
+   {
+    "food": "fried",
+    "level": "high",
+    "why": "Hard to digest while the liver recovers."
+   }
+  ],
+  "eat": [
+   {
+    "food": "bland",
+    "why": "Small, frequent, light meals are easiest with nausea.",
+    "amount": "Small meals every 3 hours rather than three big ones."
+   },
+   {
+    "food": "rehydration",
+    "why": "Vomiting and poor appetite can dehydrate you."
+   },
+   {
+    "food": "fruits",
+    "why": "Fruit you peel yourself adds energy and fluid."
+   },
+   {
+    "food": "whole_grains",
+    "why": "Steady energy once appetite returns."
+   },
+   {
+    "food": "lean_protein",
+    "why": "Normal protein supports recovery."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "With jaundice you must avoid all fat, turmeric and anything yellow.",
+    "fact": "There's no need for a fat-free or 'no yellow' diet. Light, normal home food is fine."
+   },
+   {
+    "myth": "Sugarcane juice cures jaundice.",
+    "fact": "It doesn't treat the liver, and roadside juice with unsafe ice or water can itself spread hepatitis A and E."
+   },
+   {
+    "myth": "Herbal jaundice cures are safe.",
+    "fact": "Some herbal remedies damage the liver. Check with your doctor first."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "sleep",
+    "title": "Rest",
+    "detail": "Rest while tired; avoid the gym and heavy work until energy is back."
+   },
+   {
+    "kind": "habit",
+    "title": "Check every medicine",
+    "detail": "Some painkillers and remedies are hard on the liver. Ask a doctor or pharmacist before taking anything, including paracetamol."
+   },
+   {
+    "kind": "protect",
+    "title": "Stop it spreading",
+    "detail": "Wash hands with soap after the toilet and before food; use separate towels; don't cook for others while ill."
+   },
+   {
+    "kind": "protect",
+    "title": "Vaccines for family",
+    "detail": "Ask a doctor about the hepatitis A vaccine for household members."
+   },
+   {
+    "kind": "protect",
+    "title": "Pregnancy",
+    "detail": "Hepatitis E can be serious in pregnancy. If you're pregnant, see a doctor promptly."
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Fluids and a small, plain breakfast.",
+    "foods": [
+     "bland",
+     "rehydration"
+    ]
+   },
+   {
+    "when": "Every 3 hours",
+    "what": "A small meal or fruit.",
+    "foods": [
+     "fruits",
+     "bland"
+    ]
+   },
+   {
+    "when": "Dinner",
+    "what": "Light and early.",
+    "foods": [
+     "bland",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "All day",
+    "what": "Rest; only safe water."
+   }
+  ],
+  "doctor": [
+   "Confusion, unusual sleepiness or behaviour change: get urgent help",
+   "Bleeding or easy bruising",
+   "Vomiting that stops you keeping fluids down",
+   "Pregnant with jaundice",
+   "Jaundice getting worse after 2 weeks"
+  ],
+  "sources": [
+   {
+    "publisher": "WHO",
+    "title": "Hepatitis A fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Hepatitis E fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-e"
+   }
+  ]
+ },
+ {
+  "id": "cold-and-flu",
+  "title": "Cold, flu and viral fever",
+  "category": "Infections",
+  "aka": [
+   "common cold",
+   "influenza",
+   "flu",
+   "viral fever",
+   "cough and cold",
+   "sore throat",
+   "zukaam",
+   "khansi"
+  ],
+  "match": [
+   "common cold",
+   "influenza",
+   "\\bflu\\b",
+   "viral fever",
+   "viral infection",
+   "upper respiratory",
+   "\\burti\\b",
+   "rhinitis",
+   "pharyngitis",
+   "sore throat",
+   "nasopharyngitis"
+  ],
+  "exclude": [
+   "allergic rhinitis",
+   "bird flu",
+   "avian",
+   "strep",
+   "bacterial",
+   "covid"
+  ],
+  "intro": "Colds and flu are caused by viruses and get better on their own. Rest, fluids and not spreading it are what help most.",
+  "avoid": [
+   {
+    "food": "alcohol",
+    "level": "high",
+    "why": "Dehydrates you and slows recovery."
+   },
+   {
+    "food": "fried",
+    "level": "moderate",
+    "why": "Heavy food is hard to face with a fever."
+   },
+   {
+    "food": "sugary_drinks",
+    "level": "moderate",
+    "why": "Water and warm drinks hydrate better."
+   }
+  ],
+  "eat": [
+   {
+    "food": "warm_fluids",
+    "why": "Warm drinks ease a sore throat and loosen mucus."
+   },
+   {
+    "food": "water",
+    "why": "Fever and breathing fast use up fluid.",
+    "amount": "Enough to keep your urine pale."
+   },
+   {
+    "food": "fruits",
+    "why": "Fluid and vitamins."
+   },
+   {
+    "food": "bland",
+    "why": "Easy meals when appetite is low."
+   },
+   {
+    "food": "vitamin_c",
+    "why": "Part of a normal healthy diet; it won't cure a cold, but fruit helps you eat well."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Antibiotics help colds and flu.",
+    "fact": "Antibiotics don't work on viruses and can cause side effects."
+   },
+   {
+    "myth": "Feed a cold, starve a fever.",
+    "fact": "Eat what you can and keep drinking either way."
+   },
+   {
+    "myth": "Cold drinks or getting wet cause colds.",
+    "fact": "Colds are caused by viruses passed between people."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "sleep",
+    "title": "Rest and sleep",
+    "detail": "Sleep as much as you need. Raising your head with an extra pillow can ease a blocked nose at night."
+   },
+   {
+    "kind": "protect",
+    "title": "Stay home while feverish",
+    "detail": "Stay off work or school until you've had no fever for 24 hours without fever medicine."
+   },
+   {
+    "kind": "protect",
+    "title": "Mask when around vulnerable people",
+    "detail": "If you must go out, or you live with someone older, pregnant, very young or with a long-term illness, wear a well-fitting mask while you have symptoms."
+   },
+   {
+    "kind": "protect",
+    "title": "Cover coughs and wash hands",
+    "detail": "Cough into a tissue or elbow, bin tissues, and wash hands often."
+   },
+   {
+    "kind": "habit",
+    "title": "Soothe your throat",
+    "detail": "Gargle with warm salty water (adults), and drink warm water with honey and lemon."
+   },
+   {
+    "kind": "move",
+    "title": "Skip the gym until you're well",
+    "detail": "Rest with a fever or body aches. Light walking is fine once the fever's gone; build back up over a few days."
+   },
+   {
+    "kind": "protect",
+    "title": "Yearly flu vaccine",
+    "detail": "Especially for people over 65, pregnant women and anyone with a long-term condition."
+   },
+   {
+    "kind": "protect",
+    "title": "Test fever that lasts",
+    "detail": "Where dengue, malaria or typhoid are common, see a doctor for a blood test if fever lasts more than 2 to 3 days.",
+    "regions": [
+     "tropical"
+    ]
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Warm drink, temperature check.",
+    "foods": [
+     "warm_fluids"
+    ]
+   },
+   {
+    "when": "Meals",
+    "what": "Small, easy meals; soup is good.",
+    "foods": [
+     "bland",
+     "warm_fluids"
+    ]
+   },
+   {
+    "when": "Through the day",
+    "what": "Fluids every hour; rest.",
+    "foods": [
+     "water",
+     "fruits"
+    ]
+   },
+   {
+    "when": "Bedtime",
+    "what": "Head slightly raised; honey and lemon in warm water."
+   }
+  ],
+  "doctor": [
+   "Breathlessness, chest pain, or blue lips: get urgent help",
+   "Confusion, severe drowsiness or a stiff neck with a rash: get urgent help",
+   "Fever above 39°C for more than 3 days, or getting worse after starting to improve",
+   "Symptoms over 3 weeks, or you have a long-term condition and feel much worse"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Flu",
+    "url": "https://www.nhs.uk/conditions/flu/"
+   },
+   {
+    "publisher": "NHS",
+    "title": "Common cold",
+    "url": "https://www.nhs.uk/conditions/common-cold/"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Influenza (seasonal)",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)"
+   }
+  ]
+ },
+ {
+  "id": "asthma",
+  "title": "Asthma",
+  "category": "Breathing",
+  "aka": [
+   "wheezing",
+   "dama",
+   "saans ki takleef",
+   "bronchial asthma"
+  ],
+  "match": [
+   "asthma",
+   "wheez",
+   "bronchospas",
+   "reactive airway"
+  ],
+  "intro": "Most asthma is triggered by what you breathe, not what you eat. Avoiding triggers and using your inhalers correctly keeps it controlled.",
+  "note": "Food only triggers asthma if you have a food allergy or sensitivity. Don't cut foods without a reason.",
+  "avoid": [
+   {
+    "food": "alcohol",
+    "level": "moderate",
+    "why": "Wine and beer contain sulphites that trigger symptoms in some people.",
+    "amount": "Only if you've noticed a link."
+   },
+   {
+    "food": "fried",
+    "level": "moderate",
+    "why": "Excess weight makes asthma harder to control."
+   }
+  ],
+  "eat": [
+   {
+    "food": "fruits",
+    "why": "Diets rich in fruit and vegetables are linked to better lung health."
+   },
+   {
+    "food": "vegetables",
+    "why": "Part of a healthy weight and lung health."
+   },
+   {
+    "food": "omega3",
+    "why": "Oily fish is part of a healthy diet; evidence for asthma is modest."
+   },
+   {
+    "food": "water",
+    "why": "Keeps mucus thinner."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "People with asthma shouldn't exercise.",
+    "fact": "Exercise is good for asthma. Warm up, and use your reliever before exercise if your doctor advised it."
+   },
+   {
+    "myth": "Inhalers are addictive, and steroid inhalers are dangerous.",
+    "fact": "Inhalers are not addictive. Preventer doses are small and much safer than uncontrolled asthma."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "protect",
+    "title": "Always carry your reliever",
+    "detail": "Keep your reliever inhaler with you everywhere, and check it isn't empty or expired."
+   },
+   {
+    "kind": "habit",
+    "title": "Use your preventer daily",
+    "detail": "Even when you feel well, as prescribed. Ask your doctor or pharmacist to check your inhaler technique; a spacer helps."
+   },
+   {
+    "kind": "protect",
+    "title": "Mask on high-pollution days",
+    "detail": "When local air quality is poor (check the AQI), limit outdoor exercise and wear a well-fitting N95 or FFP2 mask outdoors."
+   },
+   {
+    "kind": "protect",
+    "title": "Cover up in cold air",
+    "detail": "Cold, dry air is a common trigger. Wear a scarf over your nose and mouth outside in winter, and warm up before exercise."
+   },
+   {
+    "kind": "protect",
+    "title": "Avoid smoke indoors",
+    "detail": "Tobacco smoke, incense sticks, mosquito coils, and wood, coal or dung stoves all trigger asthma. Ventilate the kitchen and keep smoke out of the home."
+   },
+   {
+    "kind": "protect",
+    "title": "Cut dust mites",
+    "detail": "Wash bedding weekly in hot water (60°C) if you can, use mite-proof covers, and dust with a damp cloth."
+   },
+   {
+    "kind": "protect",
+    "title": "Vaccines",
+    "detail": "A yearly flu vaccine is recommended; ask about the pneumonia vaccine."
+   },
+   {
+    "kind": "position",
+    "title": "During an attack",
+    "detail": "Sit upright, stay calm, take slow steady breaths, and use your reliever as your asthma plan says."
+   },
+   {
+    "kind": "track",
+    "title": "Have an asthma action plan",
+    "detail": "Ask your doctor for a written plan. Night-time symptoms or using your reliever 3 or more times a week means asthma isn't controlled: see your doctor."
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Preventer inhaler as prescribed; check the air quality before going out."
+   },
+   {
+    "when": "Before exercise",
+    "what": "Warm up for 10 minutes; reliever first if advised."
+   },
+   {
+    "when": "Meals",
+    "what": "A normal balanced diet with fruit and vegetables.",
+    "foods": [
+     "fruits",
+     "vegetables"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "Preventer as prescribed; keep the bedroom smoke-free and dust-free."
+   },
+   {
+    "when": "Bedtime",
+    "what": "Reliever within reach."
+   }
+  ],
+  "doctor": [
+   "Reliever doesn't help, you can't finish sentences, or lips turn blue or grey: call an ambulance",
+   "You need your reliever more than usual or wake at night with asthma",
+   "After any attack that needed emergency care"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Asthma",
+    "url": "https://www.nhs.uk/conditions/asthma/"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Asthma fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
+   }
+  ]
+ },
+ {
+  "id": "migraine",
+  "title": "Migraine and frequent headaches",
+  "category": "Brain and mind",
+  "aka": [
+   "migraine",
+   "headache",
+   "tension headache",
+   "sar dard",
+   "aadhasisi"
+  ],
+  "match": [
+   "migraine",
+   "tension(-type)? headache",
+   "headache",
+   "cephalalg",
+   "sar ?dard"
+  ],
+  "exclude": [
+   "subarachnoid",
+   "meningitis",
+   "haemorrhage",
+   "hemorrhage",
+   "giant cell"
+  ],
+  "intro": "Regular sleep, meals and water prevent many headaches. Triggers are personal, so a diary helps more than a list of banned foods.",
+  "avoid": [
+   {
+    "food": "caffeine",
+    "level": "moderate",
+    "why": "Both too much and sudden withdrawal trigger headaches.",
+    "amount": "Keep it steady, around 2 to 3 cups a day at most, and don't stop suddenly."
+   },
+   {
+    "food": "alcohol",
+    "level": "high",
+    "why": "Red wine and spirits are common migraine triggers, and alcohol dehydrates."
+   },
+   {
+    "food": "migraine_triggers",
+    "level": "moderate",
+    "why": "Some people react to these.",
+    "amount": "Avoid only the ones your diary links to your headaches."
+   }
+  ],
+  "eat": [
+   {
+    "food": "water",
+    "why": "Dehydration is a common trigger.",
+    "amount": "Enough to keep urine pale; more in heat."
+   },
+   {
+    "food": "whole_grains",
+    "why": "Steady blood sugar; skipped meals and sugar crashes trigger attacks."
+   },
+   {
+    "food": "lean_protein",
+    "why": "Regular balanced meals."
+   },
+   {
+    "food": "nuts_seeds",
+    "why": "Magnesium-rich foods are part of a healthy diet."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "More painkillers help frequent headaches.",
+    "fact": "Painkillers on more than about 10 days a month can cause daily headaches (medication-overuse headache). Talk to a doctor about prevention."
+   },
+   {
+    "myth": "Everyone with migraine should avoid chocolate and cheese.",
+    "fact": "Only some people react. A craving for chocolate can be an early sign of a migraine, not the cause."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "sleep",
+    "title": "Same sleep and wake times",
+    "detail": "Including weekends. Both too little and too much sleep trigger migraine."
+   },
+   {
+    "kind": "habit",
+    "title": "Don't skip meals",
+    "detail": "Eat at regular times; carry a snack."
+   },
+   {
+    "kind": "track",
+    "title": "Keep a headache diary",
+    "detail": "Note sleep, food, water, stress, periods and screen time for 2 months, and painkiller days."
+   },
+   {
+    "kind": "position",
+    "title": "During an attack",
+    "detail": "Lie down in a dark, quiet room. A cold pack on the forehead or neck can help."
+   },
+   {
+    "kind": "habit",
+    "title": "Screen breaks",
+    "detail": "Every 20 minutes, look at something 6 metres away for 20 seconds. Check posture and get your eyes tested."
+   },
+   {
+    "kind": "move",
+    "title": "Regular, steady exercise",
+    "detail": "30 minutes of moderate exercise most days reduces migraines. Warm up; sudden very intense exercise can trigger one."
+   },
+   {
+    "kind": "mind",
+    "title": "Manage stress",
+    "detail": "Relaxation, yoga or slow breathing; the 'let-down' after stress, like weekends, is a classic trigger."
+   }
+  ],
+  "day": [
+   {
+    "when": "On waking",
+    "what": "Same time daily; water.",
+    "foods": [
+     "water"
+    ]
+   },
+   {
+    "when": "Breakfast",
+    "what": "Never skip it.",
+    "foods": [
+     "whole_grains",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Through the day",
+    "what": "Water bottle, screen breaks, regular snacks.",
+    "foods": [
+     "water",
+     "nuts_seeds"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "Exercise and wind down."
+   },
+   {
+    "when": "Bedtime",
+    "what": "Same time; diary entry."
+   }
+  ],
+  "doctor": [
+   "Sudden, severe 'worst ever' headache, or headache with fever and stiff neck, weakness, confusion or speech trouble: call an ambulance",
+   "New headaches over 50, or headaches that change pattern or wake you",
+   "Painkillers needed on more than 10 days a month",
+   "Headache after a head injury"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Migraine",
+    "url": "https://www.nhs.uk/conditions/migraine/"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Headache disorders",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
+   }
+  ]
+ },
+ {
+  "id": "osteoarthritis",
+  "title": "Osteoarthritis (knee and hip pain)",
+  "category": "Joints, bones and muscles",
+  "aka": [
+   "knee pain",
+   "arthritis",
+   "joint pain",
+   "wear and tear",
+   "gathiya",
+   "ghutno ka dard"
+  ],
+  "match": [
+   "osteoarthrit",
+   "degenerative joint",
+   "knee arthrit",
+   "hip arthrit",
+   "spondylosis"
+  ],
+  "intro": "Movement and strength are the best treatments for osteoarthritis. Weight loss takes a lot of load off knees and hips.",
+  "avoid": [
+   {
+    "food": "sugary_drinks",
+    "level": "moderate",
+    "why": "Extra weight increases load on knees and hips."
+   },
+   {
+    "food": "sweets",
+    "level": "moderate",
+    "why": "Same reason: weight."
+   },
+   {
+    "food": "fried",
+    "level": "moderate",
+    "why": "Calorie-dense."
+   }
+  ],
+  "eat": [
+   {
+    "food": "vegetables",
+    "why": "A healthy weight takes strain off joints."
+   },
+   {
+    "food": "omega3",
+    "why": "Oily fish is part of a heart- and joint-friendly diet."
+   },
+   {
+    "food": "calcium_foods",
+    "why": "Strong bones around the joint."
+   },
+   {
+    "food": "lean_protein",
+    "why": "Protein helps build the thigh muscles that protect the knee."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Rest the joint completely.",
+    "fact": "Regular movement and strengthening reduce pain. Rest briefly only during flares."
+   },
+   {
+    "myth": "Curd, rice or sour foods make joint pain worse.",
+    "fact": "There's no evidence these worsen osteoarthritis."
+   },
+   {
+    "myth": "Walking wears out the knee faster.",
+    "fact": "Walking keeps the joint nourished and the muscles strong."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "move",
+    "title": "Low-impact exercise",
+    "detail": "Walking, cycling, swimming or water exercise, 150 minutes a week. The gym is fine: leg press, cycling and light weights. Avoid running and jumping during flares."
+   },
+   {
+    "kind": "move",
+    "title": "Strengthen your thighs",
+    "detail": "Straight-leg raises, sit-to-stand from a chair, and wall sits, daily. Strong thigh muscles protect the knee."
+   },
+   {
+    "kind": "habit",
+    "title": "Lose weight if needed",
+    "detail": "Each kilo lost takes several kilos of force off the knee with every step."
+   },
+   {
+    "kind": "position",
+    "title": "Easier positions for knees",
+    "detail": "If knees hurt, avoid deep squatting, sitting cross-legged on the floor and squat toilets; use a chair, a raised seat or a western toilet. Go upstairs with the good leg first, downstairs with the bad leg first."
+   },
+   {
+    "kind": "protect",
+    "title": "Supportive footwear and a stick",
+    "detail": "Cushioned, flat shoes. A walking stick in the hand opposite the painful side helps."
+   },
+   {
+    "kind": "habit",
+    "title": "Heat and cold",
+    "detail": "Warmth eases stiffness; a wrapped ice pack eases swelling. Keep joints warm in cold weather if it helps."
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Gentle range-of-motion moves to ease stiffness; warmth if stiff."
+   },
+   {
+    "when": "Breakfast",
+    "what": "Protein and a calcium food.",
+    "foods": [
+     "lean_protein",
+     "calcium_foods"
+    ]
+   },
+   {
+    "when": "Afternoon",
+    "what": "Strengthening exercises, 10 to 15 minutes."
+   },
+   {
+    "when": "Evening",
+    "what": "A walk, cycle or swim."
+   },
+   {
+    "when": "Dinner",
+    "what": "Vegetables and fish or another lean protein.",
+    "foods": [
+     "vegetables",
+     "omega3"
+    ]
+   }
+  ],
+  "doctor": [
+   "A hot, red, very swollen joint, or fever: get help the same day",
+   "Joint gives way, locks, or you can't bear weight",
+   "Pain that keeps you awake or stops daily life despite exercise"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Living with osteoarthritis",
+    "url": "https://www.nhs.uk/conditions/osteoarthritis/living-with/"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Osteoarthritis",
+    "url": "https://medlineplus.gov/osteoarthritis.html"
+   }
+  ]
+ },
+ {
+  "id": "osteoporosis",
+  "title": "Osteoporosis (weak bones)",
+  "category": "Joints, bones and muscles",
+  "aka": [
+   "weak bones",
+   "osteopenia",
+   "low bone density",
+   "bone loss"
+  ],
+  "match": [
+   "osteoporo",
+   "osteopeni",
+   "bone density",
+   "bone loss",
+   "fragility fracture"
+  ],
+  "intro": "Calcium, vitamin D, protein and weight-bearing exercise keep bones as strong as possible, and a safe home prevents the falls that break them.",
+  "avoid": [
+   {
+    "food": "alcohol",
+    "level": "high",
+    "why": "Regular drinking weakens bones and makes falls more likely.",
+    "amount": "Little or none."
+   },
+   {
+    "food": "salty",
+    "level": "moderate",
+    "why": "Lots of salt makes the body lose calcium."
+   },
+   {
+    "food": "caffeine",
+    "level": "moderate",
+    "why": "Large amounts slightly reduce calcium absorption.",
+    "amount": "Up to about 3 to 4 cups a day."
+   },
+   {
+    "food": "sugary_drinks",
+    "level": "moderate",
+    "why": "Colas often replace milk and are linked to lower bone density."
+   }
+  ],
+  "eat": [
+   {
+    "food": "calcium_foods",
+    "why": "Calcium is the building block of bone.",
+    "amount": "Roughly 3 servings a day; ask your doctor if you need tablets."
+   },
+   {
+    "food": "vitamin_d",
+    "why": "Vitamin D lets you absorb calcium."
+   },
+   {
+    "food": "lean_protein",
+    "why": "Protein helps bone and the muscles that prevent falls."
+   },
+   {
+    "food": "leafy_greens",
+    "why": "Calcium and vitamin K."
+   },
+   {
+    "food": "fruits",
+    "why": "Part of a bone-healthy diet."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Exercise is dangerous with weak bones.",
+    "fact": "The right exercise strengthens bones and prevents falls. Avoid only high-impact moves and deep forward bends if your doctor advises."
+   },
+   {
+    "myth": "Only women get osteoporosis.",
+    "fact": "Men get it too, especially after 70 or with steroids, smoking or heavy drinking."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "move",
+    "title": "Weight-bearing and strength exercise",
+    "detail": "Brisk walking, stair climbing, dancing, plus strength training with weights or bands twice a week. Ask before high-impact or heavy lifting."
+   },
+   {
+    "kind": "move",
+    "title": "Balance training",
+    "detail": "Tai chi, yoga or standing on one leg near a support reduce falls."
+   },
+   {
+    "kind": "protect",
+    "title": "Fall-proof your home",
+    "detail": "Night lights, no loose rugs or wires, grab bars and non-slip mats in the bathroom, and shoes with grip."
+   },
+   {
+    "kind": "protect",
+    "title": "Safe sunlight",
+    "detail": "Short spells of sun on arms and face help make vitamin D; avoid burning."
+   },
+   {
+    "kind": "position",
+    "title": "Bend with your knees",
+    "detail": "Lift by bending your knees, keep loads close, and avoid twisting or bending forward sharply."
+   },
+   {
+    "kind": "habit",
+    "title": "Stop smoking",
+    "detail": "Smoking speeds bone loss."
+   }
+  ],
+  "day": [
+   {
+    "when": "Breakfast",
+    "what": "A calcium food and protein.",
+    "foods": [
+     "calcium_foods",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Mid-morning",
+    "what": "A short walk in the sun.",
+    "foods": [
+     "vitamin_d"
+    ]
+   },
+   {
+    "when": "Lunch",
+    "what": "Greens and protein.",
+    "foods": [
+     "leafy_greens",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "Strength or balance exercises."
+   },
+   {
+    "when": "Dinner",
+    "what": "Another calcium food.",
+    "foods": [
+     "calcium_foods"
+    ]
+   }
+  ],
+  "doctor": [
+   "Sudden back pain or height loss",
+   "Any fall or broken bone from a minor bump",
+   "Taking steroid tablets for more than 3 months"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Osteoporosis",
+    "url": "https://www.nhs.uk/conditions/osteoporosis/"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Osteoporosis",
+    "url": "https://medlineplus.gov/osteoporosis.html"
+   }
+  ]
+ },
+ {
+  "id": "low-back-pain",
+  "title": "Low back pain",
+  "category": "Joints, bones and muscles",
+  "aka": [
+   "back pain",
+   "lower back pain",
+   "kamar dard",
+   "backache",
+   "lumbago",
+   "sciatica",
+   "slipped disc"
+  ],
+  "match": [
+   "back pain",
+   "backache",
+   "lumbago",
+   "sciatica",
+   "lumbar",
+   "kamar dard",
+   "mechanical back"
+  ],
+  "exclude": [
+   "cauda equina",
+   "kidney",
+   "aortic"
+  ],
+  "intro": "Most back pain gets better within weeks. Staying active is better than bed rest.",
+  "note": "Food has little direct effect on back pain, but a healthy weight reduces strain on the spine.",
+  "avoid": [
+   {
+    "food": "sugary_drinks",
+    "level": "moderate",
+    "why": "Extra weight adds load on the lower back."
+   },
+   {
+    "food": "fried",
+    "level": "moderate",
+    "why": "Same reason."
+   }
+  ],
+  "eat": [
+   {
+    "food": "water",
+    "why": "Helps the discs and keeps you active."
+   },
+   {
+    "food": "calcium_foods",
+    "why": "Healthy bones."
+   },
+   {
+    "food": "vegetables",
+    "why": "Part of a healthy weight."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Rest in bed until the pain goes.",
+    "fact": "Bed rest slows recovery. Keep moving gently within your comfort."
+   },
+   {
+    "myth": "Back pain means something is badly damaged.",
+    "fact": "Most back pain isn't caused by serious damage, and scans are rarely needed."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "move",
+    "title": "Keep moving",
+    "detail": "Short walks several times a day. Once it eases, swimming, yoga, pilates and core strengthening prevent it coming back. Avoid heavy gym lifts until pain settles."
+   },
+   {
+    "kind": "position",
+    "title": "Sleep position",
+    "detail": "On your side with a pillow between your knees, or on your back with a pillow under your knees."
+   },
+   {
+    "kind": "position",
+    "title": "Sitting",
+    "detail": "Back supported, feet flat, screen at eye level; get up and move every 30 to 45 minutes."
+   },
+   {
+    "kind": "position",
+    "title": "Lifting",
+    "detail": "Bend your knees, keep the load close, and turn with your feet rather than twisting your back."
+   },
+   {
+    "kind": "habit",
+    "title": "Heat helps",
+    "detail": "A hot water bottle or heat pack for 15 to 20 minutes eases muscle spasm."
+   },
+   {
+    "kind": "mind",
+    "title": "Stress tightens muscles",
+    "detail": "Worry about pain can make it worse. Relaxation and staying active both help."
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Gentle stretches: knees to chest, pelvic tilts."
+   },
+   {
+    "when": "Work hours",
+    "what": "Up and moving every 30 to 45 minutes."
+   },
+   {
+    "when": "Evening",
+    "what": "A walk, then heat if sore."
+   },
+   {
+    "when": "Bedtime",
+    "what": "Side-lying with a pillow between the knees."
+   }
+  ],
+  "doctor": [
+   "Numbness around the genitals or buttocks, or trouble controlling bladder or bowels: go to emergency now",
+   "Back pain after a serious fall or accident",
+   "Fever, unexplained weight loss, or history of cancer",
+   "Weakness or numbness in the legs getting worse",
+   "No better after 4 to 6 weeks"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Back pain",
+    "url": "https://www.nhs.uk/conditions/back-pain/"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Low back pain",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/low-back-pain"
+   }
+  ]
+ },
+ {
+  "id": "anxiety-stress",
+  "title": "Anxiety and stress",
+  "category": "Brain and mind",
+  "aka": [
+   "anxiety",
+   "stress",
+   "panic attacks",
+   "worry",
+   "tension",
+   "ghabrahat"
+  ],
+  "match": [
+   "anxiety",
+   "panic",
+   "stress",
+   "generali[sz]ed anxiety",
+   "\\bgad\\b",
+   "ghabrahat"
+  ],
+  "exclude": [
+   "post-traumatic",
+   "stress fracture",
+   "stress incontinence"
+  ],
+  "intro": "Daily habits calm the body's stress response. Talking therapy and other treatments work well if anxiety is getting in the way of life.",
+  "note": "If you ever feel unsafe or think about ending your life, contact a crisis line or emergency services now.",
+  "avoid": [
+   {
+    "food": "caffeine",
+    "level": "high",
+    "why": "Caffeine causes a racing heart and jitteriness that feel like anxiety.",
+    "amount": "Cut down slowly; nothing after early afternoon; avoid energy drinks."
+   },
+   {
+    "food": "alcohol",
+    "level": "high",
+    "why": "It calms briefly but worsens anxiety the next day and disturbs sleep."
+   },
+   {
+    "food": "sugary_drinks",
+    "level": "moderate",
+    "why": "Sugar highs and crashes can feel like anxiety."
+   }
+  ],
+  "eat": [
+   {
+    "food": "whole_grains",
+    "why": "Regular balanced meals keep energy and mood steadier."
+   },
+   {
+    "food": "lean_protein",
+    "why": "Part of regular meals."
+   },
+   {
+    "food": "omega3",
+    "why": "Part of a healthy, mood-friendly diet."
+   },
+   {
+    "food": "water",
+    "why": "Dehydration can cause a racing heart and dizziness."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Anxiety is a weakness you should just snap out of.",
+    "fact": "Anxiety is a common health condition and treatment works."
+   },
+   {
+    "myth": "Avoiding what makes you anxious helps.",
+    "fact": "Avoidance makes anxiety grow. Facing things in small steps, with support, shrinks it."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "mind",
+    "title": "Slow breathing",
+    "detail": "Breathe in through your nose for 4, out through your mouth for 6, for 5 minutes. Use it daily and during anxious moments."
+   },
+   {
+    "kind": "mind",
+    "title": "Ground yourself in a panic",
+    "detail": "Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. A panic attack peaks and passes within minutes."
+   },
+   {
+    "kind": "mind",
+    "title": "Set 'worry time'",
+    "detail": "Write worries down and save them for a 15-minute slot each day, rather than all day."
+   },
+   {
+    "kind": "move",
+    "title": "Move daily",
+    "detail": "Walking, yoga, sport or the gym: 150 minutes a week lowers anxiety as much as some treatments."
+   },
+   {
+    "kind": "sleep",
+    "title": "Protect your sleep",
+    "detail": "Same bed and wake times, no screens in the last hour."
+   },
+   {
+    "kind": "habit",
+    "title": "Limit news and social media",
+    "detail": "Set times to check, and turn off non-essential notifications."
+   },
+   {
+    "kind": "habit",
+    "title": "Talk to someone",
+    "detail": "A friend, family member, or a professional. Ask your doctor about talking therapy (CBT)."
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Daylight and a short walk; breakfast before coffee.",
+    "foods": [
+     "whole_grains"
+    ]
+   },
+   {
+    "when": "Midday",
+    "what": "5 minutes of slow breathing; a proper lunch.",
+    "foods": [
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Afternoon",
+    "what": "No more caffeine; worry time if needed."
+   },
+   {
+    "when": "Evening",
+    "what": "Exercise or time outdoors; time with people."
+   },
+   {
+    "when": "Bedtime",
+    "what": "Screens off an hour before; write tomorrow's list to clear your head."
+   }
+  ],
+  "doctor": [
+   "Thoughts of harming yourself: contact a crisis line or emergency services now",
+   "Chest pain, fainting or breathlessness that's new: get checked, don't assume it's anxiety",
+   "Anxiety stops you working, studying or leaving home",
+   "You rely on alcohol or pills to cope"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Generalised anxiety disorder",
+    "url": "https://www.nhs.uk/mental-health/conditions/generalised-anxiety-disorder-gad/"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Anxiety disorders",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders"
+   }
+  ]
+ },
+ {
+  "id": "insomnia",
+  "title": "Sleep problems (insomnia)",
+  "category": "Brain and mind",
+  "aka": [
+   "insomnia",
+   "can't sleep",
+   "neend nahi aati",
+   "poor sleep",
+   "sleeplessness"
+  ],
+  "match": [
+   "insomnia",
+   "sleep (problem|disorder|disturbance|difficult)",
+   "sleeplessness",
+   "poor sleep"
+  ],
+  "exclude": [
+   "apnoea",
+   "apnea"
+  ],
+  "intro": "Most sleep problems improve with a steady routine and habits that tell your body when it's time to sleep.",
+  "avoid": [
+   {
+    "food": "caffeine",
+    "level": "very_high",
+    "why": "Caffeine stays in the body for 6 to 8 hours or more.",
+    "amount": "None after early afternoon (about 8 hours before bed)."
+   },
+   {
+    "food": "alcohol",
+    "level": "high",
+    "why": "Helps you fall asleep but breaks up sleep later in the night."
+   },
+   {
+    "food": "fatty_meals",
+    "level": "high",
+    "why": "Heavy, late meals cause discomfort and reflux at night.",
+    "amount": "Finish dinner 2 to 3 hours before bed."
+   },
+   {
+    "food": "spicy",
+    "level": "moderate",
+    "why": "Late spicy meals can cause heartburn."
+   }
+  ],
+  "eat": [
+   {
+    "food": "whole_grains",
+    "why": "Regular meals help set your body clock."
+   },
+   {
+    "food": "low_fat_dairy",
+    "why": "A small, light snack if you're hungry at bedtime is fine."
+   },
+   {
+    "food": "water",
+    "why": "Drink through the day, less in the last hour to avoid night waking."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "If you can't sleep, lie in bed until you do.",
+    "fact": "Lying awake teaches your brain that bed is for worrying. Get up after about 20 minutes and do something quiet until sleepy."
+   },
+   {
+    "myth": "You can catch up all your sleep at the weekend.",
+    "fact": "Big weekend lie-ins shift your body clock and make Sunday night harder."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "sleep",
+    "title": "Same wake-up time every day",
+    "detail": "Even after a bad night and at weekends. This is the most powerful habit."
+   },
+   {
+    "kind": "sleep",
+    "title": "Bed is for sleep",
+    "detail": "No phone, work or TV in bed. If awake for about 20 minutes, get up and do something calm in dim light."
+   },
+   {
+    "kind": "sleep",
+    "title": "Dark, cool, quiet room",
+    "detail": "Blackout curtains or an eye mask, earplugs if needed, and a comfortable temperature."
+   },
+   {
+    "kind": "habit",
+    "title": "Morning light",
+    "detail": "Get outdoor daylight within an hour of waking to set your body clock."
+   },
+   {
+    "kind": "habit",
+    "title": "Screens off an hour before bed",
+    "detail": "Bright light and scrolling keep the brain alert."
+   },
+   {
+    "kind": "habit",
+    "title": "Limit naps",
+    "detail": "If you nap, keep it under 30 minutes and before 3 pm."
+   },
+   {
+    "kind": "move",
+    "title": "Exercise, but not late",
+    "detail": "Daily exercise deepens sleep; finish hard workouts 2 to 3 hours before bed."
+   },
+   {
+    "kind": "mind",
+    "title": "Wind-down routine",
+    "detail": "A warm bath, reading or slow breathing for 30 minutes. Write down worries and tomorrow's tasks before bed."
+   }
+  ],
+  "day": [
+   {
+    "when": "On waking",
+    "what": "Same time every day; daylight within an hour."
+   },
+   {
+    "when": "Breakfast",
+    "what": "Regular breakfast; coffee or tea only in the morning.",
+    "foods": [
+     "whole_grains"
+    ]
+   },
+   {
+    "when": "Afternoon",
+    "what": "No caffeine; any nap short and early."
+   },
+   {
+    "when": "Evening",
+    "what": "Exercise early in the evening; light dinner 2 to 3 hours before bed.",
+    "foods": [
+     "vegetables",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Last hour",
+    "what": "Screens off, lights dim, wind-down routine."
+   }
+  ],
+  "doctor": [
+   "Loud snoring, gasping or stopping breathing in sleep (possible sleep apnoea)",
+   "Falling asleep while driving or working",
+   "Poor sleep for more than 3 months despite these changes",
+   "Low mood or anxiety keeping you awake"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Insomnia",
+    "url": "https://www.nhs.uk/conditions/insomnia/"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Insomnia",
+    "url": "https://medlineplus.gov/insomnia.html"
+   }
+  ]
+ }
+]

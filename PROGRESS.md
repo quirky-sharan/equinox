@@ -14,6 +14,7 @@ Updated 25 December 2026. **Online on Vercel.** New versions go live when they r
 | Longer, unforced chat; try-again buttons; voice fix; calmer, more accurate results | Done 25 December. Not yet online |
 | Backup AI: 5 Cloudflare models and OpenRouter free models | Done. Keys must be added in Vercel |
 | Medical knowledge: 31 question guides, 34 WHO fact sheets, test bench of 53 patient stories | Done |
+| Diet and lifestyle: 31 conditions with foods to avoid (by level of harm) and to eat, named for 8 world regions, myths, daily routine, exercise, sleep and precautions, from WHO, NHS, NIH and ICMR-NIN. Shown with results, and as its own page. AI writes one for anything else | Done 25 December. Not yet online |
 
 ## What was wrong, and what changed
 

@@ -144,6 +144,7 @@ export default function Landing() {
       <SiteHeader>
         <a className="wide-only" href="#how">How it works</a>
         <a className="wide-only" href="#safety">Safety</a>
+        <Link className="wide-only" to="/diet-and-lifestyle">Diet and lifestyle</Link>
         <Link className="wide-only" to="/help">Urgent help</Link>
         <Link className="btn" to={known ? '/app' : '/sign-in'}>{known ? 'Open Pulse' : 'Sign in'}</Link>
       </SiteHeader>

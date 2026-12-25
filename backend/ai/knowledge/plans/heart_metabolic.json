@@ -1,0 +1,1621 @@
+[
+ {
+  "id": "type-2-diabetes",
+  "title": "Type 2 diabetes and prediabetes",
+  "category": "Heart, sugar and weight",
+  "aka": [
+   "diabetes",
+   "sugar",
+   "high blood sugar",
+   "prediabetes",
+   "insulin resistance",
+   "madhumeh",
+   "shugar"
+  ],
+  "match": [
+   "diabet",
+   "prediabet",
+   "insulin resistan",
+   "high blood sugar",
+   "hyperglyc",
+   "madhumeh"
+  ],
+  "intro": "Food, movement and sleep can lower blood sugar as much as some medicines. The aim is steady sugar through the day, not a perfect diet.",
+  "avoid": [
+   {
+    "food": "sugary_drinks",
+    "level": "very_high",
+    "why": "Sugar in liquid form raises blood sugar within minutes and doesn't fill you up.",
+    "amount": "Ideally none. Use water, plain tea or coffee, or chaas instead."
+   },
+   {
+    "food": "sweets",
+    "level": "high",
+    "why": "Large amounts of sugar and refined flour together cause big sugar spikes.",
+    "amount": "An occasional small piece, eaten straight after a meal rather than on its own."
+   },
+   {
+    "food": "refined_carbs",
+    "level": "high",
+    "why": "White flour and white rice turn into sugar quickly.",
+    "amount": "Keep starchy food to about a quarter of your plate, and swap at least half for whole grains."
+   },
+   {
+    "food": "fruit_juice",
+    "level": "high",
+    "why": "Juice and dried fruit pack the sugar of several fruits without the fibre that slows it down.",
+    "amount": "Eat the whole fruit instead; dried fruit at most a small handful."
+   },
+   {
+    "food": "fried",
+    "level": "high",
+    "why": "Extra fat and calories make weight and insulin resistance worse, and raise heart risk, which is already higher with diabetes."
+   },
+   {
+    "food": "alcohol",
+    "level": "high",
+    "why": "Alcohol can cause dangerous lows, especially with insulin or sulfonylurea tablets, and hides the warning signs of a low.",
+    "amount": "If you drink, keep it small, always with food, never on an empty stomach."
+   }
+  ],
+  "eat": [
+   {
+    "food": "vegetables",
+    "why": "Fill half your plate: fibre slows how fast sugar reaches the blood."
+   },
+   {
+    "food": "whole_grains",
+    "why": "They release sugar slowly. Keep them to about a quarter of the plate."
+   },
+   {
+    "food": "legumes",
+    "why": "Protein and fibre together keep sugar steady and you full for longer."
+   },
+   {
+    "food": "lean_protein",
+    "why": "A quarter of the plate; protein at every meal blunts the sugar rise."
+   },
+   {
+    "food": "fruits",
+    "why": "Whole fruit is fine for most people.",
+    "amount": "About 2 small servings a day, spread out, not as juice."
+   },
+   {
+    "food": "nuts_seeds",
+    "why": "A good snack that barely moves blood sugar.",
+    "amount": "A small handful (about 30 g)."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "People with diabetes can't eat any fruit.",
+    "fact": "Whole fruit in normal portions is fine and healthy. Juice and very large portions of very sweet fruit, such as ripe mango or grapes, are what spike sugar."
+   },
+   {
+    "myth": "Jaggery, honey or brown sugar are safe swaps for sugar.",
+    "fact": "They raise blood sugar almost exactly like white sugar."
+   },
+   {
+    "myth": "You must give up rice or roti completely.",
+    "fact": "Portion and what you eat with it matter more. A smaller portion with dal, vegetables and protein is fine."
+   },
+   {
+    "myth": "Bitter gourd juice or other home remedies can replace medicine.",
+    "fact": "No home remedy replaces prescribed treatment. Keep taking your medicines and tell your doctor about any remedy you use."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "move",
+    "title": "Walk after meals",
+    "detail": "A 10 to 15 minute walk after each main meal clearly lowers the sugar rise."
+   },
+   {
+    "kind": "move",
+    "title": "Exercise most days, including the gym",
+    "detail": "Aim for 150 minutes a week of brisk walking, cycling or swimming, plus muscle strengthening (weights, bands, squats) on 2 days. If you take insulin or sulfonylureas, check your sugar before exercise and carry something sweet."
+   },
+   {
+    "kind": "protect",
+    "title": "Look after your feet",
+    "detail": "Check your feet every day for cuts, blisters, colour changes or numbness. Wear clean socks and shoes that fit, and don't walk barefoot, even at home. Cut nails straight across."
+   },
+   {
+    "kind": "protect",
+    "title": "Know a low",
+    "detail": "If you take insulin or sulfonylureas, learn the signs of low sugar (shaking, sweating, confusion, sudden hunger) and carry glucose tablets or a sweet drink."
+   },
+   {
+    "kind": "track",
+    "title": "Keep a record",
+    "detail": "Check sugar as your doctor advised, write it down, and take the record to visits. Ask about HbA1c every 3 to 6 months and yearly eye, kidney and foot checks."
+   },
+   {
+    "kind": "habit",
+    "title": "Eat at regular times",
+    "detail": "Don't skip meals, especially if you take diabetes medicine. Same meal times each day keep sugar steadier."
+   },
+   {
+    "kind": "sleep",
+    "title": "Sleep 7 to 9 hours",
+    "detail": "Short or broken sleep raises blood sugar the next day. Get loud snoring or gasping at night checked, as sleep apnoea is common with diabetes."
+   },
+   {
+    "kind": "mind",
+    "title": "Ease stress",
+    "detail": "Stress hormones raise blood sugar. Ten minutes of slow breathing, a walk or something you enjoy each day helps."
+   },
+   {
+    "kind": "habit",
+    "title": "Stop smoking",
+    "detail": "Smoking with diabetes sharply raises the risk of heart attack, stroke and foot problems. Ask your doctor about free help to quit."
+   }
+  ],
+  "day": [
+   {
+    "when": "On waking",
+    "what": "A glass of water. Check your feet when you put on socks."
+   },
+   {
+    "when": "Breakfast",
+    "what": "Whole grain plus protein, no sugary drink.",
+    "foods": [
+     "whole_grains",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Mid-morning",
+    "what": "One whole fruit or a small handful of nuts, only if hungry.",
+    "foods": [
+     "fruits",
+     "nuts_seeds"
+    ]
+   },
+   {
+    "when": "Lunch",
+    "what": "Half plate vegetables, a quarter whole grains, a quarter protein. Then a 10 to 15 minute walk.",
+    "foods": [
+     "vegetables",
+     "legumes"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "Exercise if you can, and a light snack if needed.",
+    "foods": [
+     "nuts_seeds"
+    ]
+   },
+   {
+    "when": "Dinner",
+    "what": "Early and lighter, same plate pattern, then a short walk.",
+    "foods": [
+     "vegetables",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Bedtime",
+    "what": "Screens off, same time each night, 7 to 9 hours of sleep."
+   }
+  ],
+  "doctor": [
+   "Sugar readings stay above the target your doctor set, or you feel very thirsty and pass urine a lot",
+   "Low sugars happen often or you needed help with a low",
+   "A cut, blister or sore on your foot isn't healing, or looks red, swollen or smelly",
+   "You feel drowsy, confused, are vomiting or breathing fast: get urgent help"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Type 2 diabetes: food and keeping active",
+    "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Diabetes fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Diabetes type 2",
+    "url": "https://medlineplus.gov/diabetestype2.html"
+   }
+  ]
+ },
+ {
+  "id": "high-blood-pressure",
+  "title": "High blood pressure",
+  "category": "Heart, sugar and weight",
+  "aka": [
+   "hypertension",
+   "BP",
+   "high BP",
+   "blood pressure"
+  ],
+  "match": [
+   "hypertens",
+   "high blood pressure",
+   "high bp",
+   "raised blood pressure"
+  ],
+  "intro": "High blood pressure rarely causes symptoms, but it strains the heart, brain and kidneys. Less salt and more movement can lower it within weeks.",
+  "avoid": [
+   {
+    "food": "salty",
+    "level": "very_high",
+    "why": "Salt is the biggest food cause of high blood pressure.",
+    "amount": "WHO advises under 5 g of salt a day in total (about one level teaspoon), including what's already in food."
+   },
+   {
+    "food": "processed_meat",
+    "level": "high",
+    "why": "Very high in salt and preservatives."
+   },
+   {
+    "food": "alcohol",
+    "level": "high",
+    "why": "Regular drinking raises blood pressure and can weaken some medicines.",
+    "amount": "Best kept to little or none."
+   },
+   {
+    "food": "saturated_fat",
+    "level": "high",
+    "why": "Raises cholesterol, which adds to the strain on your arteries."
+   },
+   {
+    "food": "caffeine",
+    "level": "moderate",
+    "why": "Large amounts raise blood pressure for a few hours.",
+    "amount": "Up to about 3 to 4 cups of tea or coffee a day is fine for most people; avoid energy drinks."
+   },
+   {
+    "food": "grapefruit",
+    "level": "moderate",
+    "why": "Only matters with some blood pressure medicines (certain calcium-channel blockers), where it raises the medicine level. Ask your pharmacist."
+   }
+  ],
+  "eat": [
+   {
+    "food": "vegetables",
+    "why": "The DASH eating plan, proven to lower blood pressure, is built on vegetables and fruit.",
+    "amount": "4 to 5 servings a day."
+   },
+   {
+    "food": "fruits",
+    "why": "Potassium and fibre help lower pressure.",
+    "amount": "4 to 5 servings a day."
+   },
+   {
+    "food": "high_potassium",
+    "why": "Potassium helps the body get rid of salt. Skip this if you have kidney disease or take medicines that raise potassium: ask your doctor."
+   },
+   {
+    "food": "legumes",
+    "why": "Protein and fibre without the salt and fat of processed meat."
+   },
+   {
+    "food": "whole_grains",
+    "why": "Part of the DASH plan; swap white for whole."
+   },
+   {
+    "food": "low_fat_dairy",
+    "why": "Calcium-rich low-fat dairy is part of DASH.",
+    "amount": "2 to 3 servings a day."
+   },
+   {
+    "food": "nuts_seeds",
+    "why": "Unsalted nuts a few times a week.",
+    "amount": "A small handful."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Sea salt, rock salt or pink salt is healthier.",
+    "fact": "They contain almost the same sodium as table salt. Use less of any salt; flavour with lemon, herbs and spices."
+   },
+   {
+    "myth": "I feel fine, so my blood pressure must be fine.",
+    "fact": "High blood pressure usually has no symptoms at all. Only measuring tells you."
+   },
+   {
+    "myth": "Once my readings are normal I can stop the tablets.",
+    "fact": "Normal readings often mean the medicine is working. Never stop without talking to your doctor."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "move",
+    "title": "Move most days",
+    "detail": "150 minutes a week of brisk walking, cycling, swimming or dancing. The gym is good too: lift moderate weights with steady breathing. Avoid very heavy lifts with breath-holding until your pressure is controlled."
+   },
+   {
+    "kind": "track",
+    "title": "Measure at home the right way",
+    "detail": "Sit quietly for 5 minutes, back supported, feet flat, arm resting at heart level. Take 2 readings a minute apart, morning and evening, for a week before a visit, and write them down."
+   },
+   {
+    "kind": "habit",
+    "title": "Cook with less salt",
+    "detail": "Add salt at the end, cut down slowly (taste adjusts in 2 to 3 weeks), and use lemon, garlic, herbs and spices. Read labels: over 1.5 g salt per 100 g is high."
+   },
+   {
+    "kind": "habit",
+    "title": "Reach a healthier weight",
+    "detail": "Losing even 5 kg can lower the top number by around 5 points."
+   },
+   {
+    "kind": "sleep",
+    "title": "Sleep 7 to 9 hours",
+    "detail": "Short sleep and untreated sleep apnoea raise blood pressure. Get loud snoring checked."
+   },
+   {
+    "kind": "mind",
+    "title": "Make time to unwind",
+    "detail": "Slow breathing (in for 4, out for 6) for 5 minutes, yoga or a daily walk lowers stress-related spikes."
+   },
+   {
+    "kind": "protect",
+    "title": "Keep warm in cold weather",
+    "detail": "Blood pressure tends to be higher in winter. Dress in layers and avoid sudden heavy exertion in the cold."
+   },
+   {
+    "kind": "habit",
+    "title": "Stop smoking and chewing tobacco",
+    "detail": "Each cigarette or chew raises pressure, and together they multiply stroke and heart risk."
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Take your blood pressure reading before breakfast and medicines, if you're monitoring."
+   },
+   {
+    "when": "Breakfast",
+    "what": "Whole grains with fruit and low-fat dairy; no salty extras.",
+    "foods": [
+     "whole_grains",
+     "low_fat_dairy"
+    ]
+   },
+   {
+    "when": "Lunch",
+    "what": "Plenty of vegetables and dal or beans; no pickle or papad on the side.",
+    "foods": [
+     "vegetables",
+     "legumes"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "30 minutes of brisk walking or other exercise; fruit or unsalted nuts as a snack.",
+    "foods": [
+     "fruits",
+     "nuts_seeds"
+    ]
+   },
+   {
+    "when": "Dinner",
+    "what": "Light, home-cooked, with little added salt.",
+    "foods": [
+     "vegetables",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Bedtime",
+    "what": "Evening reading if monitoring; screens off and a regular bedtime."
+   }
+  ],
+  "doctor": [
+   "A reading of 180/120 or higher with chest pain, breathlessness, weakness, confusion, trouble speaking or vision changes: call an ambulance",
+   "A reading of 180/120 or higher without symptoms: recheck after 5 minutes and contact a doctor the same day",
+   "Home readings stay above 135/85"
+  ],
+  "sources": [
+   {
+    "publisher": "WHO",
+    "title": "Hypertension fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+   },
+   {
+    "publisher": "NHLBI (NIH)",
+    "title": "DASH eating plan",
+    "url": "https://www.nhlbi.nih.gov/health/dash-eating-plan"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Sodium reduction",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction"
+   }
+  ],
+  "exclude": [
+   "low blood pressure",
+   "hypotens",
+   "pulmonary",
+   "intracranial",
+   "portal"
+  ]
+ },
+ {
+  "id": "high-cholesterol",
+  "title": "High cholesterol",
+  "category": "Heart, sugar and weight",
+  "aka": [
+   "cholesterol",
+   "hyperlipidaemia",
+   "high triglycerides",
+   "lipids",
+   "dyslipidaemia"
+  ],
+  "match": [
+   "cholesterol",
+   "lipid",
+   "triglycerid",
+   "hyperlipid",
+   "dyslipid"
+  ],
+  "intro": "Cholesterol builds up quietly in the arteries. The type of fat you eat matters more than the cholesterol in food.",
+  "avoid": [
+   {
+    "food": "trans_fat",
+    "level": "severe",
+    "why": "Trans fats raise bad cholesterol and lower good cholesterol at the same time. WHO calls for removing them from food entirely.",
+    "amount": "None."
+   },
+   {
+    "food": "saturated_fat",
+    "level": "very_high",
+    "why": "The main food driver of high LDL ('bad') cholesterol.",
+    "amount": "Swap butter and ghee for small amounts of vegetable oil; trim fat off meat."
+   },
+   {
+    "food": "fried",
+    "level": "high",
+    "why": "Often cooked in saturated or reused oil."
+   },
+   {
+    "food": "processed_meat",
+    "level": "high",
+    "why": "High in saturated fat and salt."
+   },
+   {
+    "food": "sweets",
+    "level": "high",
+    "why": "Sugar and refined flour raise triglycerides."
+   },
+   {
+    "food": "alcohol",
+    "level": "high",
+    "why": "Raises triglycerides and adds calories."
+   },
+   {
+    "food": "grapefruit",
+    "level": "moderate",
+    "why": "Only matters with some statins (such as simvastatin or atorvastatin), where it raises the medicine level. Ask your pharmacist."
+   }
+  ],
+  "eat": [
+   {
+    "food": "whole_grains",
+    "why": "Oats and barley contain a soluble fibre (beta-glucan) that lowers cholesterol.",
+    "amount": "Oats or barley daily if you can."
+   },
+   {
+    "food": "legumes",
+    "why": "Soluble fibre and protein without saturated fat."
+   },
+   {
+    "food": "nuts_seeds",
+    "why": "Unsalted nuts lower LDL cholesterol.",
+    "amount": "A small handful a day."
+   },
+   {
+    "food": "omega3",
+    "why": "Oily fish lowers triglycerides and protects the heart.",
+    "amount": "Two portions a week, one of them oily."
+   },
+   {
+    "food": "healthy_oils",
+    "why": "Unsaturated oils in place of butter, ghee or palm oil lower LDL."
+   },
+   {
+    "food": "fruits",
+    "why": "Fibre and protective plant compounds."
+   },
+   {
+    "food": "vegetables",
+    "why": "At least 5 portions of fruit and vegetables a day."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Eggs are banned with high cholesterol.",
+    "fact": "For most people, an egg a day is fine. Saturated fat affects blood cholesterol far more than the cholesterol in eggs."
+   },
+   {
+    "myth": "Thin or young people can't have high cholesterol.",
+    "fact": "Genes play a big part, and South Asians tend to have risky cholesterol patterns at lower weights. A blood test is the only way to know."
+   },
+   {
+    "myth": "Coconut oil is heart-healthy.",
+    "fact": "It is very high in saturated fat and raises LDL cholesterol. Use it sparingly."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "move",
+    "title": "Exercise raises good cholesterol",
+    "detail": "150 minutes a week of brisk walking, cycling, swimming or gym work. Strength training on 2 days adds to the benefit."
+   },
+   {
+    "kind": "habit",
+    "title": "Stop smoking",
+    "detail": "Smoking lowers good cholesterol and damages arteries. Benefits start within weeks of quitting."
+   },
+   {
+    "kind": "habit",
+    "title": "Reach a healthier weight",
+    "detail": "Losing 5 to 10% of your weight lowers triglycerides and LDL."
+   },
+   {
+    "kind": "track",
+    "title": "Recheck",
+    "detail": "Ask your doctor when to repeat the lipid test, usually 3 months after changes or starting treatment."
+   },
+   {
+    "kind": "sleep",
+    "title": "Sleep 7 to 9 hours",
+    "detail": "Regular, enough sleep supports weight and heart health."
+   }
+  ],
+  "day": [
+   {
+    "when": "Breakfast",
+    "what": "Oats or another whole grain, with fruit.",
+    "foods": [
+     "whole_grains",
+     "fruits"
+    ]
+   },
+   {
+    "when": "Mid-morning",
+    "what": "A small handful of unsalted nuts.",
+    "foods": [
+     "nuts_seeds"
+    ]
+   },
+   {
+    "when": "Lunch",
+    "what": "Dal or beans with vegetables, cooked in a little vegetable oil.",
+    "foods": [
+     "legumes",
+     "vegetables"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "30 to 45 minutes of exercise."
+   },
+   {
+    "when": "Dinner",
+    "what": "Fish or another lean protein, vegetables, a small portion of whole grains.",
+    "foods": [
+     "omega3",
+     "lean_protein"
+    ]
+   }
+  ],
+  "doctor": [
+   "Chest pain, pressure or tightness, especially with exertion: call an ambulance if it lasts more than a few minutes",
+   "Yellow bumps on the eyelids or tendons, or a parent or sibling had a heart attack young",
+   "Muscle aches that start after beginning a cholesterol medicine"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "How to lower your cholesterol",
+    "url": "https://www.nhs.uk/conditions/high-cholesterol/how-to-lower-your-cholesterol/"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Trans fat",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/trans-fat"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Cholesterol",
+    "url": "https://medlineplus.gov/cholesterol.html"
+   }
+  ]
+ },
+ {
+  "id": "heart-disease",
+  "title": "Heart disease (angina, after a heart attack)",
+  "category": "Heart, sugar and weight",
+  "aka": [
+   "coronary heart disease",
+   "coronary artery disease",
+   "angina",
+   "heart attack recovery",
+   "ischaemic heart disease",
+   "CAD"
+  ],
+  "match": [
+   "coronary",
+   "angina",
+   "heart attack",
+   "myocardial infarct",
+   "isch(a)?emic heart"
+  ],
+  "intro": "Food and daily habits are a big part of protecting the heart after angina or a heart attack, alongside your medicines and cardiac rehab.",
+  "avoid": [
+   {
+    "food": "trans_fat",
+    "level": "severe",
+    "why": "Directly raises the risk of another heart attack.",
+    "amount": "None."
+   },
+   {
+    "food": "salty",
+    "level": "very_high",
+    "why": "Raises blood pressure and fluid load on the heart.",
+    "amount": "Under 5 g of salt a day; less if you have heart failure and your doctor says so."
+   },
+   {
+    "food": "saturated_fat",
+    "level": "very_high",
+    "why": "Raises the LDL cholesterol that clogs arteries."
+   },
+   {
+    "food": "processed_meat",
+    "level": "high",
+    "why": "Salt plus saturated fat."
+   },
+   {
+    "food": "fried",
+    "level": "high",
+    "why": "Usually cooked in saturated or reused oil."
+   },
+   {
+    "food": "alcohol",
+    "level": "high",
+    "why": "Raises blood pressure and can trigger irregular heartbeats.",
+    "amount": "Little or none; ask your doctor what's safe with your medicines."
+   },
+   {
+    "food": "sugary_drinks",
+    "level": "high",
+    "why": "Energy drinks can trigger palpitations; sugary drinks add weight and raise triglycerides."
+   }
+  ],
+  "eat": [
+   {
+    "food": "vegetables",
+    "why": "A Mediterranean-style pattern rich in vegetables lowers the risk of another event."
+   },
+   {
+    "food": "fruits",
+    "why": "Fibre, potassium and protective plant compounds."
+   },
+   {
+    "food": "whole_grains",
+    "why": "Oats and barley lower cholesterol."
+   },
+   {
+    "food": "legumes",
+    "why": "Protein without saturated fat."
+   },
+   {
+    "food": "omega3",
+    "why": "Oily fish protects the heart.",
+    "amount": "Two portions of fish a week, one oily."
+   },
+   {
+    "food": "nuts_seeds",
+    "why": "Unsalted nuts lower LDL.",
+    "amount": "A small handful a day."
+   },
+   {
+    "food": "healthy_oils",
+    "why": "Use small amounts in place of butter, ghee or palm oil."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "After a heart attack you should rest and avoid exercise.",
+    "fact": "Supervised, gradually increasing activity (cardiac rehab) lowers the chance of another heart attack. Ask to be referred."
+   },
+   {
+    "myth": "Once the stent is in, the problem is fixed.",
+    "fact": "A stent treats one narrowing. Diet, exercise, not smoking and medicines protect the rest of the arteries."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "move",
+    "title": "Build up activity with cardiac rehab",
+    "detail": "Walk a little more each day. Check with your doctor before starting the gym, heavy lifting or competitive sport, and stop if you get chest pain, dizziness or unusual breathlessness."
+   },
+   {
+    "kind": "protect",
+    "title": "Know what to do with chest pain",
+    "detail": "If you have a prescribed spray or tablet (GTN) for angina, keep it with you and use it as your doctor told you. If pain isn't gone 5 minutes after the second dose, call an ambulance."
+   },
+   {
+    "kind": "protect",
+    "title": "Take care in extreme weather",
+    "detail": "Cold air and heat both strain the heart. In cold weather wear layers, gloves and a scarf over your mouth; avoid exertion in the hottest part of the day."
+   },
+   {
+    "kind": "protect",
+    "title": "Get the yearly flu vaccine",
+    "detail": "Flu raises the risk of heart attack in the weeks after infection. Ask about flu and COVID-19 vaccines."
+   },
+   {
+    "kind": "habit",
+    "title": "Quit all tobacco",
+    "detail": "Stopping smoking halves the risk of another heart attack. Avoid second-hand smoke too."
+   },
+   {
+    "kind": "mind",
+    "title": "Look after your mood",
+    "detail": "Low mood and worry are common after a heart attack and slow recovery. Talk to your doctor or rehab team; it is treatable."
+   },
+   {
+    "kind": "sleep",
+    "title": "Sleep 7 to 9 hours",
+    "detail": "Get loud snoring with pauses checked: untreated sleep apnoea strains the heart."
+   }
+  ],
+  "day": [
+   {
+    "when": "Morning",
+    "what": "Medicines at the same time each day; a gentle warm-up before activity."
+   },
+   {
+    "when": "Breakfast",
+    "what": "Oats or another whole grain with fruit.",
+    "foods": [
+     "whole_grains",
+     "fruits"
+    ]
+   },
+   {
+    "when": "Late morning",
+    "what": "Your walk or rehab exercise, building up week by week."
+   },
+   {
+    "when": "Lunch",
+    "what": "Vegetables and dal or fish, little salt.",
+    "foods": [
+     "vegetables",
+     "legumes"
+    ]
+   },
+   {
+    "when": "Dinner",
+    "what": "Light and early; no heavy meal before bed.",
+    "foods": [
+     "vegetables",
+     "omega3"
+    ]
+   },
+   {
+    "when": "Bedtime",
+    "what": "Regular sleep time; keep any angina spray by the bed."
+   }
+  ],
+  "doctor": [
+   "Chest pain or pressure lasting more than a few minutes, or not settling with your prescribed spray: call an ambulance",
+   "Breathlessness lying flat, swollen ankles or sudden weight gain over a few days",
+   "Fainting, a racing or very irregular heartbeat"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Coronary heart disease: prevention",
+    "url": "https://www.nhs.uk/conditions/coronary-heart-disease/prevention/"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Cardiovascular diseases fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Coronary artery disease",
+    "url": "https://medlineplus.gov/coronaryarterydisease.html"
+   }
+  ]
+ },
+ {
+  "id": "fatty-liver",
+  "title": "Fatty liver",
+  "category": "Heart, sugar and weight",
+  "aka": [
+   "NAFLD",
+   "MASLD",
+   "non-alcoholic fatty liver disease",
+   "hepatic steatosis",
+   "grade 1 fatty liver"
+  ],
+  "match": [
+   "fatty liver",
+   "nafld",
+   "masld",
+   "nash",
+   "steatosis",
+   "steatohep"
+  ],
+  "intro": "Fatty liver can improve and even reverse. Losing 7 to 10% of your weight over several months is the most effective step.",
+  "avoid": [
+   {
+    "food": "alcohol",
+    "level": "very_high",
+    "why": "Alcohol adds direct damage to an already stressed liver.",
+    "amount": "Ideally none."
+   },
+   {
+    "food": "sugary_drinks",
+    "level": "very_high",
+    "why": "Fructose in sugary drinks is turned into fat inside the liver."
+   },
+   {
+    "food": "fruit_juice",
+    "level": "high",
+    "why": "Concentrated fruit sugar without the fibre."
+   },
+   {
+    "food": "sweets",
+    "level": "high",
+    "why": "Sugar and refined flour feed liver fat."
+   },
+   {
+    "food": "refined_carbs",
+    "level": "high",
+    "why": "Large portions of white starch drive weight gain and liver fat."
+   },
+   {
+    "food": "fried",
+    "level": "high",
+    "why": "Extra calories and unhealthy fats."
+   },
+   {
+    "food": "saturated_fat",
+    "level": "high",
+    "why": "Raises liver fat and heart risk; fatty liver also raises heart risk."
+   }
+  ],
+  "eat": [
+   {
+    "food": "vegetables",
+    "why": "Half your plate; low in calories and high in fibre."
+   },
+   {
+    "food": "whole_grains",
+    "why": "In place of white starches, in modest portions."
+   },
+   {
+    "food": "legumes",
+    "why": "Filling protein and fibre."
+   },
+   {
+    "food": "lean_protein",
+    "why": "Keeps you full while you cut calories."
+   },
+   {
+    "food": "omega3",
+    "why": "Oily fish may reduce liver fat.",
+    "amount": "Twice a week."
+   },
+   {
+    "food": "nuts_seeds",
+    "why": "Healthy fats, in small portions.",
+    "amount": "A small handful."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Liver detox drinks or herbal cleanses clear fatty liver.",
+    "fact": "There's no evidence they work, and some herbal products harm the liver. Weight loss and activity are what work."
+   },
+   {
+    "myth": "Only people who drink get fatty liver.",
+    "fact": "The most common kind is linked to weight, diabetes and diet, not alcohol."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "move",
+    "title": "Exercise reduces liver fat even before weight drops",
+    "detail": "150 to 300 minutes a week of brisk walking, cycling, swimming or gym work, plus strength training twice a week."
+   },
+   {
+    "kind": "habit",
+    "title": "Lose weight slowly",
+    "detail": "Aim for about 0.5 to 1 kg a week. Crash diets can worsen liver inflammation."
+   },
+   {
+    "kind": "habit",
+    "title": "Check before supplements or herbal remedies",
+    "detail": "Many supplements, including some herbal and bodybuilding products, can harm the liver. Ask your doctor or pharmacist first."
+   },
+   {
+    "kind": "protect",
+    "title": "Ask about hepatitis vaccines",
+    "detail": "Your doctor may suggest hepatitis A and B vaccines to protect your liver."
+   },
+   {
+    "kind": "track",
+    "title": "Check sugar and cholesterol",
+    "detail": "Fatty liver often comes with diabetes and high cholesterol; ask for those tests."
+   },
+   {
+    "kind": "sleep",
+    "title": "Sleep 7 to 9 hours",
+    "detail": "Short sleep makes weight loss harder."
+   }
+  ],
+  "day": [
+   {
+    "when": "Breakfast",
+    "what": "Protein and whole grain, no sweet drink.",
+    "foods": [
+     "lean_protein",
+     "whole_grains"
+    ]
+   },
+   {
+    "when": "Lunch",
+    "what": "Half plate vegetables, dal or beans, a small portion of whole grains.",
+    "foods": [
+     "vegetables",
+     "legumes"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "30 to 60 minutes of exercise."
+   },
+   {
+    "when": "Dinner",
+    "what": "Light, early, mostly vegetables and protein.",
+    "foods": [
+     "vegetables",
+     "omega3"
+    ]
+   }
+  ],
+  "doctor": [
+   "Yellow eyes or skin",
+   "Swelling of the belly or legs",
+   "Vomiting blood or black stools: get urgent help",
+   "Confusion or unusual sleepiness: get urgent help"
+  ],
+  "sources": [
+   {
+    "publisher": "NIDDK (NIH)",
+    "title": "Eating, diet and nutrition for NAFLD",
+    "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition"
+   },
+   {
+    "publisher": "NHS",
+    "title": "Non-alcoholic fatty liver disease",
+    "url": "https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/"
+   }
+  ]
+ },
+ {
+  "id": "pcos",
+  "title": "PCOS (polycystic ovary syndrome)",
+  "category": "Hormones",
+  "aka": [
+   "PCOD",
+   "polycystic ovaries",
+   "PMOS"
+  ],
+  "match": [
+   "pcos",
+   "pcod",
+   "polycystic",
+   "pmos"
+  ],
+  "intro": "PCOS often comes with insulin resistance. Steady blood sugar, regular movement and good sleep help periods, skin and weight.",
+  "avoid": [
+   {
+    "food": "sugary_drinks",
+    "level": "high",
+    "why": "Sugar spikes push insulin up, which drives PCOS hormones."
+   },
+   {
+    "food": "refined_carbs",
+    "level": "high",
+    "why": "Quick-release starch raises insulin."
+   },
+   {
+    "food": "sweets",
+    "level": "high",
+    "why": "Sugar and refined flour together."
+   },
+   {
+    "food": "fried",
+    "level": "moderate",
+    "why": "Extra calories make weight harder to manage."
+   }
+  ],
+  "eat": [
+   {
+    "food": "whole_grains",
+    "why": "Slow-release carbohydrates."
+   },
+   {
+    "food": "legumes",
+    "why": "Protein and fibre that steady blood sugar."
+   },
+   {
+    "food": "vegetables",
+    "why": "Half your plate."
+   },
+   {
+    "food": "lean_protein",
+    "why": "Protein at every meal keeps you full."
+   },
+   {
+    "food": "nuts_seeds",
+    "why": "Healthy fats, in small amounts."
+   },
+   {
+    "food": "fruits",
+    "why": "Whole fruit rather than juice."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Everyone with PCOS must go gluten-free and dairy-free.",
+    "fact": "There's no good evidence for that. Fewer refined carbs and sugars is what helps."
+   },
+   {
+    "myth": "PCOS means you can't get pregnant.",
+    "fact": "Many people with PCOS get pregnant, sometimes with help. Talk to your doctor when you're planning."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "move",
+    "title": "Mix cardio and strength",
+    "detail": "150 minutes of moderate exercise a week plus strength training twice a week improves insulin sensitivity, even without weight loss. The gym is a good fit."
+   },
+   {
+    "kind": "habit",
+    "title": "Small weight changes matter",
+    "detail": "If you're above a healthy weight, losing 5% can make periods more regular."
+   },
+   {
+    "kind": "sleep",
+    "title": "Keep a regular sleep time",
+    "detail": "7 to 9 hours. Poor sleep worsens insulin resistance; get loud snoring checked."
+   },
+   {
+    "kind": "mind",
+    "title": "Manage stress",
+    "detail": "PCOS can affect mood and body image. Exercise, talking to someone and slow breathing help; ask for support if you feel low."
+   },
+   {
+    "kind": "track",
+    "title": "Track your periods",
+    "detail": "Note dates and flow. Ask your doctor about yearly blood sugar checks."
+   }
+  ],
+  "day": [
+   {
+    "when": "Breakfast",
+    "what": "Protein plus whole grain.",
+    "foods": [
+     "lean_protein",
+     "whole_grains"
+    ]
+   },
+   {
+    "when": "Lunch",
+    "what": "Vegetables, dal or beans, a small portion of whole grains.",
+    "foods": [
+     "vegetables",
+     "legumes"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "Exercise: alternate cardio and strength days."
+   },
+   {
+    "when": "Dinner",
+    "what": "Lighter, vegetables and protein.",
+    "foods": [
+     "vegetables",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Bedtime",
+    "what": "Same time each night."
+   }
+  ],
+  "doctor": [
+   "No period for 3 months or more",
+   "Very heavy bleeding",
+   "Trying to get pregnant for over 6 to 12 months",
+   "Very low mood"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Polycystic ovary syndrome",
+    "url": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Polycystic ovary syndrome",
+    "url": "https://medlineplus.gov/polycysticovarysyndrome.html"
+   }
+  ]
+ },
+ {
+  "id": "hypothyroidism",
+  "title": "Underactive thyroid (hypothyroidism)",
+  "category": "Hormones",
+  "aka": [
+   "thyroid",
+   "low thyroid",
+   "hypothyroid",
+   "Hashimoto's"
+  ],
+  "match": [
+   "hypothyroid",
+   "underactive thyroid",
+   "hashimoto"
+  ],
+  "intro": "Thyroid tablets do most of the work. Food and habits help with tiredness, weight and getting the most from your medicine.",
+  "avoid": [
+   {
+    "food": "seaweed_iodine",
+    "level": "high",
+    "why": "Too much iodine can make some thyroid conditions worse. Don't take iodine or kelp supplements unless your doctor says so."
+   },
+   {
+    "food": "sweets",
+    "level": "moderate",
+    "why": "Weight gain is easier with an underactive thyroid."
+   },
+   {
+    "food": "fried",
+    "level": "moderate",
+    "why": "Extra calories; cholesterol is often higher too."
+   }
+  ],
+  "eat": [
+   {
+    "food": "iodised_salt",
+    "why": "Normal iodine intake matters, especially in areas where iodine deficiency is common. Use iodised salt, in small amounts."
+   },
+   {
+    "food": "fibre_boosters",
+    "why": "Constipation is common with low thyroid."
+   },
+   {
+    "food": "vegetables",
+    "why": "Cooked cabbage, cauliflower and broccoli are fine in normal amounts."
+   },
+   {
+    "food": "lean_protein",
+    "why": "Helps with fullness and energy."
+   },
+   {
+    "food": "water",
+    "why": "Helps with constipation."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "You must avoid cabbage, cauliflower, broccoli and soy.",
+    "fact": "Normal cooked amounts are fine. Only very large raw amounts, with low iodine, might matter."
+   },
+   {
+    "myth": "Thyroid supplements or 'natural thyroid boosters' help.",
+    "fact": "They can contain hormones or large amounts of iodine and may cause harm. Ask your doctor."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "habit",
+    "title": "Take your tablet the same way every day",
+    "detail": "Usually on an empty stomach with water, at the same time each day. Ask your pharmacist how long to wait before breakfast, coffee, and calcium or iron tablets, as they reduce absorption."
+   },
+   {
+    "kind": "track",
+    "title": "Get your blood test",
+    "detail": "A TSH test is usually repeated 6 to 8 weeks after any dose change, then about once a year."
+   },
+   {
+    "kind": "move",
+    "title": "Stay active",
+    "detail": "Walking, cycling or the gym help with tiredness, weight and mood. Build up slowly if you feel very tired."
+   },
+   {
+    "kind": "protect",
+    "title": "Dress warmly",
+    "detail": "Feeling cold is common. Wear layers and socks in cool weather."
+   },
+   {
+    "kind": "sleep",
+    "title": "Keep regular sleep",
+    "detail": "Tiredness is a symptom; a steady routine helps while your dose is being adjusted."
+   }
+  ],
+  "day": [
+   {
+    "when": "On waking",
+    "what": "Thyroid tablet with water, on an empty stomach."
+   },
+   {
+    "when": "Breakfast",
+    "what": "After the wait your pharmacist advised; whole grain and protein.",
+    "foods": [
+     "whole_grains",
+     "lean_protein"
+    ]
+   },
+   {
+    "when": "Lunch",
+    "what": "Vegetables and a fibre-rich meal.",
+    "foods": [
+     "vegetables",
+     "fibre_boosters"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "A walk or exercise."
+   },
+   {
+    "when": "Dinner",
+    "what": "Balanced and light.",
+    "foods": [
+     "vegetables",
+     "lean_protein"
+    ]
+   }
+  ],
+  "doctor": [
+   "Very slow heartbeat, swelling, confusion or extreme drowsiness: get urgent help",
+   "Palpitations, shaking or weight loss after a dose change (dose may be too high)",
+   "Pregnant or planning pregnancy: your dose often needs changing early"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Underactive thyroid",
+    "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Hypothyroidism",
+    "url": "https://medlineplus.gov/hypothyroidism.html"
+   }
+  ]
+ },
+ {
+  "id": "gout",
+  "title": "Gout and high uric acid",
+  "category": "Joints, bones and muscles",
+  "aka": [
+   "uric acid",
+   "hyperuricaemia",
+   "gouty arthritis"
+  ],
+  "match": [
+   "gout",
+   "uric acid",
+   "hyperuric",
+   "urate"
+  ],
+  "intro": "Gout attacks happen when uric acid crystals form in a joint. Alcohol, some meats and seafood, and sugary drinks are the main food triggers.",
+  "avoid": [
+   {
+    "food": "alcohol",
+    "level": "very_high",
+    "why": "Beer and spirits raise uric acid and trigger attacks.",
+    "amount": "None during an attack; ideally little or none at all."
+   },
+   {
+    "food": "organ_meat",
+    "level": "very_high",
+    "why": "The richest source of purines, which become uric acid."
+   },
+   {
+    "food": "purine_seafood",
+    "level": "high",
+    "why": "High in purines."
+   },
+   {
+    "food": "sugary_drinks",
+    "level": "high",
+    "why": "Fructose raises uric acid quickly."
+   },
+   {
+    "food": "red_meat",
+    "level": "high",
+    "why": "Moderate to high in purines.",
+    "amount": "Small portions, a few times a week at most."
+   },
+   {
+    "food": "fruit_juice",
+    "level": "moderate",
+    "why": "Also high in fructose."
+   }
+  ],
+  "eat": [
+   {
+    "food": "water",
+    "why": "Helps the kidneys clear uric acid.",
+    "amount": "About 2 litres or more a day unless your doctor limits fluids."
+   },
+   {
+    "food": "low_fat_dairy",
+    "why": "Low-fat dairy is linked to lower uric acid."
+   },
+   {
+    "food": "vegetables",
+    "why": "Including those with purines, which don't raise gout risk."
+   },
+   {
+    "food": "legumes",
+    "why": "Plant protein in place of meat."
+   },
+   {
+    "food": "whole_grains",
+    "why": "Help with weight, which lowers uric acid."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Avoid dal, spinach, tomatoes, mushrooms and other plant purines.",
+    "fact": "Purines from plants are not linked to gout attacks. Meat, seafood, alcohol and sugary drinks are what matter."
+   },
+   {
+    "myth": "Stop your gout medicine during an attack.",
+    "fact": "Don't stop uric acid-lowering medicine without your doctor's advice, even during an attack."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "position",
+    "title": "During an attack: rest and raise the joint",
+    "detail": "Keep the joint raised and still. Hold an ice pack wrapped in a towel on it for up to 20 minutes at a time. Keep bedsheets off it with a pillow or a box under the sheet."
+   },
+   {
+    "kind": "habit",
+    "title": "Lose weight slowly",
+    "detail": "Gradual weight loss lowers uric acid. Fasting and crash diets can trigger attacks."
+   },
+   {
+    "kind": "move",
+    "title": "Stay active between attacks",
+    "detail": "Walking, cycling and swimming are good. Rest the joint during a flare."
+   },
+   {
+    "kind": "track",
+    "title": "Know your number",
+    "detail": "Ask your doctor for your uric acid target and how often to check it."
+   },
+   {
+    "kind": "protect",
+    "title": "Drink more in the heat",
+    "detail": "Dehydration raises uric acid. Drink extra in hot weather and when sweating."
+   }
+  ],
+  "day": [
+   {
+    "when": "On waking",
+    "what": "A large glass of water."
+   },
+   {
+    "when": "Breakfast",
+    "what": "Whole grains with low-fat curd or milk.",
+    "foods": [
+     "whole_grains",
+     "low_fat_dairy"
+    ]
+   },
+   {
+    "when": "Through the day",
+    "what": "Water bottle with you; aim for pale urine.",
+    "foods": [
+     "water"
+    ]
+   },
+   {
+    "when": "Lunch and dinner",
+    "what": "Plant protein most days; vegetables freely.",
+    "foods": [
+     "legumes",
+     "vegetables"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "No beer or spirits; exercise if the joints are calm."
+   }
+  ],
+  "doctor": [
+   "A hot, swollen joint with fever or feeling very unwell: get help the same day (could be infection)",
+   "Attacks keep coming back",
+   "Kidney stones or lumps under the skin near joints"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Gout",
+    "url": "https://www.nhs.uk/conditions/gout/"
+   },
+   {
+    "publisher": "MedlinePlus",
+    "title": "Gout",
+    "url": "https://medlineplus.gov/gout.html"
+   }
+  ]
+ },
+ {
+  "id": "iron-deficiency-anaemia",
+  "title": "Iron deficiency anaemia",
+  "category": "Blood",
+  "aka": [
+   "anaemia",
+   "anemia",
+   "low haemoglobin",
+   "low hemoglobin",
+   "low iron",
+   "khoon ki kami"
+  ],
+  "match": [
+   "an(a)?emi",
+   "low ha?emoglobin",
+   "low iron",
+   "iron deficien",
+   "iron-deficien",
+   "khoon ki kami"
+  ],
+  "intro": "Iron tablets usually fix the shortage; food helps keep it up. What you eat with iron matters as much as the iron itself.",
+  "avoid": [
+   {
+    "food": "caffeine",
+    "level": "high",
+    "why": "Tea and coffee block iron absorption when taken with meals.",
+    "amount": "Keep tea and coffee at least 1 hour away from meals and iron tablets."
+   }
+  ],
+  "eat": [
+   {
+    "food": "iron_foods",
+    "why": "Iron from meat, fish and eggs is absorbed best; plant iron counts too."
+   },
+   {
+    "food": "vitamin_c",
+    "why": "Vitamin C with a meal can more than double the iron you absorb from plants.",
+    "amount": "Add a vitamin C food to every main meal, e.g. lemon on dal."
+   },
+   {
+    "food": "leafy_greens",
+    "why": "Iron and folate, best eaten with vitamin C."
+   },
+   {
+    "food": "legumes",
+    "why": "Good plant iron and protein."
+   }
+  ],
+  "myths": [
+   {
+    "myth": "Jaggery or pomegranate juice will cure anaemia.",
+    "fact": "They contain only small amounts of usable iron. Iron tablets prescribed by a doctor are usually needed to correct the shortage."
+   },
+   {
+    "myth": "Cooking in an iron kadai is enough.",
+    "fact": "It adds a little iron but not enough to treat anaemia."
+   },
+   {
+    "myth": "Anaemia is just a normal part of being a woman.",
+    "fact": "It's common, but not normal. Heavy periods and other causes should be checked."
+   }
+  ],
+  "lifestyle": [
+   {
+    "kind": "habit",
+    "title": "Take iron tablets the way you were told",
+    "detail": "Keep taking them for the full time your doctor said, with water or a vitamin C drink, not with milk, tea or calcium tablets. They can cause dark stools and constipation; ask your doctor or pharmacist if side effects bother you."
+   },
+   {
+    "kind": "protect",
+    "title": "Deworming",
+    "detail": "In places where intestinal worms are common, worms are a frequent cause of anaemia. Ask your doctor about deworming.",
+    "regions": [
+     "tropical"
+    ]
+   },
+   {
+    "kind": "move",
+    "title": "Pace yourself",
+    "detail": "Gentle walking is fine. Build up exercise slowly as energy returns; stop if you feel faint or very breathless."
+   },
+   {
+    "kind": "position",
+    "title": "Stand up slowly",
+    "detail": "If you get dizzy, sit or lie down first, then rise slowly."
+   },
+   {
+    "kind": "track",
+    "title": "Recheck your blood",
+    "detail": "Haemoglobin is usually rechecked after 2 to 4 weeks of treatment."
+   }
+  ],
+  "day": [
+   {
+    "when": "Breakfast",
+    "what": "Iron-rich food with a vitamin C fruit; tea or coffee an hour later, not with it.",
+    "foods": [
+     "iron_foods",
+     "vitamin_c"
+    ]
+   },
+   {
+    "when": "Lunch",
+    "what": "Dal or meat with greens and a squeeze of lemon.",
+    "foods": [
+     "legumes",
+     "leafy_greens"
+    ]
+   },
+   {
+    "when": "Evening",
+    "what": "Tea or coffee here, away from meals; a light walk."
+   },
+   {
+    "when": "Dinner",
+    "what": "Another iron-rich meal with vitamin C.",
+    "foods": [
+     "iron_foods",
+     "vitamin_c"
+    ]
+   }
+  ],
+  "doctor": [
+   "Breathless at rest, chest pain or fainting: get urgent help",
+   "Black stools, vomiting blood or heavy bleeding",
+   "Very heavy periods",
+   "No improvement after a few weeks of treatment"
+  ],
+  "sources": [
+   {
+    "publisher": "NHS",
+    "title": "Iron deficiency anaemia",
+    "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+   },
+   {
+    "publisher": "WHO",
+    "title": "Anaemia fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia"
+   }
+  ],
+  "exclude": [
+   "sickle",
+   "aplastic",
+   "pernicious",
+   "h(a)?emolytic",
+   "thalass",
+   "b12",
+   "folate",
+   "chronic disease",
+   "kidney"
+  ]
+ }
+]

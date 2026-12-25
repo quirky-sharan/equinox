@@ -1,0 +1,491 @@
+[
+ {
+  "id": "kidney-stones",
+  "title": "Kidney stones",
+  "category": "Kidney and urinary",
+  "aka": ["renal stones", "stone in kidney", "pathri", "nephrolithiasis", "urolithiasis", "renal colic", "ureteric stone"],
+  "match": ["kidney stone", "renal (calcul|stone|colic)", "nephrolith", "urolith", "ureter(ic|al) (stone|calcul)", "pathri"],
+  "intro": "Most kidney stones are calcium oxalate. Drinking enough to pass about 2.5 litres of urine a day is the single most effective way to stop new ones.",
+  "note": "Advice depends on the stone type. Uric acid and cystine stones need different food changes. If your stone was tested, follow your doctor's plan for that type.",
+  "avoid": [
+   {"food": "salty", "level": "very_high", "why": "Salt makes your kidneys pass more calcium into the urine, which feeds stones.", "amount": "Under 5 g of salt a day (about one level teaspoon), counting what's already in food."},
+   {"food": "oxalate", "level": "high", "why": "Oxalate joins with calcium to form the most common stone type.", "amount": "Small portions now and then, eaten together with a calcium food such as curd or milk so the oxalate binds in the gut, not the kidney."},
+   {"food": "sugary_drinks", "level": "high", "why": "Sugary and fructose drinks, especially colas, are linked to more stones."},
+   {"food": "red_meat", "level": "high", "why": "Lots of meat, fish and eggs raises uric acid and lowers citrate in the urine, both of which help stones form.", "amount": "About one palm-sized portion of meat, fish or eggs a day."},
+   {"food": "processed_meat", "level": "high", "why": "Animal protein plus a lot of salt."}
+  ],
+  "eat": [
+   {"food": "water", "why": "The most important step: dilute urine can't form crystals easily.", "amount": "2.5 to 3 litres of fluid a day, more in hot weather or when sweating. Pale straw-coloured urine is the goal."},
+   {"food": "citrus", "why": "Citrate in lemons, limes and oranges stops stones from forming.", "amount": "For example, the juice of half to one lemon in water each day."},
+   {"food": "low_fat_dairy", "why": "Normal calcium from food binds oxalate in the gut. Cutting calcium actually makes stones more likely.", "amount": "2 to 3 servings a day."},
+   {"food": "vegetables", "why": "Most vegetables are low in oxalate; they add potassium and citrate."},
+   {"food": "fruits", "why": "Fruit raises urine citrate."},
+   {"food": "legumes", "why": "Plant protein in place of some meat."}
+  ],
+  "myths": [
+   {"myth": "Avoid citrus fruits like lemon and orange.", "fact": "The opposite: citrus contains citrate, which protects against stones. Lemon water is often recommended."},
+   {"myth": "Tomatoes and their seeds cause kidney stones.", "fact": "Tomatoes are low in oxalate and the seeds don't turn into stones. Normal amounts are fine. Very salty tomato products, like ketchup and packet soups, are the real problem because of the salt."},
+   {"myth": "Cut out milk and calcium.", "fact": "Too little calcium raises stone risk. Keep normal dairy. Only calcium tablets, taken without food, may add risk: ask your doctor."},
+   {"myth": "Beer helps flush stones out.", "fact": "Alcohol dehydrates you and beer is high in purines, which can cause uric acid stones. Water is better."}
+  ],
+  "lifestyle": [
+   {"kind": "track", "title": "Watch your urine colour", "detail": "Pale straw-yellow means you're drinking enough. Dark yellow means drink more."},
+   {"kind": "habit", "title": "Spread water through the day", "detail": "Keep a bottle with you and drink a glass every hour or so while awake, one before bed, and one if you wake at night."},
+   {"kind": "protect", "title": "Drink extra in the heat", "detail": "Hot weather, outdoor work, travel and exercise are common triggers because sweating concentrates the urine."},
+   {"kind": "habit", "title": "Skip high-dose vitamin C supplements", "detail": "The body turns extra vitamin C into oxalate. Avoid 1,000 mg or more a day unless a doctor prescribed it. Food sources are fine."},
+   {"kind": "move", "title": "Stay active, keep a healthy weight", "detail": "150 minutes a week of activity. Excess weight and diabetes make stones more likely."},
+   {"kind": "position", "title": "During a stone episode", "detail": "Walking around and a warm (not hot) pad on the back or side can ease the pain. Don't drink huge amounts at once to 'push' the stone; normal steady fluids are better."}
+  ],
+  "day": [
+   {"when": "On waking", "what": "A large glass of water, with lemon if you like.", "foods": ["water", "citrus"]},
+   {"when": "Breakfast", "what": "Include a calcium food.", "foods": ["low_fat_dairy", "whole_grains"]},
+   {"when": "Through the day", "what": "A glass of water every hour or so; extra if hot or sweating.", "foods": ["water"]},
+   {"when": "Lunch", "what": "Plenty of vegetables, a normal portion of protein, little added salt, no pickle or papad.", "foods": ["vegetables", "legumes"]},
+   {"when": "Dinner", "what": "Same pattern. If you eat a high-oxalate food, have curd or milk with it.", "foods": ["vegetables", "low_fat_dairy"]},
+   {"when": "Before bed", "what": "One more glass of water."}
+  ],
+  "doctor": ["Severe pain in your side or back that comes in waves and isn't controlled", "Fever or shivering with the pain: get help the same day (an infected blocked kidney is an emergency)", "You can't pass urine, or there's blood with pain", "Vomiting so you can't keep fluids down"],
+  "sources": [
+   {"publisher": "NIDDK (NIH)", "title": "Eating, diet and nutrition for kidney stones", "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition"},
+   {"publisher": "NHS", "title": "Kidney stones", "url": "https://www.nhs.uk/conditions/kidney-stones/"},
+   {"publisher": "MedlinePlus", "title": "Kidney stones", "url": "https://medlineplus.gov/kidneystones.html"}
+  ]
+ },
+ {
+  "id": "chronic-kidney-disease",
+  "title": "Chronic kidney disease",
+  "category": "Kidney and urinary",
+  "aka": ["CKD", "kidney failure", "weak kidneys", "high creatinine", "renal failure", "kidney disease"],
+  "match": ["chronic kidney", "\\bckd\\b", "renal (failure|insufficien|impairment)", "kidney (failure|disease|damage|impairment)", "creatinine", "nephropathy"],
+  "exclude": ["acute kidney injury", "stone"],
+  "intro": "Kidney-friendly eating slows damage and keeps blood minerals safe. Exact limits depend on your stage and blood tests, so your kidney team's advice comes first.",
+  "note": "Potassium, phosphorus, protein and fluid limits apply mainly in later stages or when blood levels are high. Ask for a renal dietitian if you can.",
+  "avoid": [
+   {"food": "star_fruit", "level": "severe", "why": "Star fruit contains a toxin that damaged kidneys can't clear. It can cause hiccups, confusion, seizures and can be fatal.", "amount": "Never, in any form."},
+   {"food": "salt_substitutes", "level": "severe", "why": "'Low-sodium' salts are made with potassium chloride and can push blood potassium to dangerous levels.", "amount": "Don't use them."},
+   {"food": "salty", "level": "very_high", "why": "Salt raises blood pressure and fluid build-up, which speeds kidney damage.", "amount": "Under 5 g of salt a day, or what your doctor sets."},
+   {"food": "high_potassium", "level": "high", "why": "Weak kidneys can't clear potassium; high blood potassium can upset the heart rhythm. This matters if your potassium tests are high or you're in a later stage.", "amount": "Follow your blood test results; boiling and draining vegetables lowers their potassium."},
+   {"food": "phosphate", "level": "high", "why": "Extra phosphorus weakens bones and hardens blood vessels in kidney disease. Additives ('phos' on labels) are almost fully absorbed.", "amount": "Avoid colas and processed foods with phosphate additives."},
+   {"food": "processed_meat", "level": "high", "why": "Salt, phosphate additives and protein all at once."},
+   {"food": "red_meat", "level": "moderate", "why": "Very large protein portions make the kidneys work harder. Many people are advised a moderate amount; on dialysis you may need more.", "amount": "Ask your doctor or dietitian for your protein amount."}
+  ],
+  "eat": [
+   {"food": "low_potassium_produce", "why": "Fruit and vegetables that are safer if your potassium needs to be limited."},
+   {"food": "lean_protein", "why": "Good-quality protein in the amount your doctor sets."},
+   {"food": "healthy_oils", "why": "Gives energy without salt or phosphorus."},
+   {"food": "vegetables", "why": "Fresh, home-cooked food has far less salt and phosphate than packaged food."}
+  ],
+  "myths": [
+   {"myth": "Drinking lots of water will cure kidney disease.", "fact": "Drink to thirst unless your doctor sets a limit. Forcing extra water doesn't repair kidneys and can be harmful in later stages."},
+   {"myth": "Herbal or ayurvedic kidney cures are safe because they're natural.", "fact": "Some herbal products contain heavy metals or substances that harm kidneys. Check every remedy with your doctor."},
+   {"myth": "Coconut water is good for weak kidneys.", "fact": "It is very high in potassium and can be dangerous in later stages of kidney disease."}
+  ],
+  "lifestyle": [
+   {"kind": "habit", "title": "Check painkillers and remedies first", "detail": "Painkillers like ibuprofen, diclofenac and naproxen can harm kidneys. Ask a doctor or pharmacist before any new medicine, supplement or herbal remedy."},
+   {"kind": "track", "title": "Control blood pressure and sugar", "detail": "These are the two biggest drivers of kidney damage. Keep a log and take it to visits."},
+   {"kind": "move", "title": "Stay active", "detail": "Walking, cycling or light gym work most days helps blood pressure and energy. Ask your team before heavy training."},
+   {"kind": "habit", "title": "Stop smoking", "detail": "Smoking speeds up kidney damage."},
+   {"kind": "protect", "title": "Vaccines", "detail": "Ask about flu, pneumonia and hepatitis B vaccines; infections hit harder with kidney disease."},
+   {"kind": "sleep", "title": "Regular sleep", "detail": "Tiredness is common; a steady routine helps. Tell your doctor about itching or restless legs at night."}
+  ],
+  "day": [
+   {"when": "Morning", "what": "Blood pressure reading and medicines as prescribed."},
+   {"when": "Breakfast", "what": "Home-made, low-salt, with a lower-potassium fruit.", "foods": ["low_potassium_produce"]},
+   {"when": "Lunch", "what": "Fresh vegetables (boiled and drained if potassium is high) and your set protein portion.", "foods": ["low_potassium_produce", "lean_protein"]},
+   {"when": "Evening", "what": "A 20 to 30 minute walk."},
+   {"when": "Dinner", "what": "Low-salt, no packaged food or cola.", "foods": ["low_potassium_produce", "lean_protein"]}
+  ],
+  "doctor": ["Muscle weakness, a slow or irregular heartbeat: get urgent help (possible high potassium)", "Breathless, swelling of legs or face, or sudden weight gain", "Passing much less urine", "Confusion, severe itching, or vomiting"],
+  "sources": [
+   {"publisher": "NIDDK (NIH)", "title": "Healthy eating for adults with chronic kidney disease", "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"},
+   {"publisher": "NHS", "title": "Chronic kidney disease", "url": "https://www.nhs.uk/conditions/kidney-disease/"},
+   {"publisher": "MedlinePlus", "title": "Chronic kidney disease", "url": "https://medlineplus.gov/chronickidneydisease.html"}
+  ]
+ },
+ {
+  "id": "uti",
+  "title": "Urinary tract infection (UTI)",
+  "category": "Kidney and urinary",
+  "aka": ["urine infection", "bladder infection", "cystitis", "burning urine", "peshab mein jalan"],
+  "match": ["urinary tract infection", "\\buti\\b", "cystitis", "bladder infection", "urine infection"],
+  "intro": "Simple habits ease symptoms and lower the chance of another infection. Some UTIs need antibiotics, so see a doctor if you're unsure.",
+  "avoid": [
+   {"food": "alcohol", "level": "high", "why": "Irritates the bladder and dehydrates you."},
+   {"food": "caffeine", "level": "moderate", "why": "Can irritate the bladder and make urgency worse while you have symptoms."},
+   {"food": "sugary_drinks", "level": "moderate", "why": "Fizzy and sugary drinks may irritate the bladder."},
+   {"food": "spicy", "level": "moderate", "why": "Some people find very spicy food worsens burning."}
+  ],
+  "eat": [
+   {"food": "water", "why": "Helps flush bacteria and eases burning.", "amount": "Enough to pass pale urine regularly, roughly 2 to 2.5 litres a day."},
+   {"food": "fermented", "why": "Plain yoghurt or curd is a gentle food while you recover."}
+  ],
+  "myths": [
+   {"myth": "Cranberry juice cures a UTI.", "fact": "It doesn't treat an infection. Evidence that it prevents repeat infections is mixed, and sweetened juice adds sugar."},
+   {"myth": "UTIs come from heat in the body or spicy food.", "fact": "Most are caused by bacteria entering the bladder. Fluids and hygiene help; some need antibiotics."}
+  ],
+  "lifestyle": [
+   {"kind": "habit", "title": "Don't hold your urine", "detail": "Go when you feel the need and empty your bladder fully."},
+   {"kind": "habit", "title": "Wipe front to back", "detail": "After using the toilet, to keep gut bacteria away from the urethra."},
+   {"kind": "habit", "title": "Pee after sex", "detail": "It flushes bacteria out and lowers repeat infections."},
+   {"kind": "protect", "title": "Gentle washing", "detail": "Avoid scented soaps, douches and sprays. Wear cotton underwear and change out of damp clothes."},
+   {"kind": "position", "title": "Ease the ache", "detail": "A hot water bottle wrapped in a towel on your lower belly or back can help."},
+   {"kind": "habit", "title": "Finish the course", "detail": "If you're given antibiotics, take them exactly as prescribed, even after you feel better."}
+  ],
+  "day": [
+   {"when": "Morning", "what": "Two glasses of water.", "foods": ["water"]},
+   {"when": "Through the day", "what": "Water every hour; go to the toilet whenever you need.", "foods": ["water"]},
+   {"when": "Meals", "what": "Plain, not too spicy; curd or yoghurt is fine.", "foods": ["fermented"]},
+   {"when": "Evening", "what": "No alcohol; caffeine kept low until symptoms settle."}
+  ],
+  "doctor": ["Fever, shivering, pain in your back or side, or vomiting: get help the same day (possible kidney infection)", "Blood in the urine", "You're pregnant, male, or symptoms last more than 2 days or keep coming back", "Confusion or feeling very unwell, especially in older people"],
+  "sources": [
+   {"publisher": "NHS", "title": "Urinary tract infections", "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"},
+   {"publisher": "MedlinePlus", "title": "Urinary tract infections", "url": "https://medlineplus.gov/urinarytractinfections.html"}
+  ]
+ },
+ {
+  "id": "acid-reflux",
+  "title": "Acid reflux, heartburn and gastritis",
+  "category": "Stomach and gut",
+  "aka": ["acidity", "heartburn", "GERD", "GORD", "indigestion", "gastritis", "dyspepsia", "gas", "khatti dakar"],
+  "match": ["reflux", "heartburn", "\\bge?o?rd\\b", "gastritis", "dyspepsia", "indigestion", "acidity", "peptic", "ulcer"],
+  "exclude": ["mouth ulcer", "leg ulcer", "foot ulcer", "pressure ulcer", "corneal"],
+  "intro": "Small changes to what, when and how you eat often calm reflux within a couple of weeks.",
+  "avoid": [
+   {"food": "fatty_meals", "level": "high", "why": "Fat slows emptying of the stomach and relaxes the valve that keeps acid down."},
+   {"food": "alcohol", "level": "high", "why": "Relaxes the valve and irritates the stomach lining."},
+   {"food": "spicy", "level": "high", "why": "A common trigger for burning, especially on an empty stomach.", "amount": "Notice your own triggers: not everyone reacts."},
+   {"food": "acidic", "level": "moderate", "why": "Can sting an inflamed food pipe.", "amount": "Only if they bother you."},
+   {"food": "caffeine", "level": "moderate", "why": "Coffee and strong tea trigger reflux in some people.", "amount": "Try cutting down for 2 weeks and see."},
+   {"food": "reflux_triggers", "level": "moderate", "why": "Common triggers for many people."}
+  ],
+  "eat": [
+   {"food": "bland", "why": "Gentle meals while symptoms are active."},
+   {"food": "whole_grains", "why": "Oats and whole grains are filling without being heavy."},
+   {"food": "vegetables", "why": "Most cooked vegetables are gentle."},
+   {"food": "lean_protein", "why": "Grilled, steamed or boiled rather than fried."}
+  ],
+  "myths": [
+   {"myth": "Cold milk cures acidity.", "fact": "It can soothe for a few minutes, but milk can trigger more acid afterwards."},
+   {"myth": "Long gaps without food prevent acidity.", "fact": "Skipping meals then eating a big meal makes reflux worse. Smaller, regular meals help."}
+  ],
+  "lifestyle": [
+   {"kind": "position", "title": "Wait 3 hours before lying down", "detail": "Finish dinner at least 3 hours before bed, and don't nap straight after meals."},
+   {"kind": "position", "title": "Raise the head of your bed", "detail": "Put blocks under the bed's head legs to raise it 10 to 20 cm. Extra pillows bend your middle and can make it worse. Sleeping on your left side may also help."},
+   {"kind": "habit", "title": "Smaller, slower meals", "detail": "Eat smaller portions more often, and eat slowly."},
+   {"kind": "habit", "title": "Loosen your waist", "detail": "Tight belts and waistbands push acid up. Losing excess weight around the middle helps a lot."},
+   {"kind": "habit", "title": "Stop smoking", "detail": "Smoking weakens the valve between stomach and food pipe."},
+   {"kind": "mind", "title": "Ease stress", "detail": "Stress makes symptoms feel worse. Slow breathing or a walk after meals can help."},
+   {"kind": "move", "title": "Exercise, but not straight after eating", "detail": "Regular activity helps, but avoid crunches, bending and heavy lifting within 2 hours of a meal."}
+  ],
+  "day": [
+   {"when": "Breakfast", "what": "Don't skip it; something plain and not greasy.", "foods": ["bland", "whole_grains"]},
+   {"when": "Mid-morning", "what": "A small snack if hungry, so lunch isn't huge.", "foods": ["fruits"]},
+   {"when": "Lunch", "what": "Moderate portion, not fried, eaten slowly.", "foods": ["vegetables", "lean_protein"]},
+   {"when": "After meals", "what": "Stay upright; a gentle 10 minute walk."},
+   {"when": "Dinner", "what": "Light and at least 3 hours before bed.", "foods": ["bland"]},
+   {"when": "Bedtime", "what": "Head of bed raised; lie on your left side."}
+  ],
+  "doctor": ["Trouble swallowing or food sticking", "Vomiting blood or what looks like coffee grounds, or black tarry stools: get urgent help", "Losing weight without trying", "Over 55 with new symptoms, or symptoms lasting more than 3 weeks", "Chest pain with sweating or breathlessness: call an ambulance, as it may be the heart"],
+  "sources": [
+   {"publisher": "NIDDK (NIH)", "title": "Eating, diet and nutrition for GER and GERD", "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition"},
+   {"publisher": "NHS", "title": "Heartburn and acid reflux", "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"},
+   {"publisher": "MedlinePlus", "title": "GERD", "url": "https://medlineplus.gov/gerd.html"}
+  ]
+ },
+ {
+  "id": "ibs",
+  "title": "Irritable bowel syndrome (IBS)",
+  "category": "Stomach and gut",
+  "aka": ["IBS", "spastic colon", "irritable bowel", "bloating"],
+  "match": ["irritable bowel", "\\bibs\\b", "spastic colon"],
+  "intro": "IBS triggers are personal. A food and symptom diary, regular meals and stress care help most people.",
+  "avoid": [
+   {"food": "fodmap", "level": "moderate", "why": "These ferment in the gut and cause gas, bloating and pain in many people with IBS.", "amount": "If simple changes don't help, a low-FODMAP diet for 2 to 6 weeks, ideally with a dietitian, then add foods back one by one."},
+   {"food": "fatty_meals", "level": "moderate", "why": "Rich meals can trigger cramps and diarrhoea."},
+   {"food": "caffeine", "level": "moderate", "why": "Stimulates the gut.", "amount": "Up to about 3 cups of tea or coffee a day."},
+   {"food": "alcohol", "level": "moderate", "why": "Irritates the gut."},
+   {"food": "spicy", "level": "moderate", "why": "A trigger for some people."},
+   {"food": "sugary_drinks", "level": "moderate", "why": "Fizzy drinks add gas."}
+  ],
+  "eat": [
+   {"food": "water", "why": "At least 8 cups of fluid a day, mostly water."},
+   {"food": "whole_grains", "why": "Oats in particular help both gas and stool consistency."},
+   {"food": "fibre_boosters", "why": "Soluble fibre like isabgol (psyllium) and oats is usually better tolerated than bran.", "amount": "Increase slowly over a few weeks."},
+   {"food": "fermented", "why": "Some people improve with probiotics; NHS suggests trying one for at least 4 weeks."}
+  ],
+  "myths": [
+   {"myth": "IBS means you have a serious bowel disease.", "fact": "IBS doesn't damage the bowel or lead to cancer, though warning signs below should always be checked."},
+   {"myth": "Cutting out lots of foods for good is the answer.", "fact": "Long, strict diets can leave you short of nutrients. Remove and reintroduce foods in a planned way."}
+  ],
+  "lifestyle": [
+   {"kind": "habit", "title": "Regular meals, eaten slowly", "detail": "Don't skip meals or eat late at night. Sit down and chew well."},
+   {"kind": "track", "title": "Keep a food and symptom diary", "detail": "Write down meals, stress and symptoms for 2 to 4 weeks to spot your own triggers."},
+   {"kind": "mind", "title": "Calm the gut-brain link", "detail": "Stress strongly affects IBS. Slow breathing, yoga, mindfulness or talking therapy (CBT, gut-directed hypnotherapy) help many people."},
+   {"kind": "move", "title": "Move every day", "detail": "Walking, cycling, yoga or swimming eases bloating and constipation."},
+   {"kind": "sleep", "title": "Steady sleep", "detail": "Poor sleep makes symptoms worse the next day."},
+   {"kind": "position", "title": "Ease cramps", "detail": "A warm pad on the tummy, or lying on your left side with knees bent, can ease cramps and trapped gas."}
+  ],
+  "day": [
+   {"when": "Breakfast", "what": "Oats or another gentle breakfast.", "foods": ["whole_grains"]},
+   {"when": "Lunch", "what": "Regular time, moderate portion, low in your known triggers.", "foods": ["vegetables", "lean_protein"]},
+   {"when": "Afternoon", "what": "A short walk; water through the day.", "foods": ["water"]},
+   {"when": "Dinner", "what": "Not too late or too large.", "foods": ["bland"]},
+   {"when": "Bedtime", "what": "Diary entry; wind down without screens."}
+  ],
+  "doctor": ["Blood in your stool or black stools", "Losing weight without trying", "Over 50 with new or changed bowel habits", "Waking at night with diarrhoea, or a family history of bowel cancer or coeliac disease", "Fever, or a lump in your tummy"],
+  "sources": [
+   {"publisher": "NHS", "title": "IBS: diet, lifestyle and medicines", "url": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/"},
+   {"publisher": "NIDDK (NIH)", "title": "Eating, diet and nutrition for IBS", "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/irritable-bowel-syndrome/eating-diet-nutrition"}
+  ]
+ },
+ {
+  "id": "constipation",
+  "title": "Constipation",
+  "category": "Stomach and gut",
+  "aka": ["hard stools", "kabz", "qabz", "not passing stool"],
+  "match": ["constipat", "kabz", "qabz", "hard stool"],
+  "intro": "More fibre, more water and more movement fix most constipation within days to weeks.",
+  "avoid": [
+   {"food": "refined_carbs", "level": "high", "why": "Low in fibre; maida and white bread bulk up meals without helping the bowel."},
+   {"food": "fried", "level": "moderate", "why": "Fast food is low in fibre and slows the gut."},
+   {"food": "alcohol", "level": "moderate", "why": "Dehydrates you."}
+  ],
+  "eat": [
+   {"food": "fibre_boosters", "why": "Psyllium (isabgol), prunes, figs, kiwi and pears are among the most effective.", "amount": "Increase slowly over a few weeks to avoid gas."},
+   {"food": "whole_grains", "why": "Bran-rich atta, oats and millets add bulk."},
+   {"food": "fruits", "why": "Whole fruit with skin where edible."},
+   {"food": "vegetables", "why": "At least 5 portions of fruit and veg a day."},
+   {"food": "legumes", "why": "High in fibre."},
+   {"food": "water", "why": "Fibre needs water to work.", "amount": "6 to 8 glasses a day, more with extra fibre."}
+  ],
+  "myths": [
+   {"myth": "You must go every day.", "fact": "Anything from 3 times a day to 3 times a week can be normal. What matters is a change from your usual or hard, painful stools."},
+   {"myth": "Taking laxatives every day is harmless.", "fact": "Use them only as advised by a pharmacist or doctor; long-term use should be checked."}
+  ],
+  "lifestyle": [
+   {"kind": "position", "title": "Raise your feet", "detail": "On a western toilet, rest your feet on a small stool so your knees are above your hips, lean forward and relax. This straightens the passage."},
+   {"kind": "habit", "title": "Go when you feel the urge", "detail": "Don't hold it. Try at the same time daily, often 15 to 30 minutes after breakfast, without straining or sitting with your phone."},
+   {"kind": "move", "title": "Walk daily", "detail": "20 to 30 minutes of walking stimulates the bowel."},
+   {"kind": "habit", "title": "Check your medicines", "detail": "Iron tablets, some painkillers and others can cause constipation. Ask your pharmacist."}
+  ],
+  "day": [
+   {"when": "On waking", "what": "A glass or two of warm water.", "foods": ["water"]},
+   {"when": "Breakfast", "what": "High-fibre breakfast, then give yourself unhurried toilet time.", "foods": ["whole_grains", "fibre_boosters"]},
+   {"when": "Lunch", "what": "Vegetables, dal and whole grains.", "foods": ["vegetables", "legumes"]},
+   {"when": "Evening", "what": "A walk; fruit as a snack.", "foods": ["fruits"]},
+   {"when": "Dinner", "what": "Vegetables and whole grains; psyllium with a full glass of water if you use it.", "foods": ["vegetables", "fibre_boosters"]}
+  ],
+  "doctor": ["Blood in or on your stool, or black stools", "Constipation with weight loss, or a new change in bowel habit over 50", "Severe belly pain, swelling, vomiting, or not passing wind: get urgent help", "Lasting more than 2 to 3 weeks despite these changes"],
+  "sources": [
+   {"publisher": "NIDDK (NIH)", "title": "Eating, diet and nutrition for constipation", "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition"},
+   {"publisher": "NHS", "title": "Constipation", "url": "https://www.nhs.uk/conditions/constipation/"}
+  ]
+ },
+ {
+  "id": "diarrhoea",
+  "title": "Diarrhoea, stomach bug and food poisoning",
+  "category": "Infections",
+  "aka": ["loose motions", "loose stools", "diarrhea", "gastroenteritis", "stomach flu", "food poisoning", "dast", "vomiting"],
+  "match": ["diarrh", "gastroenteritis", "food poisoning", "stomach (bug|flu)", "loose (motion|stool)", "dysentery", "cholera"],
+  "intro": "The most important thing is replacing lost fluid and salts. Most stomach bugs settle within a few days.",
+  "avoid": [
+   {"food": "unsafe_street", "level": "severe", "why": "Unsafe water and food spread the germs that cause diarrhoea, and can reinfect you.", "amount": "Avoid while ill and in recovery; drink only boiled, filtered or bottled water where tap water isn't safe."},
+   {"food": "alcohol", "level": "very_high", "why": "Dehydrates you and irritates the gut."},
+   {"food": "sugary_drinks", "level": "high", "why": "Undiluted juice and soft drinks draw water into the gut and can make diarrhoea worse."},
+   {"food": "fatty_meals", "level": "high", "why": "Hard to digest while the gut is inflamed."},
+   {"food": "spicy", "level": "high", "why": "Irritates an upset gut."},
+   {"food": "caffeine", "level": "moderate", "why": "Can speed up the bowel."},
+   {"food": "lactose", "level": "moderate", "why": "Milk can be hard to digest for a week or two after a stomach bug. Curd is usually fine."}
+  ],
+  "eat": [
+   {"food": "rehydration", "why": "Replaces water and salts. ORS is far better than plain water when diarrhoea is heavy.", "amount": "Small sips often, and a cup after each loose stool. Mix ORS exactly as the packet says, with safe water."},
+   {"food": "bland", "why": "Start small, easy meals as soon as you feel able; eating helps the gut recover."},
+   {"food": "fermented", "why": "Curd and buttermilk are gentle and often well tolerated."},
+   {"food": "water", "why": "Keep drinking between ORS."}
+  ],
+  "myths": [
+   {"myth": "Stop eating to rest the gut.", "fact": "Small, light meals as soon as you can manage them help you recover faster."},
+   {"myth": "Cola or sports drinks are good for rehydration.", "fact": "They have too much sugar and too little salt. Use ORS."},
+   {"myth": "Antibiotics are needed for loose motions.", "fact": "Most diarrhoea is viral and gets better on its own. A doctor decides if antibiotics are needed."}
+  ],
+  "lifestyle": [
+   {"kind": "protect", "title": "Wash hands with soap", "detail": "After the toilet and before preparing or eating food. Alcohol gel doesn't kill some stomach bugs."},
+   {"kind": "protect", "title": "Stay home for 48 hours", "detail": "Stay off work or school and don't cook for others until 48 hours after the last episode of diarrhoea or vomiting."},
+   {"kind": "protect", "title": "Make water safe", "detail": "Boil drinking water for at least one minute, or use a filter or bottled water, where tap water isn't reliably safe.", "regions": ["tropical"]},
+   {"kind": "habit", "title": "Rest", "detail": "Rest until you have energy again. Skip the gym until you're eating and drinking normally."},
+   {"kind": "track", "title": "Watch for dehydration", "detail": "Little or dark urine, dizziness when standing, dry mouth, or feeling very weak mean you need more fluids or medical help."}
+  ],
+  "day": [
+   {"when": "Every hour", "what": "Sips of ORS or other fluids; a cupful after each loose stool.", "foods": ["rehydration"]},
+   {"when": "Breakfast", "what": "Something small and plain.", "foods": ["bland"]},
+   {"when": "Lunch", "what": "Soft, plain food with curd.", "foods": ["bland", "fermented"]},
+   {"when": "Dinner", "what": "Small and plain; build back to normal meals over a few days.", "foods": ["bland"]}
+  ],
+  "doctor": ["Signs of dehydration: very little urine, dizziness, confusion, very dry mouth: get help the same day", "Blood or mucus in the stool, or black stools", "High fever, or severe or constant belly pain", "Vomiting so you can't keep fluids down for a day", "Diarrhoea for more than 7 days or vomiting for more than 2 days"],
+  "sources": [
+   {"publisher": "WHO", "title": "Diarrhoeal disease", "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"},
+   {"publisher": "NHS", "title": "Diarrhoea and vomiting", "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"},
+   {"publisher": "MedlinePlus", "title": "Diarrhea", "url": "https://medlineplus.gov/diarrhea.html"}
+  ]
+ },
+ {
+  "id": "piles",
+  "title": "Piles (haemorrhoids)",
+  "category": "Stomach and gut",
+  "aka": ["haemorrhoids", "hemorrhoids", "bawaseer", "anal fissure"],
+  "match": ["piles", "h(a)?emorrhoid", "bawasee?r", "fissure"],
+  "intro": "Soft stools and not straining let piles shrink and heal. Fibre and water are the core of it.",
+  "avoid": [
+   {"food": "refined_carbs", "level": "high", "why": "Low-fibre food leads to hard stools and straining."},
+   {"food": "spicy", "level": "moderate", "why": "Can make burning and itching worse for some people."},
+   {"food": "alcohol", "level": "moderate", "why": "Dehydrates and hardens stools."},
+   {"food": "fried", "level": "moderate", "why": "Low in fibre."}
+  ],
+  "eat": [
+   {"food": "fibre_boosters", "why": "Psyllium and fruit keep stools soft.", "amount": "Increase gradually with plenty of water."},
+   {"food": "whole_grains", "why": "Bulk and softness."},
+   {"food": "fruits", "why": "Fibre and water together."},
+   {"food": "vegetables", "why": "At least 5 portions of fruit and veg a day."},
+   {"food": "water", "why": "Fibre works only with enough water.", "amount": "6 to 8 glasses a day."}
+  ],
+  "myths": [
+   {"myth": "Piles only happen to older people.", "fact": "They're common at any age, especially with constipation, pregnancy and long sitting."}
+  ],
+  "lifestyle": [
+   {"kind": "habit", "title": "Don't strain or sit long on the toilet", "detail": "Go when you feel the urge, leave your phone outside, and get up if nothing happens after a few minutes."},
+   {"kind": "position", "title": "Footstool on the toilet", "detail": "Knees above hips makes passing stool easier."},
+   {"kind": "habit", "title": "Warm baths", "detail": "Sit in a few inches of warm water for 10 to 15 minutes, 2 to 3 times a day, to ease pain and itching. Pat dry gently."},
+   {"kind": "protect", "title": "Gentle cleaning", "detail": "Use water or damp unscented wipes instead of dry paper; avoid scented soaps."},
+   {"kind": "protect", "title": "Avoid heavy lifting", "detail": "Heavy weights and breath-holding raise pressure. Pause heavy gym lifts while piles are painful."},
+   {"kind": "move", "title": "Keep moving", "detail": "Walking prevents constipation. If you sit all day, stand up and move every hour."}
+  ],
+  "day": [
+   {"when": "On waking", "what": "Two glasses of water.", "foods": ["water"]},
+   {"when": "Breakfast", "what": "High-fibre, then unhurried toilet time.", "foods": ["whole_grains", "fruits"]},
+   {"when": "Lunch and dinner", "what": "Vegetables, dal, whole grains.", "foods": ["vegetables", "legumes"]},
+   {"when": "Evening", "what": "Warm sitz bath and a walk."},
+   {"when": "Before bed", "what": "Psyllium with a full glass of water if you use it.", "foods": ["fibre_boosters"]}
+  ],
+  "doctor": ["Bleeding that's heavy, doesn't stop, or is dark or mixed in the stool", "Severe pain with a hard, purple lump", "Change in bowel habit or weight loss, especially over 50", "Symptoms not better after a week of home care"],
+  "sources": [
+   {"publisher": "NHS", "title": "Piles (haemorrhoids)", "url": "https://www.nhs.uk/conditions/piles-haemorrhoids/"},
+   {"publisher": "NIDDK (NIH)", "title": "Eating, diet and nutrition for hemorrhoids", "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/hemorrhoids/eating-diet-nutrition"}
+  ]
+ },
+ {
+  "id": "gallstones",
+  "title": "Gallstones",
+  "category": "Stomach and gut",
+  "aka": ["gall bladder stones", "pitte ki pathri", "cholelithiasis", "biliary colic"],
+  "match": ["gall ?stone", "gall ?bladder", "cholelith", "cholecyst", "biliary colic"],
+  "intro": "Big fatty meals can set off gallstone pain. A steady, balanced diet and gradual weight loss lower the risk.",
+  "avoid": [
+   {"food": "fatty_meals", "level": "high", "why": "Large fatty meals make the gallbladder squeeze hard and can trigger an attack."},
+   {"food": "fried", "level": "high", "why": "A common trigger for pain."},
+   {"food": "saturated_fat", "level": "high", "why": "Linked to gallstone formation."},
+   {"food": "refined_carbs", "level": "moderate", "why": "Refined carbs and sugar are linked to more gallstones."}
+  ],
+  "eat": [
+   {"food": "whole_grains", "why": "Fibre lowers gallstone risk."},
+   {"food": "fruits", "why": "Fibre and vitamins."},
+   {"food": "vegetables", "why": "Low in fat, high in fibre."},
+   {"food": "legumes", "why": "Low-fat protein."},
+   {"food": "healthy_oils", "why": "Small amounts of unsaturated oil are better than none; very low-fat diets can also cause stones."}
+  ],
+  "myths": [
+   {"myth": "Gallstone 'flushes' with olive oil and lemon juice remove stones.", "fact": "What comes out are soap-like lumps made by the oil, not stones. Flushes can cause pain and vomiting."}
+  ],
+  "lifestyle": [
+   {"kind": "habit", "title": "Don't crash diet or skip meals", "detail": "Losing weight fast (more than about 1 kg a week) or long fasting makes gallstones more likely. Lose weight slowly."},
+   {"kind": "habit", "title": "Regular, moderate meals", "detail": "Three regular meals rather than one huge one."},
+   {"kind": "move", "title": "Stay active", "detail": "Regular activity lowers the risk of gallstones and their symptoms."}
+  ],
+  "day": [
+   {"when": "Breakfast", "what": "Don't skip it; whole grains and fruit.", "foods": ["whole_grains", "fruits"]},
+   {"when": "Lunch", "what": "Moderate portion, low in fat.", "foods": ["vegetables", "legumes"]},
+   {"when": "Evening", "what": "A walk."},
+   {"when": "Dinner", "what": "Light, not fried or creamy.", "foods": ["vegetables", "lean_protein"]}
+  ],
+  "doctor": ["Pain in the upper right belly lasting more than 8 hours, or with fever or shivering: get help the same day", "Yellow skin or eyes, dark urine or pale stools", "Severe pain with vomiting"],
+  "sources": [
+   {"publisher": "NIDDK (NIH)", "title": "Eating, diet and nutrition for gallstones", "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/eating-diet-nutrition"},
+   {"publisher": "NHS", "title": "Gallstones", "url": "https://www.nhs.uk/conditions/gallstones/"}
+  ]
+ },
+ {
+  "id": "lactose-intolerance",
+  "title": "Lactose intolerance",
+  "category": "Stomach and gut",
+  "aka": ["milk intolerance", "dairy intolerance", "lactase deficiency"],
+  "match": ["lactose", "lactase", "milk intoleran", "dairy intoleran"],
+  "intro": "Most people with lactose intolerance can still have some dairy. The goal is finding your own comfortable amount and keeping enough calcium.",
+  "avoid": [
+   {"food": "lactose", "level": "high", "why": "Undigested lactose causes gas, bloating and diarrhoea.", "amount": "Many people manage about a cup of milk a day if spread out and taken with food."}
+  ],
+  "eat": [
+   {"food": "lactose_free", "why": "Curd, yoghurt and hard cheeses have far less lactose."},
+   {"food": "calcium_foods", "why": "Keep calcium up from non-milk sources too."},
+   {"food": "fermented", "why": "Live cultures help digest lactose."}
+  ],
+  "myths": [
+   {"myth": "You must cut out all dairy.", "fact": "Curd, yoghurt and hard cheese are usually fine; small amounts of milk with meals often are too."},
+   {"myth": "Lactose intolerance is the same as a milk allergy.", "fact": "Allergy is an immune reaction that can be dangerous; intolerance is a digestion problem."}
+  ],
+  "lifestyle": [
+   {"kind": "track", "title": "Find your amount", "detail": "Try small amounts with meals and note how you feel."},
+   {"kind": "habit", "title": "Read labels", "detail": "Milk powder, whey and milk solids hide in biscuits, sweets, bread and ready meals."},
+   {"kind": "habit", "title": "Protect your bones", "detail": "If you eat little dairy, include other calcium foods and ask your doctor about vitamin D."}
+  ],
+  "day": [
+   {"when": "Breakfast", "what": "Curd or lactose-free milk.", "foods": ["lactose_free"]},
+   {"when": "Lunch", "what": "Include a calcium food.", "foods": ["calcium_foods"]},
+   {"when": "Evening", "what": "Tea with a small splash of milk, or a non-dairy option."}
+  ],
+  "doctor": ["Weight loss, blood in stool, or diarrhoea at night", "Symptoms that started suddenly in adulthood (other causes like coeliac disease should be checked)", "Lips or face swelling or breathing trouble after milk: that's an allergy, get urgent help"],
+  "sources": [
+   {"publisher": "NHS", "title": "Lactose intolerance", "url": "https://www.nhs.uk/conditions/lactose-intolerance/"},
+   {"publisher": "NIDDK (NIH)", "title": "Eating, diet and nutrition for lactose intolerance", "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition"}
+  ]
+ },
+ {
+  "id": "coeliac-disease",
+  "title": "Coeliac disease",
+  "category": "Stomach and gut",
+  "aka": ["celiac disease", "gluten intolerance", "gluten allergy", "sprue"],
+  "match": ["c(o)?eliac", "gluten", "sprue"],
+  "intro": "With coeliac disease, gluten damages the gut even in small amounts. A strict, lifelong gluten-free diet lets the gut heal.",
+  "note": "Don't start a gluten-free diet before testing: the blood test and biopsy need you to be eating gluten.",
+  "avoid": [
+   {"food": "gluten", "level": "severe", "why": "Even crumbs of gluten trigger gut damage, whether or not you feel symptoms.", "amount": "None. Look for 'gluten-free' labels and check for cross-contamination."}
+  ],
+  "eat": [
+   {"food": "gluten_free_grains", "why": "Safe staples that replace wheat."},
+   {"food": "legumes", "why": "Naturally gluten-free protein and fibre."},
+   {"food": "vegetables", "why": "Naturally gluten-free."},
+   {"food": "fruits", "why": "Naturally gluten-free."},
+   {"food": "calcium_foods", "why": "Bone thinning is common at diagnosis."},
+   {"food": "iron_foods", "why": "Iron deficiency is common at diagnosis."}
+  ],
+  "myths": [
+   {"myth": "A little gluten now and then is fine if I feel OK.", "fact": "Damage can happen without symptoms. Strict avoidance is needed."},
+   {"myth": "Coeliac disease is a food allergy you grow out of.", "fact": "It's a lifelong autoimmune condition."}
+  ],
+  "lifestyle": [
+   {"kind": "protect", "title": "Avoid cross-contamination", "detail": "Use a separate toaster, chopping board and butter or ghee jar. Clean surfaces before cooking. Fried food from shared oil isn't safe."},
+   {"kind": "habit", "title": "Read every label", "detail": "Gluten hides in soy sauce, hing (asafoetida), stock cubes, sauces, sweets and medicines."},
+   {"kind": "habit", "title": "Tell restaurants and family", "detail": "Explain it's medical, not a preference, and ask how food is prepared."},
+   {"kind": "track", "title": "Regular reviews", "detail": "Ask about yearly blood tests, a bone density check and vaccines your doctor recommends."}
+  ],
+  "day": [
+   {"when": "Breakfast", "what": "A gluten-free grain with protein.", "foods": ["gluten_free_grains", "lean_protein"]},
+   {"when": "Lunch", "what": "Rice, millet or maize with dal and vegetables.", "foods": ["gluten_free_grains", "legumes"]},
+   {"when": "Dinner", "what": "Same pattern, prepared away from wheat flour.", "foods": ["gluten_free_grains", "vegetables"]}
+  ],
+  "doctor": ["Symptoms continue despite a strict diet", "Weight loss, anaemia or bone pain", "Planning pregnancy"],
+  "sources": [
+   {"publisher": "NHS", "title": "Coeliac disease", "url": "https://www.nhs.uk/conditions/coeliac-disease/"},
+   {"publisher": "NIDDK (NIH)", "title": "Eating, diet and nutrition for celiac disease", "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition"}
+  ]
+ }
+]

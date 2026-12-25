@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Logo } from './ui'
 
 const COLUMNS = [
-  ['Pulse', [['Start a check', '/app/check'], ['Find care nearby', '/app/care'], ['Your profile', '/app/profile'], ['How it works', '/#how'], ['Questions', '/#questions']]],
+  ['Pulse', [['Start a check', '/app/check'], ['Find care nearby', '/app/care'], ['Diet and lifestyle', '/diet-and-lifestyle'], ['Your profile', '/app/profile'], ['How it works', '/#how'], ['Questions', '/#questions']]],
   ['Safety and legal', [['Medical disclaimer', '/disclaimer'], ['Terms of use', '/terms'], ['Privacy policy', '/privacy'], ['Cookies', '/cookies']]],
   ['Get in touch', [['Email us', 'mailto:imsharansoni@gmail.com'], ['GitHub', 'https://github.com/quirky-sharan'], ['LinkedIn', 'https://www.linkedin.com/in/sharan-soni-/'], ['Instagram', 'https://www.instagram.com/quirky_sharan/']]],
 ]

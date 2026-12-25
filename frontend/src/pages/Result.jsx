@@ -3,6 +3,7 @@ import { ArrowUpRight, MapPin, Printer, Star } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { EmergencyCall } from '../components/HelpLines'
+import ResultPlan, { usePlanFor } from '../components/ResultPlan'
 import { ErrorNote, Loading, usePageTitle } from '../components/ui'
 import { api } from '../lib/api'
 import { day, URGENCY } from '../lib/format'
@@ -67,6 +68,7 @@ function DoctorPage({ assessment, me }) {
 export default function Result() {
   const { id } = useParams()
   const { me } = useSession()
+  const plan = usePlanFor(id)
   const { data, error, refetch } = useQuery({ queryKey: ['assessment', id], queryFn: () => api(`/assessments/${id}`), refetchOnWindowFocus: false })
   usePageTitle(data?.created_at ? `Notes for my doctor, ${day(data.created_at)}` : 'Result')
   if (error) return <div className="page"><ErrorNote error={error} retry={refetch} /></div>
@@ -113,9 +115,10 @@ export default function Result() {
         {list('Get help sooner if', result.watch_for)}
         {list('What can help', result.do)}
         {list('Better to avoid', result.avoid)}
-        {list('Food and drink', result.food_and_drink)}
+        {!(plan.data?.plan || plan.data?.ai_plan) && list('Food and drink', result.food_and_drink)}
         {result.profile_notes.length > 0 && <section className="card"><h2 className="h3">Because of your profile</h2><ul className="ticks">{result.profile_notes.map((n) => <li key={n.title}><strong>{n.title}.</strong> {n.detail}</li>)}</ul></section>}
       </div>
+      {urgency !== 'emergency' && <ResultPlan id={id} />}
       <DoctorPage assessment={data} me={me} />
       <Rate assessment={data} />
     </div>
