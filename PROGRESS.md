@@ -15,6 +15,9 @@ Updated 25 December 2026. **Online on Vercel.** New versions go live when they r
 | Backup AI: 5 Cloudflare models and OpenRouter free models | Done. Keys must be added in Vercel |
 | Medical knowledge: 31 question guides, 34 WHO fact sheets, test bench of 53 patient stories | Done |
 | Diet and lifestyle: 31 conditions with foods to avoid (by level of harm) and to eat, named for 8 world regions, myths, daily routine, exercise, sleep and precautions, from WHO, NHS, NIH and ICMR-NIN. Shown with results, and as its own page. AI writes one for anything else | Done 25 December. Not yet online |
+| Results in four tabs (possible causes, what to do, food and habits, doctor's notes) that slide in, stay put on refresh, and still print the doctor's page | Done 25 December. Not yet online |
+| "Can I eat this?": any food or drink, rated from avoid to good for you. Reviewed plans answer first, with no AI cost; AI answers the rest. Allergies and high-potassium foods are checked in code | Done 25 December. Not yet online |
+| Already diagnosed: add your medicines to see common side effects and what eases each, food and drink to watch, when to call a doctor, plus what to eat. Never gives doses or tells anyone to stop a medicine | Done 25 December. Not yet online |
 
 ## What was wrong, and what changed
 

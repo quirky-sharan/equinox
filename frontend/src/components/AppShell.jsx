@@ -1,6 +1,6 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import * as m from 'framer-motion/m'
-import { CalendarCheck, ChartNoAxesColumn, House, LifeBuoy, LogOut, MapPin, MessageCircle, NotebookText, Salad, UserRound, X } from 'lucide-react'
+import { CalendarCheck, ChartNoAxesColumn, House, LifeBuoy, LogOut, MapPin, MessageCircle, NotebookText, Pill, Salad, UserRound, X } from 'lucide-react'
 import { Suspense, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { OPEN, useAppointments } from '../lib/appointments'
@@ -55,6 +55,7 @@ export default function AppShell() {
         <div className="foot-links">
           <Link className="urgent-link" to="/help"><LifeBuoy size={19} aria-hidden /> Urgent help</Link>
           <Link to="/app/diet"><Salad size={19} aria-hidden /> Diet and lifestyle</Link>
+          <Link to="/app/medicines"><Pill size={19} aria-hidden /> My medicines</Link>
           <Link to="/app/trends"><ChartNoAxesColumn size={19} aria-hidden /> Trends</Link>
           <button onClick={signOut}><LogOut size={19} aria-hidden /> Sign out</button>
         </div>

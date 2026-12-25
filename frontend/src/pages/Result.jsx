@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowUpRight, MapPin, Printer, Star } from 'lucide-react'
-import { useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import * as m from 'framer-motion/m'
+import { ArrowRight, ArrowUpRight, FileText, ListChecks, MapPin, Printer, Salad, Search, Star } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { EmergencyCall } from '../components/HelpLines'
 import ResultPlan, { usePlanFor } from '../components/ResultPlan'
 import { ErrorNote, Loading, usePageTitle } from '../components/ui'
@@ -65,6 +66,66 @@ function DoctorPage({ assessment, me }) {
   )
 }
 
+const VIEWS = {
+  causes: [Search, 'Possible causes'],
+  todo: [ListChecks, 'What to do'],
+  food: [Salad, 'Food and habits'],
+  doctor: [FileText, 'Doctor’s notes'],
+}
+
+/** The long result in parts, one at a time: a sticky row of tabs under the verdict, kept in the address. */
+function Views({ views, children }) {
+  const [params, setParams] = useSearchParams()
+  const mark = useRef(null)
+  const bar = useRef(null)
+  const asked = params.get('view')
+  const view = views.includes(asked) ? asked : views[0]
+  const [from, setFrom] = useState(view)
+  const go = (next) => {
+    setFrom(view)
+    setParams((old) => { const p = new URLSearchParams(old); p.set('view', next); return p }, { replace: true })
+    // Scrolled down past the tabs? Start the new part at its top, just under the stuck tabs, not in its middle.
+    const top = mark.current?.getBoundingClientRect().top
+    if (top < 0) window.scrollTo({ top: window.scrollY + top - parseFloat(getComputedStyle(bar.current).top || 0) })
+  }
+  const keys = (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    if (!step) return
+    const next = views[(views.indexOf(view) + step + views.length) % views.length]
+    go(next)
+    document.getElementById(`tab-${next}`)?.focus()
+  }
+  const after = views[views.indexOf(view) + 1]
+  const direction = views.indexOf(view) >= views.indexOf(from) ? 1 : -1
+  return (
+    <>
+      <div ref={mark} className="view-mark" aria-hidden />
+      <div ref={bar} className="view-bar no-print">
+        <div className="segments" role="tablist" aria-label="Parts of your result" onKeyDown={keys}>
+          {views.map((key) => {
+            const [Icon, label] = VIEWS[key]
+            return (
+              <button key={key} id={`tab-${key}`} role="tab" aria-selected={key === view} aria-controls="view-panel" tabIndex={key === view ? 0 : -1} onClick={() => go(key)}>
+                <Icon size={17} aria-hidden /> {label}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+      <m.div key={view} id="view-panel" role="tabpanel" aria-labelledby={`tab-${view}`} className="stack view-panel" style={{ '--gap': 'clamp(1.5rem, 3vw, 2.4rem)' }}
+        initial={{ opacity: 0, x: 28 * direction }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}>
+        {children(view)}
+        {after && (
+          <button className="btn quiet next-view no-print" onClick={() => go(after)}>
+            Next: {VIEWS[after][1]} <ArrowRight size={18} aria-hidden />
+          </button>
+        )}
+      </m.div>
+      {view !== 'doctor' && <div className="print-only">{children('doctor')}</div>}
+    </>
+  )
+}
+
 export default function Result() {
   const { id } = useParams()
   const { me } = useSession()
@@ -95,31 +156,44 @@ export default function Result() {
         <Link className="btn" to="/app/care"><MapPin size={19} aria-hidden /> Find care nearby</Link>
         <button className="btn quiet" onClick={() => window.print()}><Printer size={19} aria-hidden /> Print or save as PDF</button>
       </div>
-      <section className="no-print">
-        <h2 className="h2">What it could be</h2>
-        <p className="muted">Things to raise with a doctor. This is not a diagnosis.</p>
-        <ul>
-          {result.possibilities.map((p) => (
-            <li key={p.name} className="maybe">
-              <div className="row between"><h3 className="h3">{p.name}</h3>
-                <span className="row small" style={{ '--gap': '.6rem' }}><span className="fit" aria-hidden>{[1, 2, 3].map((n) => <i key={n} className={n <= FIT[p.fit][0] ? 'on' : ''} />)}</span>{FIT[p.fit][1]}</span></div>
-              <p>{p.why}</p>
-              {p.sources.length > 0
-                ? <p className="row small" style={{ '--gap': '.2rem 1rem' }}>{p.sources.map((n) => result.sources[n - 1]).filter(Boolean).map((s) => <a key={s.url} className="link" href={s.url} target="_blank" rel="noreferrer">{s.publisher || 'MedlinePlus'}: {s.title} <ArrowUpRight size={13} style={{ display: 'inline' }} aria-hidden /></a>)}</p>
-                : <p className="small muted">No source found for this one. Treat it with extra care.</p>}
-            </li>
-          ))}
-        </ul>
-      </section>
-      <div className="columns no-print">
-        {list('Get help sooner if', result.watch_for)}
-        {list('What can help', result.do)}
-        {list('Better to avoid', result.avoid)}
-        {!(plan.data?.plan || plan.data?.ai_plan) && list('Food and drink', result.food_and_drink)}
-        {result.profile_notes.length > 0 && <section className="card"><h2 className="h3">Because of your profile</h2><ul className="ticks">{result.profile_notes.map((n) => <li key={n.title}><strong>{n.title}.</strong> {n.detail}</li>)}</ul></section>}
-      </div>
-      {urgency !== 'emergency' && <ResultPlan id={id} />}
-      <DoctorPage assessment={data} me={me} />
+      <Views views={urgency === 'emergency' ? ['causes', 'todo', 'doctor'] : ['causes', 'todo', 'food', 'doctor']}>
+        {(view) => ({
+          causes: (
+            <section className="no-print">
+              <h2 className="h2">What it could be</h2>
+              <p className="muted">Things to raise with a doctor. This is not a diagnosis.</p>
+              <ul>
+                {result.possibilities.map((p) => (
+                  <li key={p.name} className="maybe">
+                    <div className="row between"><h3 className="h3">{p.name}</h3>
+                      <span className="row small" style={{ '--gap': '.6rem' }}><span className="fit" aria-hidden>{[1, 2, 3].map((n) => <i key={n} className={n <= FIT[p.fit][0] ? 'on' : ''} />)}</span>{FIT[p.fit][1]}</span></div>
+                    <p>{p.why}</p>
+                    {p.sources.length > 0
+                      ? <p className="row small" style={{ '--gap': '.2rem 1rem' }}>{p.sources.map((n) => result.sources[n - 1]).filter(Boolean).map((s) => <a key={s.url} className="link" href={s.url} target="_blank" rel="noreferrer">{s.publisher || 'MedlinePlus'}: {s.title} <ArrowUpRight size={13} style={{ display: 'inline' }} aria-hidden /></a>)}</p>
+                      : <p className="small muted">No source found for this one. Treat it with extra care.</p>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ),
+          todo: (
+            <div className="columns no-print">
+              {list('Get help sooner if', result.watch_for)}
+              {list('What can help', result.do)}
+              {list('Better to avoid', result.avoid)}
+              {!(plan.data?.plan || plan.data?.ai_plan) && list('Food and drink', result.food_and_drink)}
+              {result.profile_notes.length > 0 && <section className="card"><h2 className="h3">Because of your profile</h2><ul className="ticks">{result.profile_notes.map((n) => <li key={n.title}><strong>{n.title}.</strong> {n.detail}</li>)}</ul></section>}
+            </div>
+          ),
+          food: <ResultPlan id={id} />,
+          doctor: (
+            <div className="stack">
+              <p className="muted no-print">Show this to your doctor, or print it. It has your answers word for word, so nothing gets lost in a retelling.</p>
+              <DoctorPage assessment={data} me={me} />
+            </div>
+          ),
+        })[view]}
+      </Views>
       <Rate assessment={data} />
     </div>
   )

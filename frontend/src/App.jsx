@@ -23,6 +23,7 @@ const Trends = lazy(() => import('./pages/Trends'))
 const Profile = lazy(() => import('./pages/Profile'))
 const Plans = lazy(() => import('./pages/Plans'))
 const AppPlans = lazy(() => import('./pages/AppPlans'))
+const Medicines = lazy(() => import('./pages/Medicines'))
 
 /**
  * Visitor counts (Vercel Web Analytics: no cookies, nothing stored about the person). Only the page type is sent:
@@ -84,6 +85,7 @@ export default function App() {
                 <Route path="trends" element={<Trends />} />
                 <Route path="profile" element={<Profile />} />
                 <Route path="diet/:id?" element={<AppPlans />} />
+                <Route path="medicines" element={<Medicines />} />
               </Route>
             </Route>
           </Route>

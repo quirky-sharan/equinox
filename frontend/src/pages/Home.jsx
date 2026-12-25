@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, MapPin, NotebookText, Salad } from 'lucide-react'
+import { ArrowRight, MapPin, NotebookText, Pill, Salad } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SiteFooter from '../components/SiteFooter'
 import { ErrorNote, Loading, usePageTitle } from '../components/ui'
@@ -48,6 +48,8 @@ export default function Home() {
             <p className="muted small">Hospitals, clinics and pharmacies, with phone numbers when we have them.</p></Link>
           <Link className="card tile" to="/app/diet"><Salad aria-hidden /><h2 className="h3">Diet and lifestyle</h2>
             <p className="muted small">What to eat, what to avoid and daily habits for 31 conditions, with foods from your country.</p></Link>
+          <Link className="card tile" to="/app/medicines"><Pill aria-hidden /><h2 className="h3">Already diagnosed?</h2>
+            <p className="muted small">Add your medicines to see side effects and what helps, what to eat, and “can I eat this?”.</p></Link>
           <Link className="card tile" to="/app/history"><NotebookText aria-hidden /><h2 className="h3">Take it to your doctor</h2>
             <p className="muted small">Every finished check has a page you can print or save.</p></Link>
         </div>

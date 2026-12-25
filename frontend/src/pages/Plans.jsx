@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, ArrowRight, Printer, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Pill, Printer, Search } from 'lucide-react'
 import { Suspense, lazy, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import PlanView from '../components/PlanView'
@@ -9,6 +9,7 @@ import { COUNTRIES } from '../lib/countries'
 import { publicApi } from '../lib/http'
 
 const CustomPlan = lazy(() => import('../components/CustomPlan'))
+const FoodCheck = lazy(() => import('../components/FoodCheck'))
 const noChange = () => () => {}
 
 function CountryPicker({ value, onChange }) {
@@ -75,7 +76,7 @@ function Library({ base, inApp }) {
   )
 }
 
-function Detail({ id, base, home }) {
+function Detail({ id, base, home, inApp }) {
   const [country, setCountry] = useState(home || '')
   const { data, error, refetch } = useQuery({
     queryKey: ['plan', id, country], queryFn: () => publicApi(`/plans/${id}?country=${country}`), staleTime: Infinity,
@@ -95,6 +96,12 @@ function Detail({ id, base, home }) {
           <CountryPicker value={country || data.country} onChange={setCountry} />
         </PlanView>
       )}
+      {data && inApp && (
+        <div className="stack no-print">
+          <Suspense fallback={<Loading />}><FoodCheck planId={data.id} condition={data.title} /></Suspense>
+          <Link className="link row" style={{ '--gap': '.4rem' }} to={`/app/medicines?condition=${encodeURIComponent(data.title)}`}><Pill size={17} aria-hidden /> Taking medicines for this? See side effects and what helps</Link>
+        </div>
+      )}
     </div>
   )
 }
@@ -105,7 +112,7 @@ function Detail({ id, base, home }) {
  */
 export default function Plans({ base, inApp = false, home = '' }) {
   const { id } = useParams()
-  const body = id ? <Detail key={id} id={id} base={base} home={home} /> : <Library base={base} inApp={inApp} />
+  const body = id ? <Detail key={id} id={id} base={base} home={home} inApp={inApp} /> : <Library base={base} inApp={inApp} />
   if (inApp) return <div className="page">{body}</div>
   return (
     <>

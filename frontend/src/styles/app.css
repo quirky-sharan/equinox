@@ -105,6 +105,18 @@ a.tile:hover { border-color: var(--ink); transform: translateY(-3px); }
 @media (max-width: 900px) { .care { grid-template-columns: 1fr; } .map { position: static; height: 17rem; } }
 .segments { display: inline-flex; background: var(--sunken); border-radius: 99px; padding: .25rem; max-width: 100%; overflow-x: auto; }
 .segments button { padding: .5rem 1.1rem; border-radius: 99px; font-weight: 550; white-space: nowrap; } .segments button[aria-pressed='true'] { background: var(--surface); box-shadow: var(--shadow); }
+.view-bar { position: sticky; top: 0; z-index: 20; margin-block: -.4rem; padding-block: .6rem; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); }
+.view-bar .segments { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); width: 100%; scrollbar-width: none; } .view-bar .segments::-webkit-scrollbar { display: none; }
+.view-bar button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding-inline: .9rem; } .view-bar button svg { flex: none; } .view-bar button[aria-selected='true'] { background: var(--surface); box-shadow: var(--shadow); }
+.view-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.view-mark { margin-top: calc(-1 * clamp(1.5rem, 3vw, 2.4rem)); } /* sits where the tabs start, without adding a gap */
+.view-panel { min-height: 40svh; } .next-view { justify-self: start; }
+.print-only { display: none; }
+@media (max-width: 860px) {
+  .view-bar { top: 3.65rem; margin-inline: -1.15rem; padding-inline: 1.15rem; }
+  .view-bar .segments { grid-auto-columns: 1fr; border-radius: 20px; }
+  .view-bar button { flex-direction: column; gap: .15rem; padding: .45rem .25rem; font-size: .78rem; line-height: 1.15; white-space: normal; border-radius: 16px; }
+}
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 14rem)), 1fr)); gap: 1.15rem; } .form-grid .full { grid-column: 1 / -1; }
 .bar { display: grid; gap: .4rem; } .bar i { display: block; height: .7rem; border-radius: 0 6px 6px 0; background: var(--accent); }
 .auth { min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
@@ -118,6 +130,7 @@ a.tile:hover { border-color: var(--ink); transform: translateY(-3px); }
   @page { margin: 16mm; }
   body { background: #fff; color: #000; }
   .shell { display: block; } .side, .top-bar, .tabs, .no-print { display: none !important; }
+  .print-only { display: block; }
   .page { padding: 0; width: 100%; display: block; } .paper { border: 0; box-shadow: none; padding: 0; }
   .paper section { break-inside: avoid; }
 }
@@ -150,3 +163,16 @@ a.tile:hover { border-color: var(--ink); transform: translateY(-3px); }
 .habit h4 svg { color: var(--accent); flex: none; }
 .plan-card .food { background: var(--bg); }
 @media print { .food, .myths .card, .habit { break-inside: avoid; } }
+
+/* Can I eat this? and medicines */
+.verdict-food { display: grid; gap: .55rem; padding: 1.1rem 1.3rem; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); border-left: 5px solid var(--sky); }
+.verdict-food.v-avoid { border-left-color: var(--danger); } .verdict-food.v-limit { border-left-color: #d9b44a; } .verdict-food.v-small_portions { border-left-color: var(--line); }
+.pill.v-avoid { background: var(--danger); color: var(--bg); } .pill.v-limit { background: var(--butter); } .pill.v-small_portions { background: var(--sunken); }
+.pill.v-fine { background: var(--sky); } .pill.v-good { background: var(--lilac); }
+.chips .chip.on { display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .35rem .3rem .95rem; background: var(--sunken); border-color: transparent; }
+.chips .chip .icon-btn { width: 1.8rem; height: 1.8rem; min-height: 0; }
+.columns.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+.medicine { align-content: start; }
+.effects { display: grid; } .effects li { display: grid; gap: .2rem; padding-block: .7rem; border-top: 1px solid var(--line); } .effects li:first-child { border-top: 0; padding-top: 0; }
+.pill.common { background: var(--butter); }
+.call-doctor { padding: .9rem 1.1rem; border-radius: 14px; background: var(--danger-bg); }

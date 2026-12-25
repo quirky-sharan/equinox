@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
+import FoodCheck from './FoodCheck'
 import PlanView from './PlanView'
 import { ErrorNote, Loading } from './ui'
 
@@ -26,6 +27,7 @@ export default function ResultPlan({ id }) {
         <p className="muted">{plan ? `What to eat, what to avoid and habits that help if this turns out to be ${plan.title.toLowerCase()}. Confirm what's going on with a doctor first.`
           : 'Our reviewed library has no diet and lifestyle plan that fits this result yet.'}</p>
       </div>
+      {plan && <FoodCheck planId={plan.id || ''} condition={plan.title} />}
       {plan && <div className="card plan-card"><PlanView plan={plan} heading="h3" /></div>}
       {!plan && data.can_write && (
         <div className="card stack">

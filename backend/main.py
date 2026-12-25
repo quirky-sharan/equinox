@@ -10,7 +10,7 @@ from .config import settings
 from .countries import help_lines
 from .db import migrate
 from .legal import training_default
-from .routes import appointments, assessments, care, me, plans, trends
+from .routes import advice, appointments, assessments, care, me, plans, trends
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)  # its request lines would include API keys in URLs
@@ -32,7 +32,7 @@ app = FastAPI(
     docs_url=None if settings.is_production else "/api/docs",
     openapi_url=None if settings.is_production else "/api/openapi.json", redoc_url=None,
 )
-for module in (me, assessments, appointments, care, trends, plans):
+for module in (me, assessments, appointments, care, trends, plans, advice):
     app.include_router(module.router, prefix="/api")
 
 
