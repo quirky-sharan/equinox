@@ -2,6 +2,7 @@ import time
 
 import pytest
 from cryptography.hazmat.primitives.asymmetric import rsa
+from sqlalchemy import text
 
 from backend.config import Settings
 from backend.db import SessionLocal
@@ -111,15 +112,24 @@ def test_emergency_overrides_a_calm_model(person, ai):
     r = say(person, aid, "crushing chest pain and sweating", 1).json()
     assert r["kind"] == "emergency" and r["help"]["emergency"] == "112" and r["red_flags"]
     say(person, aid, "yes", 3)
+    say(person, aid, "since an hour", 5)
     assert person.post(f"/assessments/{aid}/finish").json()["urgency"] == "emergency"
 
 
-def test_dismissed_emergency_still_stays_urgent(person, ai):
+def test_dismissed_emergency_still_means_a_doctor_soon(person, ai):
     aid = begin(person)
     say(person, aid, "crushing chest pain and sweating", 1)
     person.post(f"/assessments/{aid}/dismiss-warning")
     say(person, aid, "it was last year", 3)
-    assert person.post(f"/assessments/{aid}/finish").json()["urgency"] == "urgent"
+    say(person, aid, "fine now", 5)
+    assert person.post(f"/assessments/{aid}/finish").json()["urgency"] == "soon"
+
+
+def test_summary_needs_three_answers(person, ai):
+    aid = begin(person)
+    say(person, aid, "headache", 1)
+    say(person, aid, "two days", 3)
+    assert person.post(f"/assessments/{aid}/finish").status_code == 409
 
 
 def test_emergency_warning_works_when_ai_is_down(person, ai):
@@ -152,16 +162,48 @@ def test_double_submit_is_refused(person, ai):
     assert say(person, aid, "headache", 1).status_code == 409
 
 
-def test_interview_always_ends(person, ai):
+def test_summary_always_unlocks_by_the_seventh_answer(person, ai):
     aid = begin(person)
-    for i in range(8):
+    for i in range(7):
         r = say(person, aid, "hmm", 1 + 2 * i).json()
-    assert r["ready"] is True
+    assert r["ready"] is True and r["done"] is False
+
+
+def test_questions_continue_after_the_summary_unlocks_and_stop_at_fifteen(person, ai):
+    aid = begin(person)
+    ai.turn.ready = True
+    for i in range(14):
+        if i == 10:  # stay under the 12-answers-a-minute limit
+            with SessionLocal() as db:
+                db.execute(text("DELETE FROM rate_limits"))
+                db.commit()
+        r = say(person, aid, "more detail", 1 + 2 * i).json()
+        assert r["kind"] == "question" and r["done"] is False
+    assert r["ready"] is True and r["quick_replies"]
+    last = say(person, aid, "that's all", 29).json()
+    assert last["done"] is True and last["quick_replies"] == []
+    assert "last answer" in ai.asked[-1][1]["content"]
+    assert say(person, aid, "one more", 31).status_code == 409
+    assert person.get(f"/assessments/{aid}").json()["done"] is True
+    assert person.post(f"/assessments/{aid}/finish").status_code == 200
 
 
 def test_model_cannot_finish_too_early(person, ai):
     ai.turn.ready = True
-    assert say(person, begin(person), "headache", 1).json()["ready"] is False
+    aid = begin(person)
+    for i in range(3):
+        assert say(person, aid, "headache", 1 + 2 * i).json()["ready"] is False
+    assert say(person, aid, "headache", 7).json()["ready"] is True
+
+
+def test_the_interview_gets_the_right_clinical_guide(person, ai):
+    say(person, begin(person), "I have had a bad headache since yesterday", 1)
+    assert "## Headache" in ai.asked[-1][1]["content"]
+
+
+def test_body_of_unstated_size_is_refused(person):
+    r = person.client.post("/api/assessments", content=iter([b"{}"]), headers={**person.headers, "Content-Type": "application/json"})
+    assert r.status_code == 411
 
 
 def test_daily_limit(person):

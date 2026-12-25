@@ -145,3 +145,36 @@ def test_schema_is_strict_enough_for_the_provider():
                 check(value)
     for shape in (engine.Turn, engine.Summary, engine.CallOutcome):
         check(llm._strict_schema(shape.model_json_schema()))
+
+
+# --- the urgency agrees with the model's own possibilities -------------------------------------------------
+
+def _summary(urgency, *possibilities):
+    return engine.Summary(
+        headline="", urgency=urgency, explanation="", do=[], avoid=[], food_and_drink=[], watch_for=[], who_to_see="",
+        when_to_go="", questions_for_doctor=[], profile_notes=[], clinician_note=engine.ClinicianNote(chief_complaint="", considerations=""),
+        possibilities=[engine.Possibility(name=name, fit=fit, why="", sources=[]) for name, fit in possibilities])
+
+
+def test_a_likely_emergency_is_never_left_at_a_lower_level():
+    summary = _summary("urgent", ("Muscle strain", "possible"), ("Pulmonary embolism (blood clot in the lung)", "possible"))
+    engine._consistent(summary, "", "")
+    assert summary.urgency == "emergency"
+
+
+def test_an_unlikely_emergency_does_not_raise_the_level():
+    summary = _summary("self_care", ("Muscle strain", "strong"), ("Heart attack", "less_likely"))
+    engine._consistent(summary, "", "")
+    assert summary.urgency == "self_care"
+
+
+def test_same_day_conditions_mean_today():
+    summary = _summary("routine", ("Leptospirosis", "strong"), ("Dengue fever", "possible"))
+    engine._consistent(summary, "", "")
+    assert summary.urgency == "urgent"
+
+
+def test_migraine_aura_on_the_pill_is_flagged_even_if_the_model_forgets():
+    summary = _summary("self_care", ("Migraine with aura", "strong"))
+    engine._consistent(summary, "zigzag lights before my migraines", "PROFILE\n- medicines: combined pill")
+    assert summary.urgency == "soon" and "stroke" in summary.profile_notes[0].detail

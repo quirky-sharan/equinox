@@ -1,4 +1,4 @@
-"""Finds the MedlinePlus topics that best match someone's symptoms.
+"""Finds the MedlinePlus topics and WHO fact sheets that best match someone's symptoms.
 
 This is BM25 keyword search with a lay-language dictionary. It needs no model download, uses little
 memory and answers in milliseconds, which is what makes free hosting possible.
@@ -11,7 +11,9 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-_TOPICS = Path(__file__).parent / "knowledge" / "topics.json"
+_KNOWLEDGE = Path(__file__).parent / "knowledge"
+# MedlinePlus (public domain) always; WHO fact sheets (non-commercial licence) when present. See build_who.py.
+_LIBRARIES = ("topics.json", "who.json")
 _STOP = set(
     "a about after all also am an and any are as at be been being but by can could did do does doing dont for from get "
     "getting got had has have having he her him his how i if im in into is it its ive just like lot make me more much "
@@ -43,7 +45,9 @@ _LAY = {
 }
 # Adults only; and rarer or more frightening topics must match clearly better before they surface.
 _GROUP_WEIGHT = {"Symptoms": 1.15, "Cancers": 0.8, "Genetics/Birth Defects": 0.7, "Children and Teenagers": 0.75,
-                 "Diagnostic Tests and Screenings": 0.6, "Drug Therapy": 0.6, "Surgery and Rehabilitation": 0.6}
+                 "Diagnostic Tests and Screenings": 0.6, "Drug Therapy": 0.6, "Surgery and Rehabilitation": 0.6,
+                 # MedlinePlus is written for patients: WHO leads only where it adds something MedlinePlus lacks.
+                 "WHO fact sheets": 0.8}
 _USEFUL = re.compile(r"symptom|signs|what (is|are)|cause|treat|care|when", re.I)
 
 
@@ -132,4 +136,9 @@ class Index:
 
 @lru_cache(maxsize=1)
 def index() -> Index:
-    return Index(json.loads(_TOPICS.read_text(encoding="utf-8")))
+    topics = []
+    for name in _LIBRARIES:
+        path = _KNOWLEDGE / name
+        if path.exists():
+            topics += json.loads(path.read_text(encoding="utf-8"))
+    return Index(topics)

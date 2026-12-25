@@ -75,7 +75,7 @@ export default function Welcome() {
           </span>
           <input type="checkbox" role="switch" checked={training} disabled={!country} onChange={(e) => setForm({ ...form, training: e.target.checked })} />
         </label>
-        <ErrorNote error={save.error} />
+        <ErrorNote error={save.error} retry={save.error?.status >= 500 || save.error?.status === 0 ? () => save.mutate() : undefined} />
         <button className="btn big" disabled={save.isPending}>{save.isPending ? 'Saving…' : 'Agree and continue'}</button>
       </form>
     </main>

@@ -33,8 +33,13 @@ def _describe(a: Assessment) -> dict:
         "id": a.id, "status": a.status, "ready": a.ready, "urgency": a.urgency, "headline": a.headline,
         "red_flags": a.red_flags, "red_flags_dismissed": a.red_flags_dismissed, "result": a.result,
         "rating": a.rating, "created_at": a.created_at, "messages": _history(a),
-        "max_answers": engine.MAX_ANSWERS,
+        "max_answers": engine.MAX_ANSWERS, "early_answers": engine.EARLY_ANSWERS,
+        "done": _answered(a) >= engine.MAX_ANSWERS,
     }
+
+
+def _answered(a: Assessment) -> int:
+    return sum(m.role == "user" for m in a.messages)
 
 
 @router.post("", status_code=201)
@@ -73,9 +78,12 @@ def read(assessment_id: str, user: User = Depends(consented_user), db: Session =
 @router.post("/{assessment_id}/answers")
 def answer(assessment_id: str, body: Answer, user: User = Depends(consented_user), db: Session = Depends(get_db)):
     rate_limit(db, f"answer:{user.id}", 12, 60)
+    # One person should not be able to use up much of the shared free AI quota.
+    rate_limit(db, f"answers:{user.id}", 60, 86400, "You've reached today's limit for answers. Please come back tomorrow. "
+               "If you need care now, please contact a doctor.")
     assessment = _own(db, user, assessment_id)
     history = _history(assessment)
-    if assessment.status != "active" or assessment.ready or body.seq != len(history):
+    if assessment.status != "active" or _answered(assessment) >= engine.MAX_ANSWERS or body.seq != len(history):
         raise HTTPException(409, "This conversation has moved on. Please refresh the page.")
 
     # Safety first: these checks need no AI and cannot be talked out of.
@@ -93,7 +101,7 @@ def answer(assessment_id: str, body: Answer, user: User = Depends(consented_user
     db.commit()  # also releases the database connection while the model thinks
 
     try:
-        turn = engine.next_turn(user, history, body.text)
+        turn = engine.next_turn(user, history, body.text, ready=assessment.ready, terms=assessment.search_terms)
     except ModelsUnavailable:
         if new_flags:
             return {"kind": "emergency", "red_flags": assessment.red_flags, "saved": False,
@@ -116,6 +124,7 @@ def answer(assessment_id: str, body: Answer, user: User = Depends(consented_user
         raise HTTPException(409, "This conversation has moved on. Please refresh the page.")
     return {
         "kind": "emergency" if new_flags else "question", "saved": True, "reply": turn.reply, "ready": turn.ready,
+        "done": body.seq // 2 + 1 >= engine.MAX_ANSWERS,
         "quick_replies": turn.quick_replies, "distress": turn.distress, "red_flags": assessment.red_flags,
         "help": help_lines(user.country),
     }
@@ -135,7 +144,7 @@ def finish(assessment_id: str, user: User = Depends(consented_user), db: Session
     if assessment.status == "completed":
         return _describe(assessment)
     transcript = _history(assessment)
-    if assessment.status != "active" or sum(m["role"] == "user" for m in transcript) < 2:
+    if assessment.status != "active" or _answered(assessment) < engine.EARLY_ANSWERS:
         raise HTTPException(409, "Please answer a little more first.")
     rate_limit(db, f"finish:{user.id}", 4, 60)
     try:

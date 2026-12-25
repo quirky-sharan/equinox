@@ -42,7 +42,7 @@ function Details() {
         <label className="field"><span>Weight (kg)</span><input type="number" min={20} max={400} step="0.1" {...field('weight_kg')} /></label>
         {LONG.map(([key, label, hint]) => <label key={key} className="field full"><span>{label}</span><textarea rows={2} maxLength={600} placeholder={hint} {...field(key)} style={{ minHeight: '3.4rem' }} /></label>)}
       </div>
-      <ErrorNote error={save.error} />
+      <ErrorNote error={save.error} retry={save.error?.status >= 500 || save.error?.status === 0 ? () => save.mutate() : undefined} />
       <div className="row"><button className="btn" disabled={save.isPending}>{save.isPending ? 'Saving…' : 'Save'}</button><span role="status">{saved && 'Saved.'}</span></div>
     </form>
   )
@@ -103,7 +103,7 @@ export default function Profile() {
           <span className="stack" style={{ '--gap': '.3rem' }}><strong>Help improve Pulse</strong><span className="small muted">Use my finished assessments, without my name, email or account number, to test and train Pulse. Turning this off also removes past ones from future use.</span></span>
           <input type="checkbox" role="switch" checked={training.isPending ? training.variables : me.training_opt_in} disabled={training.isPending} onChange={(e) => training.mutate(e.target.checked)} />
         </label>
-        <ErrorNote error={training.error || download.error} />
+        <ErrorNote error={training.error || download.error} retry={training.error ? () => training.mutate(training.variables) : () => download.mutate()} />
         <div className="row"><button className="btn quiet" disabled={download.isPending} onClick={() => download.mutate()}><Download size={18} aria-hidden /> Download my data</button>
           <button className="btn quiet" onClick={() => setDeleting(true)}>Delete my account</button></div>
         <p className="small row" style={{ '--gap': '.2rem 1.2rem' }}><Link className="link" to="/privacy">Privacy policy</Link><Link className="link" to="/terms">Terms</Link><Link className="link" to="/cookies">Cookies</Link><Link className="link" to="/disclaimer">Medical disclaimer</Link><Link className="link" to="/app/trends">Trends</Link></p>

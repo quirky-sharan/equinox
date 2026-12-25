@@ -52,7 +52,7 @@ export default function Care() {
             <button className="btn quiet" style={{ minHeight: '2.6rem' }}>Search</button>
           </form>
         </div>
-        <ErrorNote error={problem || towns.error} />
+        <ErrorNote error={problem || towns.error} retry={towns.error ? towns.refetch : undefined} />
         {asked && towns.data?.length === 0 && <p className="muted">No match for “{asked}”. Try adding the city or country.</p>}
         {asked && towns.data?.length > 0 && (
           <div className="chips" style={{ margin: 0 }}>{towns.data.map((t) => <button key={t.label} className="chip" aria-pressed={spot?.label === t.label} onClick={() => { setSpot(t); setAsked('') }}>{t.label}</button>)}</div>

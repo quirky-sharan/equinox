@@ -23,7 +23,7 @@ export const DISCLAIMER = {
       'Pulse is an information service. It has not been assessed, approved or certified as a medical device by any regulator in any country.',
     ]],
     ['Sources and places', [
-      'Health topics come from MedlinePlus, a service of the U.S. National Library of Medicine. MedlinePlus does not endorse Pulse and has not reviewed its answers.',
+      'Health topics come from MedlinePlus, a service of the U.S. National Library of Medicine, and from fact sheets of the World Health Organization (WHO), used in shortened form under the CC BY-NC-SA 3.0 IGO licence. Neither MedlinePlus nor WHO endorses Pulse or has reviewed its answers.',
       'Nearby hospitals, clinics and pharmacies come from Geoapify and OpenStreetMap. We do not check, recommend or have any link with them. Phone them to confirm hours and services.',
     ]],
   ],
@@ -116,7 +116,7 @@ export const PRIVACY = {
     ['Who processes data for us', [[
       'Google Firebase: sign-in.',
       'Vercel: hosting and anonymous visit statistics. Neon: database.',
-      'Groq: runs the AI models. It receives your answers and the relevant parts of your profile (age, sex, country, conditions, medicines and similar), but not your name or email. Cloudflare, or a similar AI provider, may step in with the same information when Groq is busy or unavailable.',
+      'Groq: runs the AI models. It receives your answers and the relevant parts of your profile (age, sex, country, conditions, medicines and similar), but not your name or email. When Groq is busy or unavailable, Cloudflare Workers AI, and after it OpenRouter, may step in with the same information. OpenRouter is set to pass it only to providers that do not keep it or train on it.',
       'Geoapify: finds places near you. OpenStreetMap: map images, which means it sees your IP address and the area you view.',
       'Vapi and its phone, voice and AI suppliers: only if you use AI booking calls.',
       'Your browser’s maker: if you use the microphone or read-aloud buttons, your browser may send speech to its own service, such as Google or Apple.',

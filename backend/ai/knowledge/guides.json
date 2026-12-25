@@ -1,0 +1,1594 @@
+[
+ {
+  "id": "headache",
+  "title": "Headache",
+  "match": [
+   "headache",
+   "head ?ache",
+   "migraine",
+   "head (pain|hurts|is pounding)",
+   "sar ?dard",
+   "sir ?dard",
+   "cephal"
+  ],
+  "ask": [
+   "exactly where (one side, all over, forehead, back of head, behind one eye)",
+   "sudden or gradual start, and how fast it peaked",
+   "how often and how long each one lasts",
+   "whether they have had this kind before",
+   "flashing lights or zigzags before it",
+   "nausea, or wanting a dark quiet room",
+   "triggers: sleep, screens, stress, skipped meals, little water, caffeine, alcohol",
+   "how many days a month they take painkillers",
+   "fever, stiff neck or rash",
+   "a recent knock to the head",
+   "if over 50: tender scalp, jaw pain when chewing, or vision changes",
+   "whether others at home or work have headaches too, and whether it eases outdoors (fuel heaters, generators, gas stoves)"
+  ],
+  "red_flags": [
+   "sudden severe headache that peaks within a minute, the worst ever",
+   "fever with stiff neck, a rash that does not fade, or confusion",
+   "weakness, numbness, slurred speech, double vision or loss of vision",
+   "headache after a head injury, especially with vomiting or drowsiness",
+   "new headache over 50 with scalp tenderness or jaw pain on chewing",
+   "headaches getting steadily worse over weeks, worse lying down or on waking, with vomiting",
+   "pregnant over 20 weeks with headache, vision changes or face and hand swelling",
+   "several people in one building with headaches"
+  ],
+  "common": [
+   "tension-type headache",
+   "migraine",
+   "dehydration or skipped meals",
+   "caffeine withdrawal",
+   "too little sleep or screen strain",
+   "medication-overuse headache from painkillers on 10 or more days a month",
+   "sinus congestion during a cold"
+  ],
+  "serious": [
+   "subarachnoid haemorrhage",
+   "meningitis",
+   "giant cell arteritis",
+   "raised pressure inside the skull",
+   "carbon monoxide poisoning",
+   "pre-eclampsia"
+  ],
+  "urgency": [
+   "a familiar tension or migraine pattern with no warning signs: self_care",
+   "new, frequent or changing headaches without warning signs: routine",
+   "painkillers on most days: routine",
+   "over 50 with scalp tenderness or jaw pain: urgent",
+   "any warning sign above: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "chest_pain",
+  "title": "Chest pain",
+  "match": [
+   "chest",
+   "seen[ae]",
+   "chhati",
+   "angina",
+   "pecho",
+   "heart pain",
+   "breastbone",
+   "sternum"
+  ],
+  "ask": [
+   "exactly where, and whether they can point to it with one finger",
+   "pressing, tight or heavy, or sharp and stabbing",
+   "whether it comes on with effort and settles with rest",
+   "whether breathing in, moving, or pressing on the chest makes it worse",
+   "how long it lasts and whether it is there now",
+   "spreading to the arm, jaw, neck or back",
+   "breathlessness, sweating, nausea, faintness or a racing heart",
+   "link with meals, lying flat, or a sour taste",
+   "a recent long journey, operation, or one swollen leg",
+   "heart risks: age, smoking, diabetes, blood pressure, cholesterol, family history",
+   "a recent cough, fever or strain from exercise or lifting"
+  ],
+  "red_flags": [
+   "pressure or tightness with sweating, breathlessness, nausea, or spreading to arm or jaw",
+   "pain at rest lasting more than 15 minutes",
+   "sudden tearing pain going through to the back",
+   "sudden sharp pain with breathlessness after travel, surgery or a swollen leg, or coughing blood",
+   "fainting or near fainting"
+  ],
+  "common": [
+   "muscle or rib-cartilage strain that hurts when pressed or on moving",
+   "acid reflux and heartburn",
+   "anxiety or panic",
+   "a chest infection with pain on breathing",
+   "shingles before the rash appears"
+  ],
+  "serious": [
+   "heart attack or angina",
+   "pulmonary embolism",
+   "aortic dissection",
+   "collapsed lung (tall young people, smokers)",
+   "pericarditis"
+  ],
+  "urgency": [
+   "young, no risks, pain that is clearly from the chest wall or heartburn: self_care or routine",
+   "new chest discomfort on effort that settles with rest: urgent",
+   "any warning sign above: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "breathless",
+  "title": "Shortness of breath",
+  "match": [
+   "breathless",
+   "short(ness)? of breath",
+   "breath",
+   "saans",
+   "wheez",
+   "dyspn",
+   "asthma",
+   "inhaler"
+  ],
+  "ask": [
+   "sudden or gradual",
+   "at rest or only on effort, and how far they can walk",
+   "worse lying flat or waking them at night",
+   "wheeze, cough, phlegm or fever",
+   "chest pain or a racing heart",
+   "swollen ankles or one swollen calf",
+   "asthma, COPD or heart problems, and whether their inhaler helps",
+   "a recent long journey or operation",
+   "tingling around the mouth or in the fingers with anxiety"
+  ],
+  "red_flags": [
+   "cannot finish a sentence",
+   "blue or grey lips or face",
+   "sudden onset with chest pain or coughing blood",
+   "confused or very drowsy",
+   "asthma not easing with the reliever inhaler"
+  ],
+  "common": [
+   "asthma flare",
+   "chest infection",
+   "anxiety and over-breathing",
+   "being unfit or anaemic",
+   "a cold settling on the chest"
+  ],
+  "serious": [
+   "pulmonary embolism",
+   "heart failure",
+   "pneumonia",
+   "collapsed lung",
+   "severe asthma attack"
+  ],
+  "urgency": [
+   "mild breathlessness only on effort, otherwise well: routine",
+   "new breathlessness that is getting worse, or with fever: soon or urgent",
+   "any warning sign above: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "cough",
+  "title": "Cough",
+  "match": [
+   "cough",
+   "khansi",
+   "khaansi",
+   "phlegm",
+   "sputum",
+   "mucus",
+   "tos\\b"
+  ],
+  "ask": [
+   "how many days or weeks",
+   "dry or bringing up phlegm, and its colour",
+   "any blood",
+   "fever, breathlessness, wheeze or chest pain",
+   "night sweats or weight loss",
+   "smoking or vaping",
+   "heartburn, or a dripping feeling at the back of the throat",
+   "blood pressure tablets ending in -pril",
+   "contact with someone who has TB"
+  ],
+  "red_flags": [
+   "coughing up blood",
+   "breathless at rest",
+   "chest pain on breathing with fever",
+   "cough over 3 weeks with weight loss or night sweats",
+   "blue lips or confusion"
+  ],
+  "common": [
+   "cold or other viral infection, which can leave a cough for 3 to 8 weeks",
+   "post-nasal drip",
+   "asthma",
+   "acid reflux",
+   "smoking",
+   "ACE inhibitor blood pressure tablets"
+  ],
+  "serious": [
+   "pneumonia",
+   "tuberculosis",
+   "lung cancer in long-term smokers",
+   "heart failure",
+   "whooping cough"
+  ],
+  "urgency": [
+   "cough under 3 weeks with a cold, otherwise well: self_care",
+   "a long dry cough with no warning signs: routine",
+   "over 3 weeks with fever, weight loss, night sweats or phlegm, or fever for several days: soon",
+   "any warning sign above: urgent, or emergency if very breathless"
+  ],
+  "tropical": [
+   "tuberculosis: any cough over 2 weeks, especially with fever, weight loss or night sweats, deserves a TB test"
+  ]
+ },
+ {
+  "id": "fever",
+  "title": "Fever",
+  "match": [
+   "fever",
+   "temperature",
+   "bukh?aa?r",
+   "fiebre",
+   "chills",
+   "shiver",
+   "rigou?rs",
+   "pyrex",
+   "febrile"
+  ],
+  "ask": [
+   "how high, and whether measured",
+   "how many days",
+   "whether it comes and goes with shaking chills and sweats",
+   "where else they feel it: cough, sore throat, burning urine, diarrhoea, rash, joint pains, pain behind the eyes",
+   "whether they are drinking and passing urine normally",
+   "travel, mosquito bites, flood water, or people around them ill",
+   "chemotherapy, steroids, a recent operation or anything that lowers immunity"
+  ],
+  "red_flags": [
+   "stiff neck, a rash that does not fade when pressed, or confusion",
+   "breathing fast, cold blotchy skin, or passing almost no urine",
+   "fever while on chemotherapy or with very low immunity",
+   "bleeding gums or nose, blood in vomit, severe tummy pain or constant vomiting, especially as the fever settles",
+   "very drowsy or hard to wake"
+  ],
+  "common": [
+   "viral infection, including flu and COVID",
+   "throat infection",
+   "urinary infection",
+   "gastroenteritis",
+   "chest infection"
+  ],
+  "serious": [
+   "sepsis",
+   "meningitis",
+   "pneumonia",
+   "kidney infection"
+  ],
+  "urgency": [
+   "fever under 3 days, eating, drinking and otherwise well: self_care",
+   "fever for 3 days or more, or with a clear source like burning urine: soon",
+   "fever with shaking chills where malaria is common: urgent, for a blood test within 24 hours",
+   "fever with calf pain or red eyes after flood water (leptospirosis): urgent, antibiotics work best early",
+   "any warning sign above: emergency"
+  ],
+  "tropical": [
+   "dengue: high fever, pain behind the eyes, body and joint aches, rash; the risky time is days 3 to 7 as the fever falls",
+   "malaria: fever with shaking chills and sweats, often every 1 to 3 days; needs a same-day blood test",
+   "typhoid: fever rising day by day, tummy pain, constipation or diarrhoea, after unsafe water or food",
+   "chikungunya: sudden fever with severe joint pain",
+   "leptospirosis: fever after wading in flood water, calf pain, red eyes",
+   "scrub typhus: fever with a small black scab after farm or bush work"
+  ]
+ },
+ {
+  "id": "throat",
+  "title": "Sore throat, cold or flu",
+  "match": [
+   "sore throat",
+   "throat",
+   "gala",
+   "tonsil",
+   "runny nose",
+   "blocked nose",
+   "stuffy",
+   "sneez",
+   "cold\\b",
+   "flu\\b",
+   "zukaa?m",
+   "congest",
+   "sinus"
+  ],
+  "ask": [
+   "how many days",
+   "runny nose and cough, or mainly the throat",
+   "fever",
+   "white patches on the tonsils",
+   "tender swollen glands in the neck",
+   "able to swallow saliva and drink",
+   "one side much worse, or trouble opening the mouth",
+   "face pain or thick discharge for over 10 days"
+  ],
+  "red_flags": [
+   "cannot swallow saliva or is drooling",
+   "noisy or difficult breathing",
+   "cannot open the mouth fully",
+   "severe swelling on one side of the throat",
+   "rash and very unwell"
+  ],
+  "common": [
+   "viral cold",
+   "viral sore throat",
+   "flu",
+   "strep throat (fever, white patches, tender glands, no cough)",
+   "glandular fever in young adults",
+   "allergies or hay fever"
+  ],
+  "serious": [
+   "peritonsillar abscess (quinsy)",
+   "epiglottitis"
+  ],
+  "urgency": [
+   "cold or sore throat with cough and runny nose: self_care",
+   "fever, white patches, tender glands and no cough: routine or soon, a doctor may test for strep",
+   "symptoms over 10 days or getting worse after improving: routine",
+   "any warning sign above: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "abdominal",
+  "title": "Tummy pain",
+  "match": [
+   "stomach",
+   "tummy",
+   "belly",
+   "abdom",
+   "\\bpet\\b",
+   "pet (me|mein|dard)",
+   "gastric",
+   "cramp",
+   "side pain",
+   "navel",
+   "appendi"
+  ],
+  "ask": [
+   "exactly where: upper middle, upper right, lower right, lower left, or all over, and whether it moved",
+   "sudden or gradual, constant or in waves",
+   "how bad, and whether moving or coughing hurts",
+   "vomiting, diarrhoea or constipation",
+   "blood in stool or black stool",
+   "fever",
+   "burning or frequent urine",
+   "link with food, fatty meals or alcohol",
+   "for women: date of last period and chance of pregnancy",
+   "pain in the shoulder tip",
+   "past operations on the tummy"
+  ],
+  "red_flags": [
+   "severe pain that makes it hard to move, or a hard rigid belly",
+   "pain that moved to the lower right and is getting worse, with fever or vomiting",
+   "vomiting blood or black tarry stool",
+   "possible pregnancy with one-sided pain, bleeding, fainting or shoulder-tip pain",
+   "cannot pass stool or wind, with vomiting and a swollen belly",
+   "yellow eyes with fever and pain on the upper right",
+   "sudden severe pain going to the back in someone over 60",
+   "upper tummy discomfort with sweating, breathlessness or weakness, especially over 50 or with diabetes (a heart attack can feel like this)"
+  ],
+  "common": [
+   "indigestion or gastritis",
+   "gastroenteritis",
+   "constipation",
+   "irritable bowel syndrome",
+   "trapped wind",
+   "period pain",
+   "urinary infection"
+  ],
+  "serious": [
+   "appendicitis",
+   "gallstones or gallbladder infection",
+   "pancreatitis",
+   "ectopic pregnancy",
+   "bowel obstruction",
+   "kidney stones",
+   "aortic aneurysm",
+   "heart attack felt in the upper tummy"
+  ],
+  "urgency": [
+   "mild pain with a clear cause like a heavy meal or a tummy bug, improving: self_care",
+   "recurring pain for weeks: routine",
+   "pain getting steadily worse over a day, or with fever: urgent",
+   "any warning sign above: emergency"
+  ],
+  "tropical": [
+   "typhoid, amoebic infection and hepatitis A or E after unsafe water or food"
+  ]
+ },
+ {
+  "id": "gut",
+  "title": "Diarrhoea or vomiting",
+  "match": [
+   "diarr?h",
+   "loose motion",
+   "motions",
+   "\\bdast",
+   "vomit",
+   "ulti",
+   "throw(ing)? up",
+   "threw up",
+   "puk",
+   "nause",
+   "food poison"
+  ],
+  "ask": [
+   "how many times a day, and for how many days",
+   "blood or mucus in the stool",
+   "fever or tummy pain",
+   "able to keep fluids down",
+   "how often they pass urine, and its colour",
+   "dizziness on standing",
+   "what they ate, and whether others are ill",
+   "recent travel or antibiotics",
+   "diabetes and its medicines"
+  ],
+  "red_flags": [
+   "cannot keep any fluids down for a day",
+   "very little urine, dizziness or confusion",
+   "blood in stool with fever, or black stool",
+   "vomiting blood or green bile",
+   "severe constant tummy pain",
+   "diabetes with vomiting and high sugar readings or fast breathing",
+   "large watery stools like rice water"
+  ],
+  "common": [
+   "viral gastroenteritis",
+   "food poisoning",
+   "travellers' diarrhoea",
+   "a reaction to medicine or new food"
+  ],
+  "serious": [
+   "dehydration",
+   "cholera",
+   "C. difficile after antibiotics",
+   "diabetic ketoacidosis",
+   "bowel obstruction",
+   "early appendicitis"
+  ],
+  "urgency": [
+   "a day or two, keeping fluids down: self_care with sips of oral rehydration solution",
+   "diarrhoea over a week, or vomiting over 2 days: soon",
+   "any warning sign above: urgent or emergency"
+  ],
+  "tropical": [
+   "cholera, typhoid, amoebic dysentery, hepatitis A or E after unsafe water or street food"
+  ]
+ },
+ {
+  "id": "urinary",
+  "title": "Urinary symptoms",
+  "match": [
+   "urin",
+   "\\bpee",
+   "peeing",
+   "peshaa?b",
+   "burning",
+   "bladder",
+   "\\buti\\b",
+   "kidney",
+   "loin"
+  ],
+  "ask": [
+   "burning, needing to go often or urgently",
+   "blood in the urine",
+   "fever, shaking chills, or pain in the side or back",
+   "vomiting",
+   "discharge, sores, or a new sexual partner",
+   "chance of pregnancy",
+   "how often this has happened before",
+   "diabetes",
+   "for men: weak stream or getting up at night"
+  ],
+  "red_flags": [
+   "fever with side or back pain, or shaking chills",
+   "vomiting and cannot keep fluids down",
+   "cannot pass urine at all",
+   "pregnant with urinary symptoms",
+   "a man with fever and urinary symptoms"
+  ],
+  "common": [
+   "bladder infection (cystitis)",
+   "sexually transmitted infection",
+   "irritation from soaps or dehydration",
+   "enlarged prostate in older men"
+  ],
+  "serious": [
+   "kidney infection",
+   "kidney stone",
+   "prostatitis",
+   "bladder cancer in older adults with painless blood"
+  ],
+  "urgency": [
+   "a woman, not pregnant, burning and frequency, no fever: soon (a pharmacist or doctor within 2 days)",
+   "painless visible blood in the urine: routine but do not ignore",
+   "fever or side pain: urgent",
+   "cannot pass urine: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "back",
+  "title": "Back pain",
+  "match": [
+   "back ?(pain|ache|hurts)",
+   "lower back",
+   "kamar",
+   "peeth",
+   "sciatic",
+   "lumbar",
+   "spine",
+   "slipped dis"
+  ],
+  "ask": [
+   "where, and whether it spreads down a leg and below the knee",
+   "how it started: lifting, twisting, or nothing",
+   "numbness or tingling in the legs",
+   "leg weakness",
+   "any change in bladder or bowel control",
+   "numbness between the legs or around the bottom",
+   "fever, weight loss, or night pain that rest does not ease",
+   "a past cancer, steroid use, or a fall"
+  ],
+  "red_flags": [
+   "numbness between the legs, or new bladder or bowel problems",
+   "leg weakness that is getting worse",
+   "fever with back pain",
+   "a past cancer, or weight loss",
+   "a serious fall or accident",
+   "sudden tearing pain in someone over 60"
+  ],
+  "common": [
+   "muscle strain",
+   "sciatica from a disc",
+   "poor posture or long sitting",
+   "kidney infection when there is fever and urinary symptoms"
+  ],
+  "serious": [
+   "cauda equina syndrome",
+   "spinal infection",
+   "cancer in the spine",
+   "fracture from osteoporosis",
+   "aortic aneurysm"
+  ],
+  "urgency": [
+   "strain with no warning signs: self_care, keep gently moving",
+   "sciatica or pain beyond 6 weeks: routine",
+   "numbness between the legs or new bladder or bowel problems: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "joints",
+  "title": "Joint or muscle pain",
+  "match": [
+   "joint",
+   "knee",
+   "ghutn",
+   "shoulder",
+   "elbow",
+   "wrist",
+   "ankle",
+   "hip\\b",
+   "arthrit",
+   "gout",
+   "sprain",
+   "muscle",
+   "jod"
+  ],
+  "ask": [
+   "which joints, one or many",
+   "swelling, redness or heat",
+   "an injury, and whether they can bear weight",
+   "morning stiffness and how long it lasts",
+   "fever",
+   "a recent infection, diarrhoea or new sexual partner",
+   "past gout, alcohol, or rich food",
+   "psoriasis or bowel inflammation"
+  ],
+  "red_flags": [
+   "a hot swollen joint with fever",
+   "cannot bear weight or move the joint after an injury",
+   "an obvious deformity",
+   "a calf that is swollen, red and painful"
+  ],
+  "common": [
+   "sprain or strain",
+   "osteoarthritis",
+   "tendinitis or bursitis",
+   "gout"
+  ],
+  "serious": [
+   "septic arthritis",
+   "rheumatoid arthritis",
+   "reactive arthritis",
+   "fracture"
+  ],
+  "urgency": [
+   "minor sprain or wear and tear: self_care",
+   "morning stiffness over 30 minutes in several joints: routine",
+   "a hot swollen joint, especially with fever: urgent"
+  ],
+  "tropical": [
+   "chikungunya and dengue cause severe joint pain with fever"
+  ]
+ },
+ {
+  "id": "dizzy",
+  "title": "Dizziness or fainting",
+  "match": [
+   "dizz",
+   "vertigo",
+   "spinning",
+   "chakkar",
+   "light ?headed",
+   "faint",
+   "unsteady",
+   "balance",
+   "black(ed)? out"
+  ],
+  "ask": [
+   "spinning, light-headed, or unsteady on the feet",
+   "brought on by turning the head or rolling in bed",
+   "how long each spell lasts",
+   "ringing, fullness or hearing loss in an ear",
+   "fainting, a racing heart or chest pain",
+   "on standing up",
+   "new medicines, especially for blood pressure",
+   "eating and drinking enough",
+   "diabetes and sugar readings"
+  ],
+  "red_flags": [
+   "with double vision, slurred speech, weakness, or cannot walk",
+   "fainting during exercise, or with chest pain or palpitations",
+   "sudden hearing loss in one ear",
+   "a family history of sudden death under 40"
+  ],
+  "common": [
+   "benign positional vertigo",
+   "inner-ear inflammation after a cold",
+   "low blood pressure on standing",
+   "dehydration",
+   "anxiety",
+   "low blood sugar"
+  ],
+  "serious": [
+   "stroke in the back of the brain",
+   "heart rhythm problem",
+   "Meniere's disease"
+  ],
+  "urgency": [
+   "brief spinning on turning the head, otherwise well: self_care or routine",
+   "repeated faints or near faints: soon",
+   "sudden hearing loss: urgent",
+   "any warning sign above: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "tired",
+  "title": "Tiredness",
+  "match": [
+   "tired",
+   "fatigue",
+   "exhaust",
+   "no energy",
+   "weak(ness)?\\b",
+   "kamzor",
+   "lethar",
+   "sleepy"
+  ],
+  "ask": [
+   "how long",
+   "sleep quality, snoring or gasping at night",
+   "mood and interest in things",
+   "weight change",
+   "heavy periods or a diet low in iron",
+   "thirst and passing a lot of urine",
+   "feeling cold, constipation or dry skin",
+   "breathless on effort",
+   "fever or night sweats",
+   "a recent viral illness",
+   "alcohol, workload and stress",
+   "a vegetarian diet or metformin (vitamin B12)"
+  ],
+  "red_flags": [
+   "weight loss without trying",
+   "night sweats or fevers",
+   "breathless or chest pain on effort",
+   "blood in stool or black stool",
+   "fainting"
+  ],
+  "common": [
+   "poor sleep",
+   "stress or burnout",
+   "low mood",
+   "iron-deficiency anaemia",
+   "after a viral illness",
+   "underactive thyroid",
+   "diabetes",
+   "low vitamin D or B12"
+  ],
+  "serious": [
+   "cancer",
+   "heart failure",
+   "kidney disease",
+   "tuberculosis"
+  ],
+  "urgency": [
+   "tiredness for weeks with no warning signs: routine, simple blood tests help",
+   "any warning sign above: soon"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "skin",
+  "title": "Rash or skin problem",
+  "match": [
+   "rash",
+   "itch",
+   "khujli",
+   "hives",
+   "spots",
+   "blister",
+   "eczema",
+   "skin",
+   "pimple",
+   "acne",
+   "ringworm",
+   "fungal",
+   "bite"
+  ],
+  "ask": [
+   "where it started and how it spread",
+   "itchy or painful",
+   "blisters or peeling",
+   "whether it fades when a glass is pressed on it",
+   "fever or feeling unwell",
+   "a new medicine, food, soap or plant",
+   "sores in the mouth, eyes or genitals",
+   "others at home itching too, worse at night",
+   "insect bites or new pets"
+  ],
+  "red_flags": [
+   "a rash that does not fade under a glass, with fever",
+   "swelling of lips or tongue, or trouble breathing",
+   "widespread blistering or peeling with sores in the mouth or eyes, especially after a new medicine",
+   "red, hot, painful skin spreading fast with fever",
+   "a painful blistering rash near the eye"
+  ],
+  "common": [
+   "eczema",
+   "contact dermatitis",
+   "hives",
+   "fungal infection such as ringworm",
+   "heat rash",
+   "scabies",
+   "insect bites",
+   "acne"
+  ],
+  "serious": [
+   "meningococcal infection",
+   "cellulitis",
+   "Stevens-Johnson syndrome",
+   "shingles near the eye"
+  ],
+  "urgency": [
+   "itchy rash, otherwise well: self_care or routine",
+   "likely scabies: routine, the whole household needs prescription treatment",
+   "spreading painful redness, or shingles: soon or urgent",
+   "any warning sign above: emergency"
+  ],
+  "tropical": [
+   "fungal infections and scabies are very common in hot humid places"
+  ]
+ },
+ {
+  "id": "palpitations",
+  "title": "Palpitations",
+  "match": [
+   "palpitat",
+   "heart (is )?(racing|pounding|fluttering|beating fast|skipping)",
+   "racing heart",
+   "fast heart",
+   "heartbeat",
+   "dhadkan",
+   "irregular"
+  ],
+  "ask": [
+   "fast, slow, irregular or skipped beats",
+   "how long each episode lasts",
+   "starts and stops suddenly or gradually",
+   "caffeine, energy drinks, alcohol, nicotine or decongestants",
+   "stress",
+   "chest pain, breathlessness or fainting with it",
+   "weight loss, heat intolerance or tremor",
+   "family history of sudden death or heart disease"
+  ],
+  "red_flags": [
+   "fainting or near fainting",
+   "chest pain or breathlessness",
+   "palpitations during exercise",
+   "family history of sudden death under 40",
+   "a very fast rate lasting more than 20 minutes"
+  ],
+  "common": [
+   "extra or skipped beats",
+   "anxiety",
+   "caffeine or energy drinks",
+   "a fast normal rhythm from fever, dehydration or anaemia",
+   "overactive thyroid"
+  ],
+  "serious": [
+   "atrial fibrillation",
+   "supraventricular tachycardia",
+   "ventricular arrhythmia"
+  ],
+  "urgency": [
+   "occasional skipped beats, otherwise well: routine",
+   "an episode happening now that will not stop: urgent",
+   "any warning sign above: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "mood",
+  "title": "Low mood, anxiety or stress",
+  "match": [
+   "sad",
+   "depress",
+   "anxi",
+   "panic",
+   "stress",
+   "worr",
+   "low mood",
+   "nervous",
+   "overwhelm",
+   "cry",
+   "udaas",
+   "tension"
+  ],
+  "ask": [
+   "how long",
+   "sleep and appetite",
+   "losing interest in things they enjoy",
+   "constant worry or panic attacks",
+   "physical symptoms like a pounding heart",
+   "recent stressful events",
+   "alcohol or drug use",
+   "who they can talk to",
+   "whether they feel safe"
+  ],
+  "red_flags": [
+   "thoughts of ending their life or harming themselves",
+   "cannot look after themselves",
+   "hearing or seeing things others do not"
+  ],
+  "common": [
+   "depression",
+   "generalised anxiety",
+   "panic disorder",
+   "stress or burnout",
+   "grief"
+  ],
+  "serious": [
+   "bipolar disorder",
+   "thyroid problems",
+   "psychosis"
+  ],
+  "urgency": [
+   "mild symptoms for a short time: self_care with support",
+   "symptoms most days for 2 weeks or more: routine",
+   "struggling to cope or function: soon"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "sleep",
+  "title": "Sleep problems",
+  "match": [
+   "insomnia",
+   "can'?t sleep",
+   "sleep",
+   "neend",
+   "snor",
+   "apnoea",
+   "apnea"
+  ],
+  "ask": [
+   "trouble falling asleep, staying asleep, or waking early",
+   "how long",
+   "caffeine, screens, alcohol, shift work",
+   "snoring, gasping or choking at night",
+   "sleepy in the day, or dozing while driving",
+   "mood and worry",
+   "restless legs in the evening",
+   "pain or needing to pass urine at night"
+  ],
+  "red_flags": [
+   "falling asleep while driving",
+   "stopping breathing at night as seen by a partner, with daytime sleepiness"
+  ],
+  "common": [
+   "insomnia from stress or habits",
+   "anxiety or low mood",
+   "sleep apnoea",
+   "restless legs"
+  ],
+  "serious": [
+   "narcolepsy"
+  ],
+  "urgency": [
+   "most sleep problems: self_care or routine",
+   "dozing while driving or likely sleep apnoea: soon"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "periods",
+  "title": "Periods or pelvic pain",
+  "match": [
+   "period",
+   "menstru",
+   "pelvi",
+   "vagin",
+   "discharge",
+   "pcos",
+   "pcod",
+   "ovar",
+   "uter",
+   "cramps"
+  ],
+  "ask": [
+   "date of last period and chance of pregnancy",
+   "whether periods are regular",
+   "how heavy: soaking a pad in an hour, large clots",
+   "how painful, and whether pain is new",
+   "bleeding between periods, after sex, or after menopause",
+   "discharge, itching or smell",
+   "fever",
+   "pain during sex",
+   "contraception used",
+   "acne, extra hair growth, weight change"
+  ],
+  "red_flags": [
+   "possible pregnancy with one-sided pain, bleeding, fainting or shoulder-tip pain",
+   "very heavy bleeding with dizziness or fainting",
+   "fever with pelvic pain",
+   "bleeding after menopause"
+  ],
+  "common": [
+   "period pain",
+   "polycystic ovary syndrome",
+   "fibroids",
+   "endometriosis",
+   "thrush or bacterial vaginosis",
+   "stress or weight change"
+  ],
+  "serious": [
+   "ectopic pregnancy",
+   "pelvic inflammatory disease",
+   "ovarian cyst rupture or torsion",
+   "cervical or womb cancer"
+  ],
+  "urgency": [
+   "usual period pain: self_care",
+   "heavy or irregular periods, or new pain pattern: routine",
+   "bleeding after menopause: soon",
+   "any warning sign above: urgent or emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "pregnancy",
+  "title": "Pregnancy",
+  "match": [
+   "pregnan",
+   "weeks pregnant",
+   "expecting",
+   "garbh",
+   "embaraz",
+   "baby (is )?(moving|kicking)"
+  ],
+  "ask": [
+   "how many weeks",
+   "bleeding or fluid leaking",
+   "tummy pain",
+   "headache, vision changes, or swelling of face and hands",
+   "the baby's movements",
+   "fever",
+   "vomiting and keeping fluids down",
+   "itching on hands and feet"
+  ],
+  "red_flags": [
+   "any bleeding",
+   "severe tummy pain",
+   "severe headache, vision changes or face swelling after 20 weeks",
+   "the baby moving less",
+   "fluid leaking",
+   "fever",
+   "cannot keep fluids down"
+  ],
+  "common": [
+   "morning sickness",
+   "heartburn",
+   "back ache",
+   "constipation",
+   "round-ligament pain"
+  ],
+  "serious": [
+   "miscarriage",
+   "ectopic pregnancy",
+   "pre-eclampsia",
+   "placental problems",
+   "obstetric cholestasis"
+  ],
+  "urgency": [
+   "most worries in pregnancy: contact their midwife or maternity unit the same day (urgent)",
+   "heavy bleeding or severe pain: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "ear",
+  "title": "Ear problem",
+  "match": [
+   "\\bear",
+   "kaan",
+   "hearing",
+   "tinnitus",
+   "ringing"
+  ],
+  "ask": [
+   "pain, discharge, or itching",
+   "hearing loss, and whether it came suddenly",
+   "fever",
+   "recent cold or swimming",
+   "ringing or dizziness",
+   "swelling behind the ear",
+   "face weakness"
+  ],
+  "red_flags": [
+   "sudden hearing loss in one ear",
+   "red swelling behind the ear pushing it forward",
+   "face weakness on one side"
+  ],
+  "common": [
+   "outer-ear infection",
+   "middle-ear infection after a cold",
+   "earwax",
+   "blocked Eustachian tube",
+   "jaw-joint pain felt in the ear"
+  ],
+  "serious": [
+   "mastoiditis",
+   "sudden sensorineural hearing loss"
+  ],
+  "urgency": [
+   "ear pain after a cold, otherwise well: self_care for 2 to 3 days",
+   "discharge or pain beyond 3 days: routine or soon",
+   "sudden hearing loss: urgent (within 24 hours)"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "eye",
+  "title": "Eye problem",
+  "match": [
+   "\\beyes?\\b",
+   "aankh",
+   "vision",
+   "blurr",
+   "conjunctiv",
+   "pink eye",
+   "floaters"
+  ],
+  "ask": [
+   "red, painful, itchy or sticky",
+   "vision change",
+   "light hurting the eye",
+   "contact lenses",
+   "injury or a chemical splash",
+   "flashes, new floaters or a dark curtain",
+   "headache or vomiting with it"
+  ],
+  "red_flags": [
+   "sudden loss of vision",
+   "a painful red eye with blurred vision or haloes",
+   "a chemical splash",
+   "new flashes and floaters or a curtain over vision",
+   "a contact-lens wearer with a painful red eye",
+   "something hit the eye at speed"
+  ],
+  "common": [
+   "conjunctivitis (viral, bacterial or allergic)",
+   "dry eye",
+   "stye",
+   "a burst blood vessel on the white of the eye, which is painless and harmless"
+  ],
+  "serious": [
+   "acute glaucoma",
+   "retinal detachment",
+   "corneal ulcer",
+   "uveitis"
+  ],
+  "urgency": [
+   "sticky or itchy red eyes with normal vision: self_care",
+   "pain or light sensitivity: soon",
+   "any warning sign above: urgent or emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "dental",
+  "title": "Tooth or mouth problem",
+  "match": [
+   "tooth",
+   "teeth",
+   "daant",
+   "dental",
+   "gum",
+   "jaw",
+   "mouth ulcer",
+   "ulcer in (my )?mouth",
+   "wisdom"
+  ],
+  "ask": [
+   "which tooth and how long",
+   "pain with hot, cold or biting",
+   "swelling of the face or gum",
+   "fever",
+   "trouble opening the mouth or swallowing",
+   "a mouth sore that has not healed for 3 weeks",
+   "tobacco, gutka, paan or betel nut"
+  ],
+  "red_flags": [
+   "face swelling spreading towards the eye or neck",
+   "trouble swallowing, breathing, or opening the mouth",
+   "fever with dental swelling"
+  ],
+  "common": [
+   "tooth decay",
+   "dental abscess",
+   "gum disease",
+   "wisdom tooth",
+   "sensitive teeth",
+   "mouth ulcers"
+  ],
+  "serious": [
+   "spreading dental infection",
+   "mouth cancer in tobacco or betel-nut users"
+  ],
+  "urgency": [
+   "toothache: see a dentist (routine, or soon if swollen)",
+   "a mouth sore over 3 weeks: routine but important",
+   "any warning sign above: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "leg",
+  "title": "Leg swelling or calf pain",
+  "match": [
+   "calf",
+   "leg (is )?swell",
+   "swollen (leg|ankle|feet|foot)",
+   "ankle swell",
+   "\\bdvt\\b",
+   "varicose",
+   "pair (me|mein)"
+  ],
+  "ask": [
+   "one leg or both",
+   "sudden or gradual",
+   "calf pain or tenderness, redness or warmth",
+   "a recent long journey, operation, plaster cast, pregnancy or the pill",
+   "breathlessness or chest pain",
+   "heart, kidney or liver problems",
+   "new blood pressure tablets such as amlodipine",
+   "an injury"
+  ],
+  "red_flags": [
+   "one swollen painful calf",
+   "with breathlessness or chest pain",
+   "red, hot, spreading skin with fever"
+  ],
+  "common": [
+   "swelling from heat or standing",
+   "varicose veins",
+   "medicine side effect",
+   "injury",
+   "Baker's cyst"
+  ],
+  "serious": [
+   "deep vein thrombosis",
+   "pulmonary embolism",
+   "heart failure",
+   "cellulitis",
+   "kidney disease"
+  ],
+  "urgency": [
+   "both ankles slightly swollen at the end of the day: routine",
+   "swelling that started with a new medicine: routine, to review it",
+   "one swollen painful calf: urgent (same day)",
+   "with breathlessness: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "nerves",
+  "title": "Numbness, tingling or weakness",
+  "match": [
+   "numb",
+   "tingl",
+   "pins and needles",
+   "paraly",
+   "cant move",
+   "can't move",
+   "weak (arm|leg|hand|side)",
+   "facial droop",
+   "jhunjhun"
+  ],
+  "ask": [
+   "where exactly",
+   "sudden or gradual",
+   "one side of the body",
+   "face, speech or vision affected",
+   "both feet or hands in a glove pattern",
+   "worse at night in thumb and fingers",
+   "neck or back pain",
+   "diabetes, a vegetarian diet or metformin",
+   "around the lips and both hands during anxiety"
+  ],
+  "red_flags": [
+   "sudden weakness or numbness on one side, face drooping, or trouble speaking, even if it has passed",
+   "weakness spreading up both legs",
+   "numbness between the legs with bladder or bowel change"
+  ],
+  "common": [
+   "carpal tunnel syndrome",
+   "a trapped nerve in the neck or back",
+   "vitamin B12 deficiency",
+   "diabetic nerve damage",
+   "over-breathing with anxiety"
+  ],
+  "serious": [
+   "stroke or mini-stroke (TIA)",
+   "Guillain-Barre syndrome",
+   "multiple sclerosis",
+   "cauda equina syndrome"
+  ],
+  "urgency": [
+   "slow tingling in hands or feet: routine",
+   "symptoms that came and fully went: urgent (same day)",
+   "any warning sign above happening now: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "reflux",
+  "title": "Heartburn or indigestion",
+  "match": [
+   "heartburn",
+   "acid",
+   "reflux",
+   "indigest",
+   "burp",
+   "bloat",
+   "gerd",
+   "acidity",
+   "gas\\b"
+  ],
+  "ask": [
+   "burning behind the breastbone, a sour taste",
+   "after meals or lying down",
+   "sweating, breathlessness or weakness with it",
+   "spicy food, alcohol, smoking, coffee or late meals",
+   "painkillers like ibuprofen or aspirin",
+   "food sticking when swallowing",
+   "weight loss",
+   "vomiting",
+   "black stool",
+   "age and how new it is",
+   "whether it comes with effort, like walking uphill"
+  ],
+  "red_flags": [
+   "food sticking on swallowing",
+   "weight loss without trying",
+   "vomiting blood or black stool",
+   "constant vomiting",
+   "new symptoms over 55",
+   "discomfort that comes on with effort"
+  ],
+  "common": [
+   "acid reflux",
+   "functional indigestion",
+   "gastritis",
+   "H. pylori infection"
+  ],
+  "serious": [
+   "stomach ulcer",
+   "oesophageal or stomach cancer",
+   "angina mistaken for indigestion"
+  ],
+  "urgency": [
+   "typical heartburn after meals: self_care",
+   "most days for weeks, or over 55 and new: routine",
+   "any warning sign above: soon or urgent"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "constipation",
+  "title": "Constipation",
+  "match": [
+   "constipat",
+   "no (bowel|stool)",
+   "hard stool",
+   "kabz",
+   "straining"
+  ],
+  "ask": [
+   "how long and how different from usual",
+   "blood in or on the stool",
+   "weight loss",
+   "tummy pain or swelling",
+   "passing wind",
+   "vomiting",
+   "fibre, fluids and activity",
+   "medicines like painkillers or iron",
+   "age over 50 with a new change"
+  ],
+  "red_flags": [
+   "no stool or wind with vomiting and a swollen belly",
+   "blood mixed in the stool with weight loss",
+   "a lasting change in bowel habit over 50"
+  ],
+  "common": [
+   "low fibre or fluids",
+   "inactivity",
+   "irritable bowel syndrome",
+   "medicines",
+   "haemorrhoids causing fear of pain"
+  ],
+  "serious": [
+   "bowel obstruction",
+   "bowel cancer",
+   "underactive thyroid"
+  ],
+  "urgency": [
+   "short-term constipation: self_care",
+   "a change lasting over 3 weeks, especially over 50: routine",
+   "obstruction signs: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "lump",
+  "title": "A new lump",
+  "match": [
+   "lump",
+   "swelling",
+   "gland",
+   "node",
+   "cyst",
+   "gaanth",
+   "growth"
+  ],
+  "ask": [
+   "where: neck, armpit, groin, breast, testicle or elsewhere",
+   "how long, and whether it is growing",
+   "size compared with a pea or a grape",
+   "painful or painless",
+   "soft and moves, or hard and fixed",
+   "a recent infection nearby",
+   "fever, night sweats or weight loss"
+  ],
+  "red_flags": [
+   "a lump growing quickly over weeks",
+   "hard, fixed and painless",
+   "with night sweats or weight loss",
+   "a breast or testicle lump"
+  ],
+  "common": [
+   "a gland swollen from an infection",
+   "a fatty lump (lipoma)",
+   "a skin cyst",
+   "an abscess"
+  ],
+  "serious": [
+   "lymphoma",
+   "breast or testicular cancer",
+   "thyroid nodule"
+  ],
+  "urgency": [
+   "a tender gland during an infection: self_care, recheck in 2 to 3 weeks",
+   "a lump over 3 weeks, or any breast or testicle lump: routine (within 2 weeks)",
+   "a painful red hot lump with fever: soon"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "sexual",
+  "title": "Sexual health",
+  "match": [
+   "\\bsti\\b",
+   "\\bstd\\b",
+   "genital",
+   "penis",
+   "testic",
+   "discharge",
+   "sores? (down there|on my)",
+   "unprotected",
+   "herpes",
+   "warts"
+  ],
+  "ask": [
+   "discharge, sores, itching or pain",
+   "burning on passing urine",
+   "new or multiple partners and condom use",
+   "fever or tummy pain",
+   "chance of pregnancy",
+   "testicle pain or swelling, and how fast it came"
+  ],
+  "red_flags": [
+   "sudden severe testicle pain",
+   "fever with pelvic pain",
+   "possible pregnancy with one-sided pain"
+  ],
+  "common": [
+   "chlamydia or gonorrhoea",
+   "thrush",
+   "genital herpes",
+   "genital warts",
+   "bacterial vaginosis"
+  ],
+  "serious": [
+   "testicular torsion",
+   "pelvic inflammatory disease",
+   "HIV or syphilis"
+  ],
+  "urgency": [
+   "symptoms after a new partner: soon, at a sexual health clinic",
+   "possible HIV exposure in the last 72 hours: urgent, for PEP",
+   "sudden testicle pain: emergency"
+  ],
+  "tropical": []
+ },
+ {
+  "id": "bite",
+  "title": "Animal bite or scratch",
+  "match": [
+   "\\bdog",
+   "\\bcat\\b",
+   "monkey",
+   "\\bbat\\b",
+   "rabies",
+   "bit(e|ten) by",
+   "scratch(ed)? by",
+   "kutt[ae]"
+  ],
+  "ask": [
+   "which animal, and whether it is a pet with known vaccinations",
+   "whether the skin was broken or the wound bled",
+   "when it happened",
+   "where on the body",
+   "whether they washed it",
+   "their tetanus and rabies vaccine history"
+  ],
+  "red_flags": [
+   "any bite or scratch that broke the skin from a dog, cat, monkey, bat or wild animal where rabies exists",
+   "deep wounds, or bites on face, hands or genitals",
+   "redness spreading or fever after a bite"
+  ],
+  "common": [
+   "minor wound",
+   "wound infection"
+  ],
+  "serious": [
+   "rabies",
+   "tetanus"
+  ],
+  "urgency": [
+   "wash the wound with soap and running water for 15 minutes",
+   "skin broken where rabies exists: urgent, same day for rabies vaccine",
+   "a minor scratch from a vaccinated pet in a rabies-free country: self_care"
+  ],
+  "tropical": [
+   "rabies: dog bites are the main risk; any bite or scratch that breaks the skin needs rabies vaccine the same day, even if the dog looks healthy"
+  ]
+ },
+ {
+  "id": "heat",
+  "title": "Heat illness",
+  "match": [
+   "\\bheat",
+   "sun ?stroke",
+   "loo lag",
+   "too hot",
+   "overheat",
+   "heatwave"
+  ],
+  "ask": [
+   "how long they were in the heat and what they were doing",
+   "headache, nausea, dizziness, cramps",
+   "sweating or hot dry skin",
+   "confusion or odd behaviour",
+   "body temperature if measured",
+   "drinking enough and passing urine"
+  ],
+  "red_flags": [
+   "confusion, fainting or a seizure",
+   "hot dry skin with a very high temperature",
+   "not improving within 30 minutes of cooling down"
+  ],
+  "common": [
+   "heat exhaustion",
+   "dehydration",
+   "heat cramps"
+  ],
+  "serious": [
+   "heatstroke"
+  ],
+  "urgency": [
+   "heat exhaustion improving with rest, shade and fluids: self_care",
+   "not better within 30 minutes: urgent",
+   "confusion or collapse: emergency"
+  ],
+  "tropical": [
+   "heatwaves: heat exhaustion and heatstroke are common in summer"
+  ]
+ },
+ {
+  "id": "weight",
+  "title": "Weight change or appetite",
+  "match": [
+   "weight loss",
+   "losing weight",
+   "lost weight",
+   "weight gain",
+   "appetite",
+   "thirst",
+   "thirsty"
+  ],
+  "ask": [
+   "how much and over how long",
+   "trying to or not",
+   "appetite",
+   "very thirsty or passing a lot of urine",
+   "night sweats or fever",
+   "bowel changes or blood",
+   "mood",
+   "heat or cold intolerance, tremor"
+  ],
+  "red_flags": [
+   "weight loss without trying with night sweats, fever or a cough",
+   "blood in stool or black stool",
+   "very thirsty, passing a lot of urine, and losing weight"
+  ],
+  "common": [
+   "stress or low mood",
+   "diet change",
+   "diabetes",
+   "overactive or underactive thyroid"
+  ],
+  "serious": [
+   "cancer",
+   "tuberculosis",
+   "type 1 diabetes"
+  ],
+  "urgency": [
+   "unexplained loss of over 5 percent in 6 months: soon",
+   "thirst, frequent urine and weight loss: soon, a sugar test the same week"
+  ],
+  "tropical": []
+ }
+]

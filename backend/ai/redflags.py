@@ -43,8 +43,10 @@ _EMERGENCIES: list[tuple[str, list[str]]] = [
         r"fever|bukhar|bukhaar|fiebre", r"stiff neck|neck.{0,15}stiff|confus|rash.{0,30}(doesn'?t|not) fade|purple (rash|spots)"]),
     ("Warning signs in pregnancy", [
         r"pregnan|garbhvati|embaraz", r"bleed|severe (pain|headache)|baby.{0,20}(not|stopped) mov|vision|swollen face|seizure|water broke"]),
+    # "Severe stomach pain" alone is left to the AI and the summary: it is usually not an ambulance matter.
     ("Sudden, severe tummy pain", [
-        r"(severe|unbearable|worst|sudden|excruciating).{0,25}(stomach|abdom|tummy|belly|pet)|(stomach|abdom|tummy|belly).{0,30}(severe|unbearable|excruciating|rigid|rock hard)"]),
+        r"(sudden(ly)? .{0,15}(severe|intense|terrible|sharp|unbearable|excruciating)|unbearable|worst|excruciating|agoni[sz]ing)"
+        r".{0,25}(stomach|abdom|tummy|belly|\bpet\b)|(stomach|abdom|tummy|belly).{0,30}(unbearable|excruciating|rigid|rock hard|agoni[sz]ing)"]),
     ("Sudden testicle pain", [r"(testic|balls?\b|scrot).{0,25}(pain|swollen|twist)|(pain).{0,15}(testic|scrot)", r"sudden|severe|swollen|twist|vomit"]),
     ("Serious injury", [
         r"(head|neck|spine).{0,20}(injur|hit|trauma|crash).{0,60}(vomit|confus|sleepy|unconscious|can'?t move)|car (crash|accident)|electrocut|deep (cut|wound).{0,30}(bone|bleed)"]),

@@ -39,6 +39,8 @@ for module in (me, assessments, appointments, care, trends):
 @app.middleware("http")
 async def guard(request: Request, call_next):
     limit = MAX_WEBHOOK_BODY if request.url.path == "/api/appointments/webhook" else MAX_BODY
+    if "transfer-encoding" in request.headers:  # a body of unstated size would slip past the check below
+        return JSONResponse({"detail": "Please send the request with its length."}, 411)
     length = request.headers.get("content-length", "0")
     if not length.isdigit() or int(length) > limit:
         return JSONResponse({"detail": "That request is too large."}, 413)

@@ -25,6 +25,8 @@ EMERGENCY = [
     "high fever with a stiff neck",
     "I'm 30 weeks pregnant and bleeding",
     "sudden severe stomach pain, belly is rock hard",
+    "the worst stomach pain of my life",
+    "suddenly a sharp pain in my tummy, it's unbearable",
     "sudden pain in my left testicle and it's swollen",
     "tengo dolor en el pecho y no puedo respirar",
 ]
@@ -40,6 +42,8 @@ NOT_EMERGENCY = [
     "I sweat a lot at night",
     "I'm pregnant and have back ache",
     "stomach ache after dinner",
+    "severe stomach pain since yesterday after street food",
+    "sudden stomach ache after lunch",
     "my nose bled for a minute",
     "my throat is swollen and sore, it hurts to swallow",
     "No swelling of the face, no trouble breathing, I had eczema as a child",

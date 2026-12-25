@@ -96,13 +96,14 @@ Press **Redeploy** after changing any setting.
 
 ## 10. Backup AI: Cloudflare (optional, free, recommended)
 
-If all three Groq models are busy, Pulse moves on to three Cloudflare models. Cloudflare says it does not train on what is sent.
+If all three Groq models are busy, Pulse moves on to five Cloudflare models, then to OpenRouter's free models. Cloudflare says it does not train on what is sent; OpenRouter is told to use only providers that neither keep nor train on it.
 
 1. Create a free account at https://dash.cloudflare.com. No card is needed.
 2. In the menu open **AI → Workers AI**, then **Use REST API**.
 3. Press **Create a Workers AI API Token**, keep the suggested permissions, create it, and **copy** the token.
 4. On the same page, **copy** the **Account ID**.
 5. In Vercel → **Settings → Environment Variables**, add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, then **Redeploy**.
+6. For OpenRouter: create a free account at https://openrouter.ai, open **Keys**, create a key, and add it in Vercel as `OPENROUTER_API_KEY`. No credit is needed: Pulse only uses free models.
 
 ## If something goes wrong
 

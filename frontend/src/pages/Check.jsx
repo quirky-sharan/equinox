@@ -65,7 +65,7 @@ function Emergency({ flags, help, onContinue, busy, error }) {
       <ul className="ticks" style={{ marginTop: 0 }}>{flags.map((flag) => <li key={flag}><strong>{flag}</strong></li>)}</ul>
       <EmergencyCall help={help} />
       <p className="muted small">Don’t drive yourself. If you can, unlock the door and tell someone near you. <Link className="link" to="/app/care">Nearest hospitals</Link></p>
-      <ErrorNote error={error} />
+      <ErrorNote error={error} retry={onContinue} />
       <button className="link small" style={{ justifySelf: 'start' }} disabled={busy} onClick={onContinue}>This isn’t happening now, continue the check</button>
     </Dialog>
   )
@@ -104,7 +104,7 @@ function Conversation({ id }) {
       if (turn.kind === 'crisis') { client.setQueryData(key, (old) => ({ ...old, status: 'crisis' })); return }
       if (turn.saved) {
         client.setQueryData(key, (old) => ({
-          ...old, ready: turn.ready, red_flags: turn.red_flags,
+          ...old, ready: turn.ready, done: turn.done, red_flags: turn.red_flags,
           messages: [...old.messages, { role: 'user', content: answer }, { role: 'assistant', content: turn.reply }],
         }))
         setChoices(turn.quick_replies)
@@ -144,6 +144,8 @@ function Conversation({ id }) {
 
   const answered = data.messages.filter((line) => line.role === 'user').length
   const busy = send.isPending || finish.isPending
+  const sendFailed = send.error && ![409, 422].includes(send.error.status)
+  const depth = data.done ? 'Every question answered' : data.ready ? 'Summary ready · sharper with every answer' : 'Getting the picture'
   const mood = warning || distress ? 'concerned' : busy ? 'thinking' : talking ? 'speaking' : text || stopListening ? 'listening' : answered ? 'idle' : 'greet'
   const status = { concerned: 'With you', thinking: 'Thinking', listening: 'Listening', speaking: 'Speaking' }[mood] || 'Ready when you are'
 
@@ -169,8 +171,11 @@ function Conversation({ id }) {
       <aside className={`check-doctor ${mood}`}><p className="status label">{status}</p><Doctor mood={mood} /></aside>
       <section className="chat">
         <div className="chat-head">
-          <div className="progress" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={data.max_answers} aria-valuenow={answered}>
-            <i style={{ transform: `scaleX(${data.ready ? 1 : answered / data.max_answers})` }} />
+          <div className="depth">
+            <div className="progress" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={data.max_answers} aria-valuenow={answered} aria-valuetext={depth}>
+              <i style={{ transform: `scaleX(${Math.min(1, answered / data.max_answers)})` }} />
+            </div>
+            <span className="small muted">{depth}</span>
           </div>
           {canSpeak && (
             <button className="icon-btn" aria-pressed={aloud} aria-label="Read replies aloud" title="Read replies aloud" onClick={() => {
@@ -192,13 +197,24 @@ function Conversation({ id }) {
           <div ref={end} style={{ height: '1rem' }} />
         </div>
         <div className="composer">
-          <ErrorNote error={send.error?.status === 409 ? 'We’ve refreshed the conversation. Please check it and send again if needed.' : send.error} />
-          <ErrorNote error={finish.error || micError} />
-          {data.ready ? (
-            <button className="btn big block" disabled={busy} onClick={() => finish.mutate()}>{finish.isPending ? 'Writing your summary…' : 'Show my summary'}</button>
+          <ErrorNote error={send.error?.status === 409 ? 'We’ve refreshed the conversation. Please check it and send again if needed.' : send.error}
+            retry={sendFailed && !busy ? () => send.mutate(send.variables) : undefined} />
+          <ErrorNote error={finish.error} retry={finish.error?.status === 409 ? undefined : () => finish.mutate()} />
+          <ErrorNote error={micError} />
+          {data.done ? (
+            <div className="stack" style={{ '--gap': '.8rem' }}>
+              <p className="note">That’s every question this free beta can ask. Pulse is made by two university students and runs on free AI, so each check has a limit. Your summary uses everything you’ve told us.</p>
+              <button className="btn big block" disabled={busy} onClick={() => finish.mutate()}>{finish.isPending ? 'Writing your summary…' : 'Show my summary'}</button>
+            </div>
           ) : (
             <>
               {choices.length > 0 && !text && <div className="chips">{choices.map((c) => <button key={c} className="chip" disabled={busy} onClick={() => submit(c)}>{c}</button>)}</div>}
+              {data.ready && (
+                <div className="ready-note">
+                  <span><strong>Your summary is ready.</strong> Each extra answer makes it more accurate.</span>
+                  <button className="btn quiet" disabled={busy} onClick={() => finish.mutate()}>{finish.isPending ? 'Writing…' : 'See summary'}</button>
+                </div>
+              )}
               <form className="box" onSubmit={(e) => { e.preventDefault(); submit(text) }}>
                 <label className="sr" htmlFor="answer">Your answer</label>
                 <textarea id="answer" ref={input} rows={1} maxLength={2000} value={text} placeholder={stopListening ? 'Listening…' : 'Type your answer'}
@@ -210,7 +226,7 @@ function Conversation({ id }) {
             </>
           )}
           <p className="small muted">
-            {answered >= 2 && !data.ready && <><button className="link" disabled={busy} onClick={() => finish.mutate()}>Skip to my summary</button> · </>}
+            {answered >= data.early_answers && !data.ready &&<><button className="link" disabled={busy} onClick={() => finish.mutate()}>Skip to my summary</button> · </>}
             AI can be wrong. Emergency? <a className="link" href={`tel:${me.help.emergency}`}>Call {me.help.emergency}</a>
           </p>
         </div>

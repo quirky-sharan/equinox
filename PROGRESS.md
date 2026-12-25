@@ -1,6 +1,6 @@
 # Progress
 
-Updated 23 December 2026. **Online on Vercel.** New versions go live when they reach the `main` branch.
+Updated 25 December 2026. **Online on Vercel.** New versions go live when they reach the `main` branch.
 
 | Part | Status |
 | --- | --- |
@@ -11,6 +11,9 @@ Updated 23 December 2026. **Online on Vercel.** New versions go live when they r
 | New design with 3D doctor, light and dark, phone and computer | Done. Needs a look on a real phone |
 | Going online | Done: website, API and database |
 | Cookie notice and policy, footer, profile reminder, backup AI models | Done. Cloudflare backup starts when its key is added |
+| Longer, unforced chat; try-again buttons; voice fix; calmer, more accurate results | Done 25 December. Not yet online |
+| Backup AI: 5 Cloudflare models and OpenRouter free models | Done. Keys must be added in Vercel |
+| Medical knowledge: 31 question guides, 34 WHO fact sheets, test bench of 53 patient stories | Done |
 
 ## What was wrong, and what changed
 

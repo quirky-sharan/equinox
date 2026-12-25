@@ -29,7 +29,7 @@ function Rate({ assessment }) {
       {stars > 0 && (
         <>
           <label className="field"><span>Anything wrong or missing? (optional)</span><textarea className="input" maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} /></label>
-          <ErrorNote error={save.error} />
+          <ErrorNote error={save.error} retry={() => save.mutate()} />
           <button className="btn" style={{ justifySelf: 'start' }} disabled={save.isPending} onClick={() => save.mutate()}>Send</button>
         </>
       )}
@@ -103,7 +103,7 @@ export default function Result() {
                 <span className="row small" style={{ '--gap': '.6rem' }}><span className="fit" aria-hidden>{[1, 2, 3].map((n) => <i key={n} className={n <= FIT[p.fit][0] ? 'on' : ''} />)}</span>{FIT[p.fit][1]}</span></div>
               <p>{p.why}</p>
               {p.sources.length > 0
-                ? <p className="row small" style={{ '--gap': '.2rem 1rem' }}>{p.sources.map((n) => result.sources[n - 1]).filter(Boolean).map((s) => <a key={s.url} className="link" href={s.url} target="_blank" rel="noreferrer">MedlinePlus: {s.title} <ArrowUpRight size={13} style={{ display: 'inline' }} aria-hidden /></a>)}</p>
+                ? <p className="row small" style={{ '--gap': '.2rem 1rem' }}>{p.sources.map((n) => result.sources[n - 1]).filter(Boolean).map((s) => <a key={s.url} className="link" href={s.url} target="_blank" rel="noreferrer">{s.publisher || 'MedlinePlus'}: {s.title} <ArrowUpRight size={13} style={{ display: 'inline' }} aria-hidden /></a>)}</p>
                 : <p className="small muted">No source found for this one. Treat it with extra care.</p>}
             </li>
           ))}
