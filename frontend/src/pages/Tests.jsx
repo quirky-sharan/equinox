@@ -6,6 +6,7 @@ import { Places } from '../components/CareAdvice'
 import { Item, Stagger } from '../components/motion'
 import { ErrorNote, Loading, usePageTitle } from '../components/ui'
 import { api } from '../lib/api'
+import { day } from '../lib/format'
 
 const STATUS = { planned: 'To do', booked: 'Booked', done: 'Done' }
 
@@ -30,13 +31,30 @@ function Mine({ test, change }) {
   )
 }
 
+function Suggested({ tests, change }) {
+  return (
+    <section className="stack">
+      <div className="stack" style={{ '--gap': '.4rem' }}><h2 className="h2">Recommended <em>for you</em></h2><p className="muted">Based on what you told Pulse in your checks. Ask a doctor before you pay for any: you may need fewer, or different ones.</p></div>
+      <Stagger as="ul" className="columns">{tests.map((t) => (
+        <Item as="li" key={t.id} className="card stack" style={{ '--gap': '.55rem', alignContent: 'start' }}>
+          <h3 className="h3">{t.name}</h3>
+          <p>{t.why}</p>
+          <p className="small muted">{t.sample}. {t.prep}</p>
+          <p className="small"><Link className="link" to={`/app/results/${t.assessment_id}?view=care`}>From your check on {day(t.checked_at)}</Link></p>
+          <button className="btn quiet small-btn" style={{ justifySelf: 'start' }} disabled={change.isPending} aria-label={`Add ${t.name} to my tests`} onClick={() => change.mutate({ body: { test_id: t.id, assessment_id: t.assessment_id } })}><Plus size={16} aria-hidden /> Add to my tests</button>
+        </Item>
+      ))}</Stagger>
+    </section>
+  )
+}
+
 export default function Tests() {
   usePageTitle('Lab tests')
   const client = useQueryClient()
   const { data, error, refetch, isPending } = useQuery({ queryKey: ['tests'], queryFn: () => api('/tests') })
   const change = useMutation({
     mutationFn: ({ to = '', method = 'POST', body }) => api(`/tests${to}`, { method, body }),
-    onSuccess: (mine) => client.setQueryData(['tests'], (old) => ({ ...old, mine })),
+    onSuccess: (mine) => client.setQueryData(['tests'], (old) => ({ ...old, mine, suggested: old.suggested.filter((s) => !mine.some((t) => t.test_id === s.id && t.status !== 'done')) })),
   })
   const [words, setWords] = useState('')
   if (isPending) return <Loading full />
@@ -47,9 +65,10 @@ export default function Tests() {
   return (
     <div className="page">
       <header className="stack" style={{ '--gap': '.5rem' }}><h1 className="h1">Your <em>lab tests</em></h1><p className="lead">Keep the tests your doctor asked for, book them, and write down the results.</p></header>
+      {data.suggested.length > 0 && <Suggested tests={data.suggested} change={change} />}
       {data.mine.length > 0
         ? <Stagger as="ul" className="columns">{data.mine.map((t) => <Mine key={t.id} test={t} change={change} />)}</Stagger>
-        : <section className="card stack empty"><TestTube size={28} aria-hidden /><h2 className="h3">No tests yet</h2><p className="muted">After a check, the tab “Doctor and tests” suggests the ones doctors often order. You can also add one below.</p></section>}
+        : <section className="card stack empty"><TestTube size={28} aria-hidden /><h2 className="h3">No tests yet</h2><p className="muted">{data.suggested.length ? 'Add one from the suggestions above, or search below.' : 'Finish a check and the tests doctors often order for it are recommended here. You can also add one below.'}</p></section>}
       <ErrorNote error={change.error} />
       <section className="stack" style={{ '--gap': '.7rem' }}>
         <h2 className="h2">Book a test</h2>

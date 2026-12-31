@@ -1,8 +1,8 @@
 // The parts of a finished check. Used on the person's own result page and when a connected relative looks at it.
 import * as m from 'framer-motion/m'
 import { ArrowUpRight } from 'lucide-react'
-import { day, properName, URGENCY } from '../lib/format'
-import { profileLines } from '../lib/profile'
+import { URGENCY } from '../lib/format'
+import { reportParts } from '../lib/report'
 import { Item, Stagger } from './motion'
 
 const FIT = { strong: [3, 'Fits well'], possible: [2, 'Could fit'], less_likely: [1, 'Less likely'] }
@@ -52,32 +52,29 @@ export function ToDo({ result, food = true }) {
   )
 }
 
-/** Word for word on purpose: a doctor should read what was said, not an AI's retelling of it. */
 export function DoctorPage({ assessment, person }) {
-  const { result, messages, report } = assessment
-  const pairs = messages.flatMap((line, i) => (line.role === 'user' ? [[messages[i - 1]?.content, line.content]] : []))
-  const talk = (list) => <dl className="talk">{list.map(([question, answer], i) => <div key={i}><dt>{question}</dt><dd>{answer}</dd></div>)}</dl>
-  const details = profileLines(person.profile)
+  const { name, born, date, details, sections } = reportParts(assessment, person)
   return (
     <article className="paper" lang="en">
+      <div className="watermark" aria-hidden>Pulse</div>
       <header className="row between" style={{ alignItems: 'end' }}>
         <div><h2 className="h2">Notes for my doctor</h2><p className="muted small">Prepared with Pulse, an AI tool. Not a diagnosis.</p></div>
-        <p className="small">{day(assessment.created_at)}</p>
+        <p className="small">{date}</p>
       </header>
       <hr />
       <section className="stack" style={{ '--gap': '.6rem' }}>
-        <p><strong>{properName(person.name)}</strong>{person.birth_year && <>, born {person.birth_year}</>}</p>
+        <p><strong>{name}</strong>{born && <>, born {born}</>}</p>
         <dl className="facts small">{details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         {!details.length && <p className="small muted">No health details added.</p>}
       </section>
-      <section><p className="label">Main problem (AI summary)</p><p>{result.clinician_note.chief_complaint}</p></section>
-      {result.red_flags?.length > 0 && <section><p className="label">Warning signs detected</p><p><strong>{result.red_flags.join('; ')}</strong></p></section>}
-      <section><p className="label" style={{ marginBottom: '.6rem' }}>What was asked and answered, word for word</p>{talk(pairs)}</section>
-      {report?.answers.length > 0 && (
-        <section><p className="label" style={{ marginBottom: '.6rem' }}>Asked afterwards, to complete this report</p>{talk(report.answers.map((a) => [a.question, a.answer]))}</section>
-      )}
-      <section><p className="label">Could be considered (AI suggestion)</p><p>{result.possibilities.map((p) => p.name).join('; ')}. {result.clinician_note.considerations}</p></section>
-      {result.questions_for_doctor.length > 0 && <section><p className="label">My questions</p><ol className="ticks">{result.questions_for_doctor.map((q) => <li key={q}>{q}</li>)}</ol></section>}
+      {sections.map(({ label, text, strong, talk, list }) => (
+        <section key={label}>
+          <p className="label" style={talk && { marginBottom: '.6rem' }}>{label}</p>
+          {text && <p>{strong ? <strong>{text}</strong> : text}</p>}
+          {talk && <dl className="talk">{talk.map(([question, answer], n) => <div key={n}><dt>{question}</dt><dd>{answer}</dd></div>)}</dl>}
+          {list && <ol className="ticks">{list.map((item) => <li key={item}>{item}</li>)}</ol>}
+        </section>
+      ))}
     </article>
   )
 }

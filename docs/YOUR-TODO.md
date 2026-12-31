@@ -93,37 +93,56 @@ If Vercel refuses a model, Pulse moves on to the next AI by itself. Tell Claude 
 
 ---
 
-## 6. Make the demo login (2 minutes)
+## 6. The demo login (done)
 
-This is the login you can send to people who only want to look around. The sample person, checks, reminders and family are
-already built in. Only you should choose the password, and Pulse never sees it: Firebase keeps it, scrambled.
+You made it in Firebase with the address `sample@gmail.com`. Everyone shares it: 10 checks a day in total, and what people type
+is wiped once a day. Send people the sign-in page, the email and your password, and ask them not to enter real details.
 
-1. Open https://console.firebase.google.com and click the **pulse** project.
-2. Open **Authentication**, then the **Users** tab, then press **Add user**.
-3. **Email**: `pulse.demo@example.com` (exactly this, or it opens as an empty account).
-4. **Password**: make up a new one, at least 10 characters. **Don't use a password you use anywhere else**, since you'll share it.
-5. Press **Add user**.
-
-Then send people this:
-
-> Try Pulse: https://pulse-health-six-theta.vercel.app/sign-in
-> Email: pulse.demo@example.com
-> Password: (the one you chose)
-> It's a shared demo, so please don't enter real health details.
-
-Good to know: everyone shares this login. It allows 10 checks a day in total, and what people type is wiped once a day.
-If someone misuses it, delete the user in Firebase, add it again with a new password, and it works as before.
+**Worth changing one day:** `sample@gmail.com` is a real kind of address that a stranger may own. They could press "Forgot
+password" and take the demo over (they would only see made-up data). To avoid it, add a user in Firebase with an address you own,
+then add `DEMO_EMAIL` with that address in Vercel's environment variables and redeploy.
 
 ---
 
-## 7. Check that it works (5 minutes)
+## 7. Sign-in with a phone number (your decision: it is not fully free)
+
+It is built, but hidden, because Firebase refuses to send the texts today. To switch it on:
+
+1. Firebase only texts real numbers on its paid **Blaze** plan, which needs a card. The first 10 texts a day are free, then a
+   text to India costs about 7 US cents, and one to the USA about 1 cent. **If you want everything free, stop here:** email,
+   Google and two-step sign-in cost nothing.
+2. In https://console.firebase.google.com, open the **pulse** project and upgrade to **Blaze**. Set a small budget alert.
+3. Open **Authentication**, then **Settings**, then **SMS region policy**. Choose **Allow** and tick **only India**.
+   Fewer countries means less risk of someone running up your bill.
+4. In Vercel, open the Pulse project, **Settings**, **Environment Variables**, and add `PHONE_SIGN_IN` with the value `true`.
+5. **Deployments**, the three dots next to the top one, **Redeploy**. "Continue with phone" now shows on the sign-in page.
+   Try it with your own number.
+
+---
+
+## 8. Optional: stop confirmation and password emails landing in spam (5 minutes, free)
+
+Firebase sends them from a shared address that spam filters distrust. They arrive better from your own Gmail. I could not confirm
+that Firebase allows this on the free plan: **if it asks you to upgrade, stop.**
+
+1. Use a Gmail account made for Pulse, not your personal one: people will see the address.
+2. Turn on 2-Step Verification for it at https://myaccount.google.com/security.
+3. Open https://myaccount.google.com/apppasswords, name it `Pulse`, and copy the 16-letter password. Paste it only into Firebase.
+4. In Firebase, open **Authentication**, **Templates**, **SMTP settings**, and switch on **Enable**.
+5. Sender address and username: that Gmail address. Host: `smtp.gmail.com`. Port: `465`. Security: `SSL`. Password: the 16 letters.
+6. Save. In Pulse, press **Forgot password?** with your own address and see where the email lands.
+
+---
+
+## 9. Check that it works (5 minutes)
 
 1. https://pulse-health-six-theta.vercel.app/api/health shows `{"status":"ok"}`.
 2. Sign in and start a check. "One quick check" from Cloudflare appears once, then the chat opens.
    It asks again after 12 hours at the earliest.
-3. Finish a check, open **Doctor's report**, answer what is missing, and press **Print or save as PDF**.
-4. Open **Reminders**, add one for 5 minutes from now, press **Add to my calendar**, and see if your phone rings.
-5. Open **Family**. If you signed up with a password, it asks you to confirm your email once (look in spam). Then invite a second
+3. Finish a check, open **Doctor's report**, answer what is missing, and press **Download PDF**.
+4. Open **Profile**, turn on **Two-step sign-in** with an authenticator app, and keep the recovery codes. Sign out and in again.
+5. Open **Reminders**, add one for 5 minutes from now, press **Add to my calendar**, and see if your phone rings.
+6. Open **Family**. If you signed up with a password, it asks you to confirm your email once (look in spam). Then invite a second
    email address of yours, and enter the code in a private window.
 
 **If the check in point 2 shows an error:** the hostname in step 3 is probably misspelled. Fix it in Cloudflare under

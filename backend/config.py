@@ -52,8 +52,10 @@ class Settings(BaseSettings):
     AI_CALL_CLINICS: str = "[]"  # JSON list of Clinic
     AI_CALL_USERS: str = ""      # comma-separated emails allowed to place AI calls
 
-    # One shared login for showing Pulse to people (see demo.py). example.com can't belong to anyone. Empty: no demo.
-    DEMO_EMAIL: str = "pulse.demo@example.com"
+    # One shared login for showing Pulse to people (see demo.py). Empty: no demo.
+    DEMO_EMAIL: str = "sample@gmail.com"
+    # Shows "Continue with phone". Off until Firebase may send texts (docs/YOUR-TODO.md), so nobody sees a dead button.
+    PHONE_SIGN_IN: bool = False
 
     # Cloudflare Turnstile: proves a person, not a bot, is using the AI. Off until both keys are set.
     TURNSTILE_SITE_KEY: str = ""

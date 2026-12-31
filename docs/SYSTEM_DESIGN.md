@@ -71,6 +71,8 @@ appointment, because the API then asks Vapi directly. Transcripts come a little 
 | Forged or old sign-ins | RS256 signature, audience, issuer and expiry checked every time; email must be verified |
 | Reading someone else's data | Every query includes the person's own id; family views go through an accepted connection and its switches; tested |
 | Signing up with someone else's email | Allowed in, because confirmation emails often land in spam, but nothing trusts the address until it is confirmed: family connections and AI calls refuse it |
+| A stolen password | Optional second step with an authenticator app (`backend/twostep.py`): checked on every request by the server, codes work once, 8 tries per 15 minutes, recovery codes and trusted browsers stored only as hashes. The app's own key has to be readable by the server |
+| Text messages running up a bill | Phone sign-in is hidden unless `PHONE_SIGN_IN` is on, and Firebase's region policy decides which countries can get a text |
 | The shared demo login | Made-up data, refilled daily (`backend/demo.py`); it can't be deleted, connected to anyone or used for training |
 | Bots using up the AI | Cloudflare Turnstile every 12 hours, throwaway email addresses refused, a cap on new accounts per network |
 | SQL injection | All values are bound parameters; no SQL is built from input |

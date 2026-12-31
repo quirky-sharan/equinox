@@ -29,6 +29,10 @@ Updated 31 December 2026. **Online on Vercel.** New versions go live when they r
 | Fixed: blank screen while loading, emergency number flashing 112, Indian food words in other countries, names in small letters, hospitals listed twice or mixed with clinics | Done 26 December. Online 31 December |
 | Sign-up no longer waits for a confirmation email that often lands in spam; only family sharing asks for it | Done 31 December. Online 31 December |
 | Demo login with sample data, wiped daily | Done 31 December. Online 31 December. The login itself is made in Firebase, see docs/YOUR-TODO.md |
+| Two-step sign-in with a free authenticator app, recovery codes, trusted browsers | Done 31 December. Online |
+| Sign-in with a phone number | Built and hidden. Firebase needs its paid plan to send texts: docs/YOUR-TODO.md, step 7 |
+| Doctor's report downloads as a PDF with a light Pulse watermark, in any language | Done 31 December. Online |
+| Lab tests recommended from past checks; profile reminder across the app; visible loader instead of a black screen | Done 31 December. Online |
 
 ## What was wrong, and what changed
 

@@ -33,14 +33,29 @@ class User(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     firebase_uid: Mapped[str] = mapped_column(String(128), unique=True)
-    email: Mapped[str] = mapped_column(String(320))
+    email: Mapped[str] = mapped_column(String(320))  # empty for people who sign in with their phone number
+    phone: Mapped[str] = mapped_column(String(20), default="", server_default="")
     name: Mapped[str] = mapped_column(String(100), default="")
     country: Mapped[str | None] = mapped_column(String(2))
     birth_year: Mapped[int | None] = mapped_column(Integer)
     profile: Mapped[dict] = mapped_column(JSON, default=dict)  # validated by schemas.HealthProfile
     training_opt_in: Mapped[bool] = mapped_column(Boolean, default=False)
     human_until: Mapped[datetime | None] = mapped_column(UtcDateTime)  # passed the bot check until then
+    # Second step at sign-in (see twostep.py). No secret: it is off.
+    totp_secret: Mapped[str | None] = mapped_column(String(32))
+    totp_step: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # the last code used, so none works twice
+    recovery_codes: Mapped[list | None] = mapped_column(JSON)  # hashes of the ones still unused
     created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+
+
+class TrustedDevice(Base):
+    """A browser that has passed the second step."""
+    __tablename__ = "trusted_devices"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = _owner()
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
 
 
 class Consent(Base):

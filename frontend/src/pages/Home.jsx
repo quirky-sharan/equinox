@@ -54,7 +54,7 @@ export default function Home() {
         {done < total && (
           <section className="knows">
             <div>
-              <h2 className="h2">Pulse helps more when it <em>knows your history</em></h2>
+              <h2 className="h2">Complete your profile for <em>more accurate results</em></h2>
               <p>With your medicines, allergies and past conditions it asks better questions and spots risky combinations. It takes about a minute and it’s your choice.</p>
             </div>
             <div className="stack">
@@ -77,7 +77,7 @@ export default function Home() {
           <Item className="tile-wrap"><Link className="card tile" to="/app/medicines"><Pill aria-hidden /><h2 className="h3">Already diagnosed?</h2>
             <p className="muted small">Add your medicines to see side effects and what helps, what to eat, and “can I eat this?”.</p></Link></Item>
           <Item className="tile-wrap"><Link className="card tile" to="/app/history"><NotebookText aria-hidden /><h2 className="h3">Take it to your doctor</h2>
-            <p className="muted small">Every finished check has a page you can print or save.</p></Link></Item>
+            <p className="muted small">Every finished check makes a report you can download as a PDF.</p></Link></Item>
         </Stagger>
         <section className="stack">
           <h2 className="h2">Recent checks</h2>

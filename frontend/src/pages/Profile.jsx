@@ -2,10 +2,12 @@ import { useMutation } from '@tanstack/react-query'
 import { Download } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import TwoStep from '../components/TwoStep'
 import { Dialog, ErrorNote, usePageTitle } from '../components/ui'
 import { api } from '../lib/api'
 import { COUNTRIES } from '../lib/countries'
-import { confirmIdentity, deleteLogin, explain, usesPassword } from '../lib/firebase'
+import { confirmIdentity, deleteLogin, explain, usesOnlyPhone, usesPassword } from '../lib/firebase'
+import { profileProgress } from '../lib/profile'
 import { useSession } from '../lib/session'
 
 const BLOOD = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
@@ -28,10 +30,15 @@ function Details() {
     },
     onSuccess: (data) => { setMe(data); setSaved(true) },
   })
+  const { done, total } = profileProgress(form)
   const field = (key) => ({ className: 'input', value: form[key] ?? '', onChange: (e) => { setForm({ ...form, [key]: e.target.value }); setSaved(false) } })
   return (
     <form className="card stack" style={{ '--gap': '1.5rem' }} onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
       <div><h2 className="h2">About you</h2><p className="muted">The more Pulse knows about your health history, the better its questions and the safer its answers. Health details are optional; write “none” where nothing applies.</p></div>
+      <div className="stack" style={{ '--gap': '.5rem' }}>
+        <p className="small" id="profile-progress"><strong>{done === total ? 'Your profile is complete' : `${done} of ${total} key details added`}</strong> <span className="muted">{done === total ? 'Pulse uses it in every check.' : 'Sex, allergies, medicines, conditions, family and habits matter most.'}</span></p>
+        <div className="progress wide-bar" role="progressbar" aria-labelledby="profile-progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}><i style={{ transform: `scaleX(${done / total})` }} /></div>
+      </div>
       <div className="form-grid">
         <label className="field full"><span>Name</span><input required maxLength={100} autoComplete="name" {...field('name')} /></label>
         <label className="field"><span>Country</span><select {...field('country')}>{COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
@@ -72,7 +79,7 @@ function DeleteAccount({ onClose }) {
       <form className="stack" onSubmit={remove}>
         {usesPassword()
           ? <label className="field"><span>Your password, to confirm it’s you</span><input className="input" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-          : <p className="muted">Google will ask you to choose your account to confirm it’s you.</p>}
+          : usesOnlyPhone() ? null : <p className="muted">Google will ask you to choose your account to confirm it’s you.</p>}
         <ErrorNote error={error} />
         <div className="row"><button className="btn danger" disabled={busy}>{busy ? 'Deleting…' : 'Delete everything'}</button><button type="button" className="btn quiet" onClick={onClose}>Keep my account</button></div>
       </form>
@@ -95,8 +102,9 @@ export default function Profile() {
   })
   return (
     <div className="page narrow">
-      <div className="row between"><div><h1 className="h1">Your <em>profile</em></h1><p className="muted">{me.email}</p></div><button className="btn quiet" onClick={signOut}>Sign out</button></div>
+      <div className="row between"><div><h1 className="h1">Your <em>profile</em></h1><p className="muted">{me.email || me.phone}</p></div><button className="btn quiet" onClick={signOut}>Sign out</button></div>
       <Details key={me.country} />
+      <TwoStep />
       <section className="card stack" style={{ '--gap': '1.5rem' }}>
         <h2 className="h2">Privacy</h2>
         <label className="switch">

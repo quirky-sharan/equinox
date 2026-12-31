@@ -12,7 +12,7 @@ from ..schemas import Date, Strict, text
 from ..security import consented_user, rate_limit
 
 router = APIRouter(prefix="/tests", tags=["tests"])
-MAX = 100
+MAX, MAX_SUGGESTED = 100, 8
 
 
 class TestIn(Strict):
@@ -46,9 +46,23 @@ def _own(db: Session, user: User, test_id: str) -> LabTest:
     return found
 
 
+def suggested(db: Session, user: User) -> list[dict]:
+    """Tests that fit the person's recent checks and that they haven't put on their list since."""
+    checks = db.scalars(select(Assessment).where(Assessment.user_id == user.id, Assessment.status == "completed")
+                        .order_by(Assessment.created_at.desc()).limit(10)).all()
+    mine = db.scalars(select(LabTest).where(LabTest.user_id == user.id, LabTest.test_id.is_not(None))).all()
+    found: dict[str, dict] = {}
+    for check in checks:
+        for test in labtests.for_result(check.result or {}):
+            handled = any(t.test_id == test["id"] and (t.status != "done" or t.created_at >= check.created_at) for t in mine)
+            if not handled and test["id"] not in found:
+                found[test["id"]] = {**test, "assessment_id": check.id, "headline": check.headline, "checked_at": check.created_at}
+    return list(found.values())[:MAX_SUGGESTED]
+
+
 @router.get("")
 def everything(user: User = Depends(consented_user), db: Session = Depends(get_db)):
-    return {"mine": list_for(db, user.id), "catalogue": labtests.catalogue(), "places": labtests.places(user.country)}
+    return {"mine": list_for(db, user.id), "suggested": suggested(db, user), "catalogue": labtests.catalogue(), "places": labtests.places(user.country)}
 
 
 @router.post("", status_code=201)

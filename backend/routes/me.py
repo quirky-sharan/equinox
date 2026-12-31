@@ -18,7 +18,7 @@ router = APIRouter(prefix="/me", tags=["me"])
 
 def describe(db: Session, user: User) -> dict:
     return {
-        "id": user.id, "email": user.email, "name": user.name, "country": user.country,
+        "id": user.id, "email": user.email, "phone": user.phone, "two_step": bool(user.totp_secret), "name": user.name, "country": user.country,
         "birth_year": user.birth_year, "profile": user.profile or {}, "training_opt_in": user.training_opt_in,
         "needs_consent": not legal.has_accepted(db, user), "legal_version": legal.LEGAL_VERSION,
         "help": help_lines(user.country),
@@ -81,7 +81,7 @@ def export(response: Response, user: User = Depends(current_user), db: Session =
     assessments = db.scalars(select(Assessment).where(Assessment.user_id == user.id)).all()
     return {
         "account": {k: v for k, v in describe(db, user).items() if k in
-                    ("email", "name", "country", "birth_year", "profile", "training_opt_in")},
+                    ("email", "phone", "name", "country", "birth_year", "profile", "training_opt_in")},
         "consents": [{"kind": c.kind, "version": c.version, "granted": c.granted, "at": c.created_at}
                      for c in db.scalars(select(Consent).where(Consent.user_id == user.id))],
         "assessments": [{"id": a.id, "at": a.created_at, "status": a.status, "result": a.result, "rating": a.rating,

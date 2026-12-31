@@ -10,28 +10,21 @@ const noChange = () => () => {}
 
 export const Dots = ({ label = 'Loading' }) => <span className="dots" role="status" aria-label={label}><i /><i /><i /></span>
 
-/** The outline of a page while its content is on the way, so the screen is never empty. */
-const Outline = () => (
-  <div className="page outline" aria-hidden>
-    <i className="bone title" /><i className="bone line" />
-    <i className="bone block" />
-    <div className="tiles"><i className="bone" /><i className="bone" /><i className="bone" /></div>
+/** Pulse's heartbeat, moving. Says so when the wait gets long, so a slow connection never looks like a broken page. */
+const Heartbeat = ({ label }) => (
+  <div className="beat" role="status">
+    <svg viewBox="0 0 120 48" aria-hidden><path d="M4 26h26c8 0 9-18 16-18s8 32 16 32 7-14 16-14h38" pathLength="100" /><path className="live" d="M4 26h26c8 0 9-18 16-18s8 32 16 32 7-14 16-14h38" pathLength="100" /></svg>
+    <p>{label}</p>
+    <p className="small muted slow">Taking longer than usual. Your connection may be slow.</p>
   </div>
 )
-export const Loading = ({ full }) => (full
-  ? <div role="status" aria-label="Loading"><Outline /></div>
+export const Loading = ({ full, label = 'Loading' }) => (full
+  ? <div className="loading full"><Heartbeat label={label} /></div>
   : <div className="loading"><Dots /></div>)
 
-/**
- * The whole app in outline. Also written into app.html at build time, so it is on screen before any JavaScript has
- * arrived. theme.js marks <html data-place="app"> inside the app; elsewhere (sign-in) the side bar stays out.
- */
+/** Fills the screen until the app is ready. Also written into app.html at build time, so it shows before any JavaScript has arrived. */
 export const BootShell = () => (
-  <div className="shell boot" role="status" aria-label="Loading Pulse">
-    <aside className="side" aria-hidden><LogoMark /><div className="stack" style={{ '--gap': '.75rem' }}>{[1, 2, 3, 4, 5, 6].map((n) => <i key={n} className="bone nav" />)}</div></aside>
-    <header className="top-bar" aria-hidden><LogoMark /></header>
-    <Outline />
-  </div>
+  <div className="boot"><LogoMark /><Heartbeat label="Getting things ready" /></div>
 )
 
 /**

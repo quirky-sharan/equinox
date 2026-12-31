@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import * as m from 'framer-motion/m'
-import { ArrowRight, FileText, ListChecks, MapPin, Printer, Salad, Search, Star, Stethoscope } from 'lucide-react'
+import { ArrowRight, Download, FileText, ListChecks, MapPin, Printer, Salad, Search, Star, Stethoscope } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import CareAdvice from '../components/CareAdvice'
+import DownloadReport from '../components/DownloadReport'
 import { EmergencyCall } from '../components/HelpLines'
 import ReportForm from '../components/ReportForm'
 import { Causes, DoctorPage, ToDo, Verdict } from '../components/ResultParts'
@@ -140,8 +141,7 @@ export default function Result() {
   const missing = data.report.questions.length + data.report.profile_missing.length
   // In an emergency nobody should be filling in forms: the report prints as it is.
   const complete = !missing || urgency === 'emergency'
-  const print = () => {
-    if (complete) return window.print()
+  const openForm = () => {
     setParams({ view: 'doctor' }, { replace: true })
     setTimeout(() => document.getElementById('report-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350)
   }
@@ -157,7 +157,8 @@ export default function Result() {
       <div className="row actions no-print">
         <Link className="btn" to={urgency === 'emergency' ? '/app/care?kind=hospital' : `/app/care?kind=doctor&for=${data.care.specialty.key}&check=${id}`}>
           <MapPin size={19} aria-hidden /> {urgency === 'emergency' ? 'Nearest hospitals' : 'Find a doctor'}</Link>
-        <button className="btn quiet" onClick={print}><Printer size={19} aria-hidden /> <span className="wide-text">Print or save as PDF</span><span className="phone-text">Print or PDF</span></button>
+        {complete ? <DownloadReport assessment={data} person={me} className="btn quiet" />
+          : <button className="btn quiet" onClick={openForm}><Download size={19} aria-hidden /> Download PDF</button>}
       </div>
       <Views views={urgency === 'emergency' ? ['causes', 'todo', 'doctor'] : ['causes', 'todo', 'food', 'care', 'doctor']}>
         {(view) => ({
@@ -168,8 +169,9 @@ export default function Result() {
           doctor: complete ? (
             <div className="stack">
               <p className="muted no-print">{missing
-                ? 'This prints as it is, so nothing holds you up. Some questions a doctor may ask are still open.'
-                : 'Your report is complete. Show it to your doctor, or print it. It has your answers word for word, so nothing gets lost in a retelling.'}</p>
+                ? 'You can download this as it is, so nothing holds you up. Some questions a doctor may ask are still open.'
+                : 'Your report is complete. Download it and show it to your doctor. It has your answers word for word, so nothing gets lost in a retelling.'}</p>
+              <div className="row no-print"><DownloadReport assessment={data} person={me} /><button className="btn quiet" onClick={() => window.print()}><Printer size={19} aria-hidden /> Print</button></div>
               <DoctorPage assessment={data} person={me} />
             </div>
           ) : <ReportForm assessment={data} />,

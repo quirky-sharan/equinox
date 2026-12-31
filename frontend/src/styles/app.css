@@ -126,7 +126,7 @@ a.tile:hover { border-color: var(--ink); transform: translateY(-3px); }
 /* result */
 @media (max-width: 600px) {
   .verdict { border-radius: 26px; padding: 1.35rem 1.3rem; gap: .85rem; }
-  .actions .btn { flex: 1 1 9.5rem; padding-inline: .9rem; font-size: .95rem; }
+  .actions .btn { flex: 1 1 9.5rem; padding-inline: .7rem; font-size: .95rem; white-space: nowrap; }
   .maybe .row.between { align-items: flex-start; }
   .paper { padding: 1.1rem; font-size: .94rem; }
   .plan-card { padding: 1rem .85rem; }
@@ -262,3 +262,16 @@ a.tile:hover { border-color: var(--ink); transform: translateY(-3px); }
 .shares .switch { gap: 1rem; line-height: 1.4; }
 .next-visit { display: flex; align-items: center; gap: .8rem; padding: .85rem 1.1rem; border-radius: 16px; background: var(--sky); text-decoration: none; } .next-visit svg { flex: none; }
 @media (min-width: 1000px) { .home-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Profile reminder, second step at sign-in, the report's watermark */
+.nudge { display: flex; align-items: center; gap: .8rem; margin: 1rem clamp(1.15rem, 4vw, 3rem) 0; padding: .8rem 1.1rem; border-radius: 18px; background: var(--butter); text-decoration: none; font-size: .95rem; line-height: 1.4; }
+.nudge > svg { flex: none; } .nudge > span { flex: 1; } .nudge > svg:last-child { transition: translate .2s; } .nudge:hover > svg:last-child { translate: 4px 0; }
+.lines .nudge { margin: 1.25rem 0 0; max-width: 36rem; }
+.badge { margin-left: auto; padding: .1rem .5rem; border-radius: 99px; background: var(--butter); color: var(--ink); font-size: .78rem; font-weight: 650; }
+.wide-bar { max-width: none; width: 100%; }
+.second-step { max-width: 30rem; margin-inline: auto; min-height: 100svh; }
+.input.otp { font-size: 1.35rem; letter-spacing: .18em; max-width: 16rem; }
+.qr { width: 12.5rem; border-radius: 14px; background: #fff; } .secret { font-family: ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; color: var(--ink); }
+.recovery { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1.5rem; padding: 1rem 1.2rem; border-radius: 14px; background: var(--sunken); font-family: ui-monospace, monospace; }
+.watermark { display: none; }
+@media print { .watermark { display: block; position: fixed; inset: 0; margin: auto; height: 1em; text-align: center; font: 700 170px/1 var(--sans); color: #f1eee6; z-index: -1; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

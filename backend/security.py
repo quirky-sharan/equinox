@@ -17,6 +17,7 @@ from .config import settings
 from .db import get_db
 from .legal import has_accepted
 from .models import User, now
+from .twostep import is_trusted
 
 log = logging.getLogger("pulse.security")
 _JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"
@@ -45,8 +46,8 @@ def verify_token(token: str) -> dict:
         raise HTTPException(503, "Sign-in is temporarily unavailable. Please try again.")
     except jwt.PyJWTError:
         raise HTTPException(401, "Your session has expired. Please sign in again.")
-    if not claims["sub"] or not claims.get("email"):
-        raise HTTPException(401, "This account has no email address.")
+    if not claims["sub"] or not (claims.get("email") or claims.get("phone_number")):
+        raise HTTPException(401, "This account has no email address or phone number.")
     return claims
 
 
@@ -71,34 +72,41 @@ def network(request: Request) -> str:
     return hashlib.sha256(f"{settings.FIREBASE_PROJECT_ID}:{address}".encode()).hexdigest()[:20]
 
 
-def current_user(
+def signed_in(
     request: Request, credentials: HTTPAuthorizationCredentials | None = Depends(_bearer), db: Session = Depends(get_db)
 ) -> User:
     if not credentials:
         raise HTTPException(401, "Please sign in.")
     claims = verify_token(credentials.credentials)
+    email, phone = claims.get("email") or "", claims.get("phone_number") or ""
     by_uid = select(User).where(User.firebase_uid == claims["sub"])
 
     def known() -> User | None:
         found = db.scalar(by_uid)
         if found:  # not stored: the token always says how things stand now
-            found.email_confirmed = bool(claims.get("email_verified"))
+            found.email_confirmed = bool(email and claims.get("email_verified"))
         return found
 
     user = known()
     if user:
         return user
-    if claims["email"].rpartition("@")[2].lower() in _THROWAWAY:
+    if email.rpartition("@")[2].lower() in _THROWAWAY:
         raise HTTPException(403, {"code": "email_not_allowed", "message":
                                   "Temporary email addresses don't work with Pulse. Please use your real one."})
     rate_limit(db, f"new:{network(request)}", settings.NEW_ACCOUNTS_PER_NETWORK_PER_DAY, 86400,
                "Too many new accounts from this network today. Please try again tomorrow.")
-    db.add(User(firebase_uid=claims["sub"], email=claims["email"], name=(claims.get("name") or "")[:100]))
+    db.add(User(firebase_uid=claims["sub"], email=email, phone=phone, name=(claims.get("name") or "")[:100]))
     try:
         db.commit()
     except IntegrityError:  # two first requests arrived together
         db.rollback()
     return known()
+
+
+def current_user(request: Request, user: User = Depends(signed_in), db: Session = Depends(get_db)) -> User:
+    if user.totp_secret and not is_trusted(db, user, request.headers.get("x-pulse-device")):
+        raise HTTPException(403, {"code": "second_step", "message": "Please enter the code from your authenticator app."})
+    return user
 
 
 def consented_user(user: User = Depends(current_user), db: Session = Depends(get_db)) -> User:

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { Crisis, Emergency } from '../components/GetHelp'
 import { Item, Stagger } from '../components/motion'
+import ProfileNudge from '../components/ProfileNudge'
 import { Dots, ErrorNote, Loading, usePageTitle } from '../components/ui'
 import Doctor from '../doctor/Doctor'
 import { api } from '../lib/api'
@@ -38,7 +39,7 @@ function Begin() {
       </div>
     )
   }
-  return <Loading full />
+  return <Loading full label="Starting your check" />
 }
 
 function Conversation({ id }) {
@@ -167,6 +168,7 @@ function Conversation({ id }) {
             {pending && <li className="line you">{pending}</li>}
             {busy && <li className="line pulse">{finish.isPending ? <>Writing your summary <Dots label="Writing" /></> : <Dots label="Pulse is thinking" />}</li>}
           </ol>
+          {!answered && !busy && <ProfileNudge />}
           <div ref={end} style={{ height: '1rem' }} />
         </div>
         <div className="composer">

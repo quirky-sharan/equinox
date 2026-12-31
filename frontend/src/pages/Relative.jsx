@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
+import DownloadReport from '../components/DownloadReport'
 import { Item, Stagger } from '../components/motion'
 import { Causes, DoctorPage, ToDo, Verdict } from '../components/ResultParts'
 import Today from '../components/Today'
@@ -25,6 +26,7 @@ function TheirCheck({ id, check }) {
       <Verdict urgency={data.urgency} result={data.result} />
       <Causes result={data.result} />
       <ToDo result={data.result} />
+      <div className="row no-print"><DownloadReport assessment={data} person={data.person} className="btn quiet" /></div>
       <DoctorPage assessment={data} person={data.person} />
     </div>
   )

@@ -10,7 +10,7 @@ from .config import settings
 from .countries import help_lines
 from .db import migrate
 from .legal import training_default
-from .routes import advice, appointments, assessments, care, family, labs, me, plans, reminders, trends, visits
+from .routes import advice, appointments, assessments, care, family, labs, me, plans, reminders, trends, twostep, visits
 from .security import too_fast
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
@@ -33,7 +33,7 @@ app = FastAPI(
     docs_url=None if settings.is_production else "/api/docs",
     openapi_url=None if settings.is_production else "/api/openapi.json", redoc_url=None,
 )
-for module in (me, assessments, appointments, care, trends, plans, advice, reminders, labs, visits, family):
+for module in (me, twostep, assessments, appointments, care, trends, plans, advice, reminders, labs, visits, family):
     app.include_router(module.router, prefix="/api")
 
 
@@ -78,4 +78,5 @@ def region(request: Request, country: str = Query("", pattern="^([A-Z]{2})?$")):
     country = country or request.headers.get("x-vercel-ip-country", "").upper()
     if not (len(country) == 2 and country.isalpha()):
         country = None
-    return {"country": country, "help": help_lines(country), "training_default": bool(country) and training_default(country)}
+    return {"country": country, "help": help_lines(country), "training_default": bool(country) and training_default(country),
+            "phone_sign_in": settings.PHONE_SIGN_IN}

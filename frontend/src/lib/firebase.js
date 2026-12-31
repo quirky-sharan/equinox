@@ -1,8 +1,8 @@
 import { initializeApp } from 'firebase/app'
 import {
-  EmailAuthProvider, GoogleAuthProvider, browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator,
+  EmailAuthProvider, GoogleAuthProvider, RecaptchaVerifier, browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator,
   createUserWithEmailAndPassword, deleteUser, indexedDBLocalPersistence, initializeAuth, reauthenticateWithCredential,
-  reauthenticateWithPopup, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup,
+  reauthenticateWithPopup, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPhoneNumber, signInWithPopup,
   signOut, updateProfile,
 } from 'firebase/auth'
 import { ApiError, unreachable } from './http'
@@ -33,6 +33,15 @@ export async function idToken() {
 
 export const withGoogle = () => signInWithPopup(auth, google, browserPopupRedirectResolver)
 export const signIn = (email, password) => signInWithEmailAndPassword(auth, email, password)
+let robotCheck = null
+/** Texts a code to the number. Google first checks, usually unseen, that a person asked for it. Returns confirm(code). */
+export async function textCode(number, place) {
+  robotCheck?.clear()
+  place.replaceChildren(document.createElement('div')) // Google refuses to reuse an element it has drawn in
+  robotCheck = new RecaptchaVerifier(auth, place.firstChild, { size: 'invisible' })
+  const sent = await signInWithPhoneNumber(auth, number, robotCheck)
+  return (code) => sent.confirm(code)
+}
 export const leave = () => signOut(auth)
 export const sendVerification = () => sendEmailVerification(auth.currentUser, { url: `${location.origin}/app/family` })
 
@@ -61,12 +70,19 @@ export async function refreshVerification() {
   return auth.currentUser.emailVerified
 }
 
-export const usesPassword = () => auth.currentUser?.providerData.some((p) => p.providerId === 'password')
+const uses = (provider) => !!auth.currentUser?.providerData.some((p) => p.providerId === provider)
+export const usesPassword = () => uses('password')
+export const usesOnlyPhone = () => uses('phone') && !usesPassword() && !uses('google.com')
 
 /** Firebase only deletes an account right after the person proves who they are. */
-export const confirmIdentity = (password) => usesPassword()
-  ? reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(auth.currentUser.email, password))
-  : reauthenticateWithPopup(auth.currentUser, google, browserPopupRedirectResolver)
+export async function confirmIdentity(password) {
+  const user = auth.currentUser
+  if (usesPassword()) return reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password))
+  if (!usesOnlyPhone()) return reauthenticateWithPopup(user, google, browserPopupRedirectResolver)
+  if (Date.now() - Date.parse(user.metadata.lastSignInTime) > 4 * 60_000) {
+    throw new ApiError('To confirm it’s you, please sign out, sign in with your phone again, and come straight back here.', 401)
+  }
+}
 export const deleteLogin = () => deleteUser(auth.currentUser)
 
 const MESSAGES = {
@@ -80,8 +96,15 @@ const MESSAGES = {
   'auth/too-many-requests': 'Too many attempts. Please wait a few minutes and try again.',
   'auth/network-request-failed': "We couldn't reach the sign-in service. Check your connection.",
   'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
-  'auth/operation-not-allowed': "This way of signing in isn't switched on yet.",
+  'auth/operation-not-allowed': "This way of signing in isn't available here. Please use email or Google instead.",
   'auth/unauthorized-domain': "Sign-in isn't set up for this web address yet.",
+  'auth/invalid-phone-number': 'That number doesn’t look right. Include your country code, like +91.',
+  'auth/missing-phone-number': 'Please enter your phone number.',
+  'auth/invalid-verification-code': 'That code isn’t right. Please check the text and try again.',
+  'auth/code-expired': 'That code has expired. Please ask for a new one.',
+  'auth/captcha-check-failed': 'Google’s robot check didn’t go through. Please try again.',
+  'auth/quota-exceeded': 'We can’t send more texts right now. Please use email or Google instead.',
+  'auth/billing-not-enabled': 'We can’t send texts right now. Please use email or Google instead.',
   'auth/user-mismatch': 'Please choose the same account you are signed in with.',
 }
 const QUIET = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request']

@@ -50,6 +50,14 @@ function ConfirmEmail() {
     if (await refreshVerification()) await retry()
     else setError('Your email isn’t confirmed yet. Open the link in the email, then try again.')
   })
+  if (!me.email) {
+    return (
+      <section className="card stack">
+        <h2 className="h3">Family needs an email address</h2>
+        <p>You signed in with your phone number, and family connections are tied to a confirmed email. To use them, sign in with Google or with an email and password instead. That is a separate account.</p>
+      </section>
+    )
+  }
   return (
     <section className="card stack">
       <h2 className="h3">First, confirm your email</h2>

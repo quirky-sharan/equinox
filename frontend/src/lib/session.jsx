@@ -3,6 +3,7 @@ import { onIdTokenChanged } from 'firebase/auth'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import HumanCheck from '../components/HumanCheck'
+import SecondStep from '../components/SecondStep'
 import { BootShell, ErrorNote } from '../components/ui'
 import { api } from './api'
 import { auth, leave } from './firebase'
@@ -24,6 +25,11 @@ export default function SessionRoot() {
   }), [client])
 
   const me = useQuery({ queryKey: ['me'], queryFn: () => api('/me'), enabled: !!login, staleTime: 300_000 })
+  const { refetch } = me
+  useEffect(() => {
+    window.addEventListener('pulse:second-step', refetch)
+    return () => window.removeEventListener('pulse:second-step', refetch)
+  }, [refetch])
   const value = useMemo(() => ({
     login, me: me.data, meError: me.error, retry: me.refetch,
     setMe: (data) => client.setQueryData(['me'], data),
@@ -31,6 +37,7 @@ export default function SessionRoot() {
   }), [login, me.data, me.error, me.refetch, client])
 
   if (login === undefined) return <BootShell />
+  if (login && me.error?.code === 'second_step') return <SecondStep uid={login.uid} onDone={refetch} signOut={leave} />
   return <Session.Provider value={value}><Outlet /><HumanCheck /></Session.Provider>
 }
 

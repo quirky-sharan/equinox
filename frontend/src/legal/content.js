@@ -1,6 +1,6 @@
 // When any of this changes in substance, also change LEGAL_VERSION in backend/legal.py:
 // that asks everyone to accept the new version.
-export const UPDATED = '26 December 2026'
+export const UPDATED = '31 December 2026'
 export const CONTACT = 'imsharansoni@gmail.com'
 
 export const DISCLAIMER = {
@@ -107,7 +107,8 @@ export const PRIVACY = {
       `Sharan Soni, Ahmedabad, India, decides how your data is used (the "controller" or "data fiduciary") and also handles privacy questions and complaints: ${CONTACT}. We aim to answer within 30 days.`,
     ]],
     ['What we collect', [[
-      'Account: name, email address, country, year of birth, and how you sign in. Google or Firebase handles your password; we never see it.',
+      'Account: name, email address or phone number, country, year of birth, and how you sign in. Google or Firebase handles your password; we never see it.',
+      'Two-step sign-in, only if you turn it on: the key shared with your authenticator app, scrambled recovery codes, and a scrambled marker for each browser you trust.',
       'Health information: your answers, the summaries Pulse writes, the extra answers for your doctor’s report, and anything you add to your health profile.',
       'Your lists: medicine reminders and the doses you tick off, lab tests and results, and appointments you save.',
       'Family connections: the email address you invite, what you call each other, and what each of you shares. If someone invites you, we hold your email address until you accept, or they withdraw the invitation or delete their account.',
@@ -130,7 +131,7 @@ export const PRIVACY = {
       'Turning the setting off removes your past assessments from any future use. We cannot take them out of a model that was already trained.',
     ]],
     ['Who processes data for us', [[
-      'Google Firebase: sign-in.',
+      'Google Firebase: sign-in. If you sign in with your phone number, Google sends the text message, keeps the number to prevent abuse, and uses reCAPTCHA to check that you are a person.',
       'Vercel: hosting and anonymous visit statistics. Neon: database.',
       'Groq: runs the AI models. It receives your answers and the relevant parts of your profile (age, sex, country, conditions, medicines and similar), but not your name or email. When Groq is busy or unavailable, Cloudflare Workers AI, Vercel AI Gateway or OpenRouter may step in with the same information. Vercel is told to use only providers that do not train on it, and OpenRouter only providers that neither keep it nor train on it.',
       'Cloudflare Turnstile: the check that you are a person. It looks at your browser and IP address, and receives nothing you write.',
@@ -172,6 +173,7 @@ export const COOKIES = {
     ]]],
     ['Essential, always on', ['Pulse cannot work without these, so they do not need your permission:', [
       'Your sign-in, kept by Google Firebase until you sign out.',
+      'If you use two-step sign-in, a marker that this browser has passed it: until you close the tab, or for 30 days if you ask for that.',
       'A yes or no saying that you are signed in, so the home page shows the right button.',
       'Your cookie choice, so we don’t ask again.',
       'The first sentence you type on the home page. It stays in that tab only until your check starts.',
@@ -181,7 +183,7 @@ export const COOKIES = {
       'Whether Pulse reads its questions aloud.',
     ]]],
     ['Other companies', [[
-      'Google may set its own cookies in the window that opens when you choose "Continue with Google". Its own policy covers those.',
+      'Google may set its own cookies in the window that opens when you choose "Continue with Google". Its own policy covers those. The same goes for Google reCAPTCHA if you sign in with your phone number.',
       'Vercel, our host, and OpenStreetMap, which supplies the maps, see your IP address as any website does. We do not ask them to track you.',
       'Cloudflare Turnstile, the check that you are a person, may keep a short-lived cookie of its own to tell people from bots. It is needed for security.',
       'Vercel Web Analytics counts page visits for us without setting cookies or storing anything in your browser, and without identifying you.',

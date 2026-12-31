@@ -95,7 +95,7 @@ export default function ReportForm({ assessment }) {
       <form id="report-form" className="card stack no-print" style={{ '--gap': '1.4rem' }} noValidate onSubmit={submit}>
         <header className="stack" style={{ '--gap': '.6rem' }}>
           <h2 className="h2">Let’s finish your <em>doctor’s report</em></h2>
-          <p className="muted">Your doctor will want to know {asks.length === 1 ? 'one more thing' : `these ${asks.length} things`}. Answer them once and your report is ready to print or save.</p>
+          <p className="muted">Your doctor will want to know {asks.length === 1 ? 'one more thing' : `these ${asks.length} things`}. Answer them once and your report is ready to download as a PDF.</p>
           <div className="row" style={{ '--gap': '.8rem' }}>
             <div className="progress" role="progressbar" aria-label="Answered" aria-valuemin={0} aria-valuemax={asks.length} aria-valuenow={done}><i style={{ transform: `scaleX(${done / asks.length})` }} /></div>
             <span className="small muted">{done} of {asks.length}</span>
@@ -109,7 +109,7 @@ export default function ReportForm({ assessment }) {
         <m.button className="btn big" style={{ justifySelf: 'start' }} disabled={save.isPending} whileTap={{ scale: 0.98 }}>{save.isPending ? 'Saving…' : 'Make my report'}</m.button>
         {missing.length > 0 && <p className="small muted">Health details about you are saved to your profile, so you won’t be asked again.</p>}
       </form>
-      <p className="print-only">This report isn’t finished yet. Open the doctor’s report in Pulse, answer the remaining questions, then print it.</p>
+      <p className="print-only">This report isn’t finished yet. Open the doctor’s report in Pulse, answer the remaining questions, then download it.</p>
       {outcome?.kind === 'emergency' && (
         <Emergency flags={outcome.assessment.red_flags} help={me.help} busy={dismiss.isPending} error={dismiss.error} onward="show my report" onContinue={() => dismiss.mutate()} />
       )}
