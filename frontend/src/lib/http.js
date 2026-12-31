@@ -1,8 +1,9 @@
 export class ApiError extends Error {
-  constructor(message, status, code) {
+  constructor(message, status, code, siteKey) {
     super(message)
     this.status = status
     this.code = code
+    this.siteKey = siteKey
   }
 }
 
@@ -27,5 +28,5 @@ export async function publicApi(path, { method = 'GET', body, headers = {} } = {
   if (response.ok) return data
   const detail = data?.detail
   throw new ApiError(detail?.message || (typeof detail === 'string' ? detail : 'Something went wrong. Please try again.'),
-    response.status, detail?.code)
+    response.status, detail?.code, detail?.site_key)
 }

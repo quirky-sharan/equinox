@@ -1,5 +1,5 @@
 // Runs after `vite build`: writes each public page into dist as finished HTML (see src/prerender.jsx),
-// plus app.html, the empty shell for signed-in pages, and sitemap.xml.
+// plus app.html, the shell for signed-in pages (an outline of the app until it has loaded), and sitemap.xml.
 import { readFile, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -7,7 +7,7 @@ export const SITE = 'https://pulse-health-six-theta.vercel.app'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const server = fileURLToPath(new URL('../dist-ssr/', import.meta.url))
-const { PAGES, render } = await import(pathToFileURL(`${server}prerender.js`).href)
+const { PAGES, boot, render } = await import(pathToFileURL(`${server}prerender.js`).href)
 const manifest = JSON.parse(await readFile(`${dist}.vite/manifest.json`, 'utf8'))
 const shell = await readFile(`${dist}index.html`, 'utf8')
 
@@ -35,7 +35,9 @@ function set(html, pattern, value) {
   return html.replace(pattern, value)
 }
 
-await writeFile(`${dist}app.html`, shell)
+const APP = ['src/lib/session.jsx', 'src/components/AppShell.jsx', 'src/pages/Home.jsx'].map(preloads).join('')
+await writeFile(`${dist}app.html`, set(set(shell, /<\/head>/, `${[...new Set(APP.match(/<link[^>]+>/g))].join('')}</head>`),
+  /<div id="root"><\/div>/, `<div id="root" data-boot>${boot()}</div>`))
 
 for (const page of PAGES) {
   const url = page.path === '/404' ? null : `${SITE}${page.path}`

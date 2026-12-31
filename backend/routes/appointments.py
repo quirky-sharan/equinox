@@ -16,7 +16,7 @@ router = APIRouter(prefix="/appointments", tags=["appointments"])
 
 def _caller(user: User = Depends(consented_user)) -> User:
     """AI calls are limited to people on the approved list."""
-    if user.email.lower() not in settings.call_users:
+    if user.email.lower() not in settings.call_users or not user.email_confirmed:
         raise HTTPException(403, "AI calls aren't available for your account. You can phone the clinic yourself.")
     return user
 

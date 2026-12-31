@@ -15,10 +15,10 @@ class Strict(BaseModel):
 
 
 class HealthProfile(Strict):
-    sex: Literal["female", "male", "other", ""] = ""
+    sex: Literal["female", "male", "other", "undisclosed", ""] = ""
     height_cm: int | None = Field(None, ge=50, le=260)
     weight_kg: float | None = Field(None, ge=20, le=400)
-    blood_group: Literal["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", ""] = ""
+    blood_group: Literal["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "unknown", ""] = ""
     conditions: Long = ""
     medications: Long = ""
     allergies: Long = ""
@@ -59,6 +59,19 @@ class MeUpdate(Strict):
 class Answer(Strict):
     text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
     seq: int = Field(ge=0, le=100)  # position the client expects this answer to take
+
+
+Reply = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)]
+Date = Annotated[str, StringConstraints(pattern=r"^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")]
+Clock = Annotated[str, StringConstraints(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")]
+
+
+def text(longest: int, shortest: int = 0):
+    return Annotated[str, StringConstraints(strip_whitespace=True, min_length=shortest, max_length=longest)]
+
+
+class ReportAnswers(Strict):
+    answers: dict[Annotated[str, StringConstraints(max_length=30)], Reply] = Field(max_length=20)
 
 
 class Rating(Strict):

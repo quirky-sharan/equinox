@@ -19,6 +19,7 @@ T = TypeVar("T", bound=BaseModel)
 _GROQ = "https://api.groq.com/openai/v1"
 _CLOUDFLARE = "https://api.cloudflare.com/client/v4/accounts/{}/ai/v1"
 _OPENROUTER = "https://openrouter.ai/api/v1"
+_VERCEL = "https://ai-gateway.vercel.sh/v1"
 _MAX_WAIT = 6  # seconds we are willing to pause for a per-minute limit before trying the next model
 _BUDGET = 50   # seconds for the whole chain: the server stops a request after 60
 _resting: dict[tuple[str, str], float] = {}  # models that recently failed, and until when to avoid them
@@ -38,20 +39,39 @@ class Model:
 
 
 def _chain(quality: bool) -> list[Model]:
+    """Who to ask, in order. Free daily quotas (December 2026) shape it, so 100+ checks fit in a day:
+
+    - Groq: 100 requests a day per model. Its large model is kept for summaries, so it comes late for questions.
+    - Cloudflare: 10,000 "neurons" a day. A question costs about 14 on Gemma 4 (roughly 700 a day) but 60 to 110 on
+      the larger models, so Gemma carries the interview. Summaries cost about 160 on GPT-OSS 120B.
+    - Vercel AI Gateway: $5 of credit a month, about 50 more checks a day if it covers these models (unconfirmed).
+    - OpenRouter: about 50 requests a day.
+    """
     def groq(name: str, strict: bool = True) -> Model:
         return Model(_GROQ, settings.GROQ_API_KEY, name, strict)
 
-    # Qwen asks the most natural questions; the large model is saved for the summaries.
+    def cloudflare(name: str, *extra: tuple) -> Model:
+        return Model(_CLOUDFLARE.format(settings.CLOUDFLARE_ACCOUNT_ID), settings.CLOUDFLARE_API_TOKEN, name, False, extra)
+
+    def vercel(name: str, *extra: tuple) -> Model:
+        # Only providers that promise not to train on prompts; the gateway refuses the request otherwise.
+        return Model(_VERCEL, settings.AI_GATEWAY_API_KEY, name, False,
+                     (("providerOptions", {"gateway": {"disallowPromptTraining": True}}), *extra))
+
+    low = ("reasoning_effort", "low")  # GPT-OSS otherwise spends most of its answer, and our quota, on thinking
+    no_thinking = ("chat_template_kwargs", {"enable_thinking": False})
     big, small, qwen = groq("openai/gpt-oss-120b"), groq("openai/gpt-oss-20b"), groq("qwen/qwen3.8-27b", False)
-    chain = [m for m in ([big, qwen, small] if quality else [qwen, small, big]) if m.key]
-    if settings.CLOUDFLARE_ACCOUNT_ID and settings.CLOUDFLARE_API_TOKEN:
-        # Models on Cloudflare's free Workers plan. Cloudflare does not train on prompts.
-        url = _CLOUDFLARE.format(settings.CLOUDFLARE_ACCOUNT_ID)
-        names = ["@cf/openai/gpt-oss-120b", "@cf/qwen/qwen3.8-27b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-                 "@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/openai/gpt-oss-20b"]
-        if not quality:
-            names.insert(0, names.pop(1))
-        chain += [Model(url, settings.CLOUDFLARE_API_TOKEN, name, False) for name in names]
+    if quality:
+        chain = [big, vercel("openai/gpt-oss-120b", low), cloudflare("@cf/openai/gpt-oss-120b", low), qwen, small,
+                 cloudflare("@cf/openai/gpt-oss-20b", low), cloudflare("@cf/mistralai/mistral-small-3.1-24b-instruct"),
+                 vercel("mistral/mistral-small")]
+    else:
+        # Qwen and Gemma ask the most natural questions, in many languages.
+        chain = [qwen, cloudflare("@cf/google/gemma-4-26b-a4b-it", no_thinking), vercel("google/gemma-4-26b-a4b-it"),
+                 small, vercel("openai/gpt-oss-120b", low), cloudflare("@cf/openai/gpt-oss-20b", low), big,
+                 cloudflare("@cf/mistralai/mistral-small-3.1-24b-instruct")]
+    has_cloudflare = settings.CLOUDFLARE_ACCOUNT_ID and settings.CLOUDFLARE_API_TOKEN
+    chain = [m for m in chain if m.key and (has_cloudflare or "cloudflare" not in m.url)]
     if settings.OPENROUTER_API_KEY:
         # Free models only (a paid one would bill the account), and only providers that neither keep nor train on
         # prompts: OpenRouter refuses the request rather than send it anywhere else.
@@ -174,7 +194,7 @@ def ask(messages: list[dict], shape: type[T], *, quality: bool = False, max_toke
                 status = error.response.status_code
                 # Never log the prompt: it contains health information.
                 log.warning("model %s returned %s %s", model.name, status, _code(error.response))
-                if status in (401, 403, 404):  # wrong key or retired model: retrying soon is pointless
+                if status in (401, 402, 403, 404, 410):  # wrong key, no credit left or retired model: retrying soon is pointless
                     _rest(model, 600)
                 if status < 500 and status != 400:
                     break

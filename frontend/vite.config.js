@@ -6,6 +6,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   server: {
     port: 5173,
     strictPort: true,
+    fs: { allow: ['.', '../backend/help_lines.json'] },
     headers: { 'Cross-Origin-Opener-Policy': 'same-origin-allow-popups' }, // lets the Google window report back
     proxy: { '/api': 'http://127.0.0.1:8000' },
   },

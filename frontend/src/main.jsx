@@ -30,9 +30,9 @@ const tree = (
 
 // Public pages arrive pre-rendered at build time (src/prerender.jsx): pick up that HTML instead of redrawing it.
 const root = document.getElementById('root')
-if (root.firstElementChild) {
+if (root.firstElementChild && !('boot' in root.dataset)) {
   root.dataset.hydrating = ''
   hydrateRoot(root, tree)
-} else {
+} else { // app.html holds only an outline of the app (BootShell), which the first real render replaces
   createRoot(root).render(tree)
 }

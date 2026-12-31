@@ -8,11 +8,11 @@ Site: https://pulse-health-six-theta.vercel.app
 
 ## 0. Before any launch: capacity (most important)
 
-`backend/config.py` caps Pulse at **40 symptom checks a day for the whole site** (`ASSESSMENTS_PER_DAY`) so it stays inside the free AI quota. One good Reddit post can bring 200 people in an afternoon. After the 40th check, everyone gets "busy", and a first visit that fails is a visitor who never comes back.
+Each person gets **3 checks a day**. There is no cap for the whole site, so nobody can lock everyone else out. The free AI still has a real limit: about 80 to 100 checks a day with Groq, Cloudflare and OpenRouter. A Vercel AI Gateway key may add about 50 more (not confirmed yet). After 80 checks in a day (`ASSESSMENTS_BUSY_AFTER`), people who already had one wait until tomorrow, and first-time visitors still get theirs. One good Reddit post can bring 200 people in an afternoon.
 
 Before posting anywhere:
-1. Add the free Cloudflare Workers AI key (backup models). This is still pending from deployment.
-2. Then raise `ASSESSMENTS_PER_DAY` to whatever Groq plus Cloudflare can really carry. Claude can work this out from the providers' current free limits.
+1. Do everything in [YOUR-TODO.md](YOUR-TODO.md): the bot check and the backup AI keys matter most.
+2. Launch in small steps, one place at a time.
 3. Launch on a weekday morning (India time) and watch the first day.
 
 ---

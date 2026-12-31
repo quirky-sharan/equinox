@@ -103,7 +103,7 @@
    "africa": ["some margarines and shortening", "street food fried in reused oil", "cheap packaged biscuits"],
    "latin_america": ["manteca vegetal", "some packaged cookies and pastries", "food fried in reused oil"]}},
   "saturated_fat": {"name": "Foods high in saturated fat", "examples": {
-   "global": ["butter", "ghee", "cream", "cheese", "fatty meat and chicken skin", "coconut and palm oil", "full-fat milk desserts"],
+   "global": ["butter", "cream", "cheese", "fatty meat and chicken skin", "coconut and palm oil", "full-fat milk desserts"],
    "south_asia": ["ghee", "butter and malai (cream)", "paneer and cheese in large amounts", "coconut oil and palm oil", "fatty mutton", "creamy gravies (makhani, korma)"],
    "east_asia": ["pork belly", "fatty beef", "lard", "cream buns", "cheese"],
    "southeast_asia": ["coconut milk (santan) curries", "palm oil", "fatty pork and chicken skin", "kaya and butter toast"],

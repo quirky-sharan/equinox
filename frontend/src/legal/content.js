@@ -1,6 +1,6 @@
 // When any of this changes in substance, also change LEGAL_VERSION in backend/legal.py:
 // that asks everyone to accept the new version.
-export const UPDATED = '25 December 2026'
+export const UPDATED = '26 December 2026'
 export const CONTACT = 'imsharansoni@gmail.com'
 
 export const DISCLAIMER = {
@@ -24,7 +24,14 @@ export const DISCLAIMER = {
     ]],
     ['Sources and places', [
       'Health topics come from MedlinePlus, a service of the U.S. National Library of Medicine, and from fact sheets of the World Health Organization (WHO), used in shortened form under the CC BY-NC-SA 3.0 IGO licence. Neither MedlinePlus nor WHO endorses Pulse or has reviewed its answers.',
-      'Nearby hospitals, clinics and pharmacies come from Geoapify and OpenStreetMap. We do not check, recommend or have any link with them. Phone them to confirm hours and services.',
+      'Nearby hospitals, doctors, labs and pharmacies come from Geoapify and OpenStreetMap. We do not check, recommend or have any link with them. Phone them to confirm hours and services.',
+      'Links to booking sites for doctors and lab tests lead to other companies. We are not paid by them, do not check who they list, and are not part of any booking, payment or test you arrange there.',
+    ]],
+    ['Suggested doctors and tests', [
+      'The kind of doctor and the lab tests Pulse suggests are ideas to discuss, chosen by AI from a fixed list. They are not a referral or a test order. Speak to a doctor before paying for a test, and let them explain the result.',
+    ]],
+    ['Reminders', [
+      'Medicine reminders are your own notes. Pulse does not check the medicine, dose or time. Alarms ring from your phone’s calendar and can fail, for example when the phone is off or silent, so do not depend on them alone for a medicine you must not miss.',
     ]],
   ],
 }
@@ -55,6 +62,11 @@ export const TERMS = {
       'collect data from Pulse automatically, or resell it',
       'use Pulse to make decisions about other people, such as for insurance, jobs or credit',
     ]]],
+    ['Family sharing', [
+      'You can connect your account with another adult’s, using a one-time code made for their confirmed email address. After both of you agree, each can see what the other chooses to share, and can change none of it.',
+      'Connect only with people you know and trust. You are responsible for who you share with, and for keeping what you see about others to yourself. Never pressure anyone to connect. Either of you can stop at any time.',
+      'Nobody is told automatically when something is wrong. Do not rely on Pulse to watch over a person who needs care.',
+    ]],
     ['AI booking calls', [
       'AI calls are a test feature for a small number of approved people and clinics. When you ask for one, an AI assistant phones the clinic, says that it is an AI, and shares the name, reason and preferred times you entered.',
       'A booking shown in Pulse is our reading of the call and can be wrong. Confirm it with the clinic. We are not responsible for what a clinic does.',
@@ -64,7 +76,7 @@ export const TERMS = {
       'If the "Help improve Pulse" setting is on, you also allow us to use your finished assessments, without your name, email or account number, to test, train and improve Pulse. You can turn it off at any time. The Privacy policy explains this in full.',
     ]],
     ['Changes and availability', [
-      'Pulse is free and provided as it is. It has daily limits, may be unavailable, and may change or close. We will try to give notice before closing so that you can download your data.',
+      'Pulse is free and provided as it is. It has daily limits for each person and checks that you are not a bot, may be unavailable, and may change or close. We will try to give notice before closing so that you can download your data.',
       'If we change these terms in an important way, we will ask you to accept them again.',
       'We may suspend an account that breaks these terms or puts others at risk.',
     ]],
@@ -89,22 +101,26 @@ export const PRIVACY = {
       'Your name and email are not sent to the AI models. What you write is, so leave out names and other identifying details.',
       'You can download or delete everything from your profile, yourself, at any time.',
       'You choose whether your assessments help improve Pulse.',
+      'Other people see your details only if you connect with them as family, and you decide what they see.',
     ]]],
     ['Who is responsible', [
       `Sharan Soni, Ahmedabad, India, decides how your data is used (the "controller" or "data fiduciary") and also handles privacy questions and complaints: ${CONTACT}. We aim to answer within 30 days.`,
     ]],
     ['What we collect', [[
       'Account: name, email address, country, year of birth, and how you sign in. Google or Firebase handles your password; we never see it.',
-      'Health information: your answers, the summaries Pulse writes, and anything you add to your health profile.',
-      'Appointments: the name, reason and times you enter, and the written transcript and result of the call. We do not keep audio.',
+      'Health information: your answers, the summaries Pulse writes, the extra answers for your doctor’s report, and anything you add to your health profile.',
+      'Your lists: medicine reminders and the doses you tick off, lab tests and results, and appointments you save.',
+      'Family connections: the email address you invite, what you call each other, and what each of you shares. If someone invites you, we hold your email address until you accept, or they withdraw the invitation or delete their account.',
+      'AI booking calls: the name, reason and times you enter, and the written transcript and result of the call. We do not keep audio.',
       'Consent records: what you agreed to, which version and when.',
       'Location: only when you use the care finder. It is rounded to roughly 100 metres, sent to find places near you, and not saved to your account.',
-      'Technical: short-lived counters that prevent abuse, and the usual server logs of our hosting provider, which include IP addresses.',
+      'Technical: short-lived counters that prevent abuse, some of them tied to a scrambled form of your network address that we cannot turn back, when you last passed the bot check, and the usual server logs of our hosting provider, which include IP addresses.',
       'Visit statistics: which pages are opened, the site you came from, and your country, browser and type of device. Vercel Web Analytics counts these without cookies and does not keep anything that identifies you. It never receives what you write, your health information, or the ids of your checks.',
     ]]],
     ['Why we use it, and our legal ground', [[
       'To give you health information: with your explicit consent to process health data.',
       'To run your account and keep Pulse safe: because it is needed to provide the service and protect it.',
+      'To show your details to family you connect with: with your explicit consent, given when you invite or accept them and for as long as you leave sharing on.',
       'To count visits and see which pages help people: our legitimate interest in running and improving the site, using only the anonymous statistics above.',
       'To improve Pulse: only when "Help improve Pulse" is on. In the EU, EEA, UK and Switzerland it is off unless you turn it on.',
     ], 'You can withdraw consent at any time by changing the setting or deleting your account. This does not undo earlier use that was lawful.']],
@@ -116,8 +132,10 @@ export const PRIVACY = {
     ['Who processes data for us', [[
       'Google Firebase: sign-in.',
       'Vercel: hosting and anonymous visit statistics. Neon: database.',
-      'Groq: runs the AI models. It receives your answers and the relevant parts of your profile (age, sex, country, conditions, medicines and similar), but not your name or email. When Groq is busy or unavailable, Cloudflare Workers AI, and after it OpenRouter, may step in with the same information. OpenRouter is set to pass it only to providers that do not keep it or train on it.',
+      'Groq: runs the AI models. It receives your answers and the relevant parts of your profile (age, sex, country, conditions, medicines and similar), but not your name or email. When Groq is busy or unavailable, Cloudflare Workers AI, Vercel AI Gateway or OpenRouter may step in with the same information. Vercel is told to use only providers that do not train on it, and OpenRouter only providers that neither keep it nor train on it.',
+      'Cloudflare Turnstile: the check that you are a person. It looks at your browser and IP address, and receives nothing you write.',
       'Geoapify: finds places near you. OpenStreetMap: map images, which means it sees your IP address and the area you view.',
+      'Google Calendar, WhatsApp, Google Maps and booking sites: only when you tap a link to them. A Google Calendar link carries the medicine or appointment you are adding.',
       'Vapi and its phone, voice and AI suppliers: only if you use AI booking calls.',
       'Your browser’s maker: if you use the microphone or read-aloud buttons, your browser may send speech to its own service, such as Google or Apple.',
     ], 'We also share data when the law requires it. We do not sell or rent personal data.']],
@@ -125,10 +143,10 @@ export const PRIVACY = {
       'These companies work in several countries, including the United States, so your data may be processed outside your own. They commit to protecting it through their data protection terms, including standard contractual clauses where those apply.',
     ]],
     ['How long we keep it', [
-      'Until you delete it. Deleting an assessment, appointment or your account removes it from our database straight away. Our providers’ backups and logs clear on their own schedule, normally within 30 days.',
+      'Until you delete it. Deleting an assessment, reminder, test, appointment, family connection or your account removes it from our database straight away. Our providers’ backups and logs clear on their own schedule, normally within 30 days.',
     ]],
     ['How we protect it', [
-      'Connections and the database are encrypted, each request checks who you are, and nobody can open another person’s records through Pulse. No system is perfectly safe. If a breach affects you, we will tell you and the authorities as the law requires.',
+      'Connections and the database are encrypted, each request checks who you are, and nobody can open another person’s records through Pulse, except family that person has connected with, and only what they share. No system is perfectly safe. If a breach affects you, we will tell you and the authorities as the law requires.',
     ]],
     ['Your rights', [
       'Depending on where you live, you can ask to see, correct, download, delete or limit the use of your data, object to its use, withdraw consent, and name someone to act for you. Most of this is in your profile; for the rest, write to us. We never treat you worse for using these rights.',
@@ -165,6 +183,7 @@ export const COOKIES = {
     ['Other companies', [[
       'Google may set its own cookies in the window that opens when you choose "Continue with Google". Its own policy covers those.',
       'Vercel, our host, and OpenStreetMap, which supplies the maps, see your IP address as any website does. We do not ask them to track you.',
+      'Cloudflare Turnstile, the check that you are a person, may keep a short-lived cookie of its own to tell people from bots. It is needed for security.',
       'Vercel Web Analytics counts page visits for us without setting cookies or storing anything in your browser, and without identifying you.',
     ]]],
     ['Changing your mind', [

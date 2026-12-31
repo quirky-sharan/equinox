@@ -10,8 +10,11 @@ what the symptoms could relate to with links to medical sources, and prepares a 
 - **Symptom check** with a 3D doctor that listens, thinks and reacts. Type or speak, in most major languages.
 - **Safety first.** Fixed rules look for emergencies and crisis on the server before any AI is asked, and show local numbers.
 - **Sources.** Suggestions draw on 986 MedlinePlus health topics, and invented citations are removed.
-- **A page for your doctor**, with questions and answers word for word, to print or save.
-- **Find care nearby**: hospitals, clinics and pharmacies on a map.
+- **A page for your doctor**, with questions and answers word for word, to print or save. It asks for anything still missing first.
+- **The right doctor**: which kind fits, real ones nearby with one-tap calling, and sites to book on.
+- **Lab tests** doctors often order, how to prepare and where to book, with a place for results.
+- **Medicine reminders** you set yourself, ringing from your phone's calendar.
+- **Family**: connect with people you trust and look out for each other. Each side decides what it shares.
 - **AI booking calls** for approved people and clinics, with the result always reported back.
 - **Privacy controls**: separate consents, training on or off, full download, full deletion.
 

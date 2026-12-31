@@ -203,3 +203,25 @@ def test_ai_outage_is_reported_kindly(person, monkeypatch):
         raise llm.ModelsUnavailable
     monkeypatch.setattr(llm, "ask", down)
     assert person.post("/plans/custom", json={"condition": "rosacea"}).status_code == 503
+
+
+def test_indian_kitchen_words_stay_in_south_asia():
+    import re
+    words = re.compile(r"\b(chaas|dal|rotis?|papads?|atta|curd|dahi|ghee|jaggery|namkeen|achar|maida)\b", re.I)
+
+    def texts(value):
+        if isinstance(value, dict):
+            for key, inner in value.items():
+                if key not in ("sources", "id"):
+                    yield from texts(inner)
+        elif isinstance(value, list):
+            for inner in value:
+                yield from texts(inner)
+        elif isinstance(value, str):
+            yield value
+
+    for plan in plans.index():
+        for country in ("US", "GB", "JP", None):
+            found = [t for t in texts(plans.build(plan["id"], country)) if words.search(t) or "yoghurt, yoghurt" in t.lower()]
+            assert not found, (plan["id"], country, found)
+    assert "dal" in str(plans.build("high-blood-pressure", "IN"))

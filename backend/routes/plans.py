@@ -8,12 +8,12 @@ from ..ai import plans
 from ..ai.llm import ModelsUnavailable
 from ..db import get_db
 from ..models import Assessment, User
-from ..security import consented_user, rate_limit
+from ..security import consented_user, fair_limit, human_user
 
 router = APIRouter(tags=["plans"])
 _BUSY = "Pulse is very busy or has reached today's free AI limit. Please try again later."
 AI_PLANS_PER_USER_PER_DAY = 3
-AI_PLANS_PER_DAY = 25  # the free AI quota is shared with symptom checks, which matter more
+AI_PLANS_BUSY_AFTER = 30  # the free AI quota is shared with symptom checks, which matter more
 
 
 class Condition(BaseModel):
@@ -41,13 +41,12 @@ def plan(plan_id: str, request: Request, country: str = Query("", pattern="^([A-
 
 
 def _ai_quota(db: Session, user: User) -> None:
-    rate_limit(db, f"plan:{user.id}", AI_PLANS_PER_USER_PER_DAY, 86400,
-               "You've reached today's limit for AI-written plans. Please try again tomorrow.")
-    rate_limit(db, "plan:all", AI_PLANS_PER_DAY, 86400, _BUSY)
+    fair_limit(db, "plan", user, per_person=AI_PLANS_PER_USER_PER_DAY, busy_after=AI_PLANS_BUSY_AFTER,
+               message="You've reached today's limit for AI-written plans. Please try again tomorrow.")
 
 
 @router.post("/plans/custom")
-def custom(body: Condition, user: User = Depends(consented_user), db: Session = Depends(get_db)):
+def custom(body: Condition, user: User = Depends(human_user), db: Session = Depends(get_db)):
     """A plan for a condition the library doesn't cover. Reviewed plans are used whenever one fits."""
     match = plans.matching(body.condition)
     if match:
@@ -80,7 +79,7 @@ def for_check(assessment_id: str, user: User = Depends(consented_user), db: Sess
 
 
 @router.post("/assessments/{assessment_id}/plan")
-def write_for_check(assessment_id: str, user: User = Depends(consented_user), db: Session = Depends(get_db)):
+def write_for_check(assessment_id: str, user: User = Depends(human_user), db: Session = Depends(get_db)):
     """An AI-written plan for a result the library doesn't cover. Written once, then kept with the result."""
     assessment = _completed(db, user, assessment_id)
     found = plans.for_result(assessment.result, user)

@@ -4,6 +4,7 @@ import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { ErrorNote, Loading, Logo, usePageTitle } from '../components/ui'
 import { api } from '../lib/api'
 import { COUNTRIES } from '../lib/countries'
+import { nameTyped } from '../lib/firebase'
 import { publicApi } from '../lib/http'
 import { useSession } from '../lib/session'
 import { safeNext } from '../lib/store'
@@ -22,15 +23,17 @@ export default function Welcome() {
   // Follows the country's default until the person touches the switch themselves.
   const training = form.training ?? region.data?.training_default ?? false
 
+  const name = form.name ?? (me?.name || nameTyped())
+
   const save = useMutation({
     mutationFn: () => api('/me/onboarding', {
       method: 'POST',
-      body: { name: (form.name ?? me.name).trim(), country, birth_year: Number(form.year ?? me.birth_year), ...agreed, training },
+      body: { name: name.trim(), country, birth_year: Number(form.year ?? me.birth_year), ...agreed, training },
     }),
     onSuccess: setMe,
   })
 
-  if (!login?.verified) return <Navigate to="/sign-in" replace />
+  if (!login) return <Navigate to="/sign-in" replace />
   if (meError) return <main className="center-page"><ErrorNote error={meError} retry={retry} /></main>
   if (!me) return <Loading full />
   if (!me.needs_consent) return <Navigate to={safeNext(params)} replace />
@@ -50,7 +53,7 @@ export default function Welcome() {
       <form className="stack" style={{ '--gap': '2.2rem' }} onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
         <div className="form-grid">
           <label className="field full"><span>What should Pulse call you?</span>
-            <input className="input" required maxLength={100} autoComplete="given-name" value={form.name ?? me.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+            <input className="input" required maxLength={100} autoComplete="given-name" value={name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
           <label className="field"><span>Country</span>
             <select className="input" required value={country} onChange={(e) => setForm({ ...form, country: e.target.value })}>
               <option value="" disabled>Choose</option>

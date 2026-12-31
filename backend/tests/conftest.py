@@ -49,6 +49,7 @@ def _app():
 @pytest.fixture(autouse=True)
 def _clean(_app, monkeypatch):
     monkeypatch.setattr(security, "_jwks", _Jwks())
+    security._hits.clear()
     with SessionLocal() as db:
         for table in reversed(Base.metadata.sorted_tables):
             db.execute(table.delete())

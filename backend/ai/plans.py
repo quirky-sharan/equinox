@@ -46,6 +46,34 @@ def index() -> list[dict]:
              "intro": p["intro"]} for p in _library()[2]]
 
 
+# The plans were written with an Indian kitchen in mind. Their examples are already per region; these are the few Indian
+# words in the shared sentences, put in words people elsewhere use.
+_ELSEWHERE = [(re.compile(pattern, re.I), plain) for pattern, plain in [
+    (r"jaggery or pomegranate", "pomegranate"), (r"jaggery, honey", "honey"), (r"jaggery", "brown sugar"),
+    (r"rice or roti", "rice or bread"), (r"\brotis?\b|\bchapat(i|is)\b", "bread"), (r"pickle or papad", "pickles or salty snacks"),
+    (r"\bpapads?\b", "salty snacks"), (r"\bdal\b", "lentils"), (r"bran-rich atta", "wholemeal flour"), (r"\batta\b", "wholemeal flour"),
+    (r"\bmaida\b", "white flour"), (r"\bcurd and buttermilk\b", "yoghurt and buttermilk"),
+    (r"\bcurd, yoghurt\b|\bcurd or yoghurt\b|\byoghurt or curd\b", "yoghurt"), (r"\bcurd\b|\bdahi\b", "yoghurt"), (r",? or chaas\b", ""), (r"\bchaas\b", "buttermilk"),
+    (r"butter and ghee", "butter"), (r"butter, ghee or palm oil", "butter or palm oil"), (r"butter or ghee", "butter"), (r"\bghee\b", "butter"),
+    (r"\bkhichdi\b", "soft rice"), (r"\bnamkeen\b", "salty snacks"), (r"\bachar\b", "pickles")]]
+
+
+def _reads_everywhere(value):
+    if isinstance(value, dict):
+        # Food names and examples come from the catalogue, already chosen for the region.
+        return {k: v if k in ("examples", "sources", "id") else _reads_everywhere(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_reads_everywhere(v) for v in value]
+    if isinstance(value, str):
+        for pattern, plain in _ELSEWHERE:
+            value = pattern.sub(lambda m, plain=plain: plain[:1].upper() + plain[1:] if m[0][:1].isupper() else plain, value)
+    return value
+
+
+def localise(value, country: str | None):
+    return value if region_of(country) == "south_asia" else _reads_everywhere(value)
+
+
 def _get(plan_id: str) -> dict | None:
     return next((p for p in _library()[2] if p["id"] == plan_id), None)
 
@@ -101,7 +129,7 @@ def build(plan_id: str, country: str | None = None, *, allergies: str = "") -> d
         names = [name for f in item.get("foods", []) for name in _examples(f, region, avoid_words)[:2]]
         return {"when": item["when"], "what": item["what"], "examples": names[:4]}
 
-    return {
+    return localise({
         "id": plan["id"], "title": plan["title"], "category": plan["category"], "intro": plan["intro"],
         "note": plan.get("note", ""), "reviewed": True, "country": country,
         "region": catalogue["regions"][region]["name"] if region else None,
@@ -113,7 +141,7 @@ def build(plan_id: str, country: str | None = None, *, allergies: str = "") -> d
         "day": [step(i) for i in plan.get("day", []) if _here(i, country)],
         "doctor": plan.get("doctor", []),
         "sources": plan["sources"],
-    }
+    }, country)
 
 
 def for_result(result: dict, user) -> dict:

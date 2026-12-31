@@ -39,6 +39,7 @@ class User(Base):
     birth_year: Mapped[int | None] = mapped_column(Integer)
     profile: Mapped[dict] = mapped_column(JSON, default=dict)  # validated by schemas.HealthProfile
     training_opt_in: Mapped[bool] = mapped_column(Boolean, default=False)
+    human_until: Mapped[datetime | None] = mapped_column(UtcDateTime)  # passed the bot check until then
     created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
 
 
@@ -69,6 +70,9 @@ class Assessment(Base):
     urgency: Mapped[str | None] = mapped_column(String(20))
     headline: Mapped[str | None] = mapped_column(String(300))
     result: Mapped[dict | None] = mapped_column(JSON)
+    # {"answers": [{key, question, answer}]}: what the interview left open, filled in before the doctor's report
+    report: Mapped[dict | None] = mapped_column(JSON)
+    private: Mapped[bool] = mapped_column(Boolean, default=False)  # hidden from connected family
     training_ok: Mapped[bool] = mapped_column(Boolean, default=False)
     rating: Mapped[int | None] = mapped_column(Integer)
     rating_text: Mapped[str | None] = mapped_column(Text)
@@ -112,6 +116,83 @@ class Appointment(Base):
     seen: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
     ended_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+
+
+class Visit(Base):
+    """An appointment the person arranged themselves, by phone or on a booking site."""
+    __tablename__ = "visits"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = _owner()
+    assessment_id: Mapped[str | None] = mapped_column(ForeignKey("assessments.id", ondelete="SET NULL"))
+    doctor: Mapped[str] = mapped_column(String(160))
+    specialty: Mapped[str] = mapped_column(String(80), default="")
+    phone: Mapped[str] = mapped_column(String(40), default="")
+    address: Mapped[str] = mapped_column(String(300), default="")
+    # Local calendar date and clock time as the person means them: an appointment at 10:30 is 10:30 wherever they are.
+    date: Mapped[str] = mapped_column(String(10))
+    time: Mapped[str] = mapped_column(String(5), default="")
+    note: Mapped[str] = mapped_column(String(300), default="")
+    status: Mapped[str] = mapped_column(String(10), default="planned")  # planned | done | cancelled
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+
+
+class Reminder(Base):
+    __tablename__ = "reminders"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = _owner()
+    medicine: Mapped[str] = mapped_column(String(80))
+    note: Mapped[str] = mapped_column(String(160), default="")
+    times: Mapped[list] = mapped_column(JSON)  # ["08:00", "20:00"], local clock time
+    days: Mapped[list] = mapped_column(JSON, default=list)  # 0 Monday .. 6 Sunday; empty means every day
+    starts_on: Mapped[str] = mapped_column(String(10))
+    ends_on: Mapped[str | None] = mapped_column(String(10))
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+
+
+class Dose(Base):
+    """One dose ticked off."""
+    __tablename__ = "doses"
+    __table_args__ = (UniqueConstraint("reminder_id", "date", "time"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    reminder_id: Mapped[str] = mapped_column(ForeignKey("reminders.id", ondelete="CASCADE"), index=True)
+    date: Mapped[str] = mapped_column(String(10))
+    time: Mapped[str] = mapped_column(String(5))
+    taken_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+
+
+class LabTest(Base):
+    __tablename__ = "lab_tests"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = _owner()
+    assessment_id: Mapped[str | None] = mapped_column(ForeignKey("assessments.id", ondelete="SET NULL"))
+    test_id: Mapped[str | None] = mapped_column(String(40))  # in knowledge/tests.json; none for one typed by hand
+    name: Mapped[str] = mapped_column(String(120))
+    status: Mapped[str] = mapped_column(String(10), default="planned")  # planned | booked | done
+    date: Mapped[str | None] = mapped_column(String(10))
+    result: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+
+
+class FamilyLink(Base):
+    """Two accounts that agreed to see each other's health details. Each side decides what the other may see."""
+    __tablename__ = "family_links"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    inviter_id: Mapped[str] = _owner()
+    member_id: Mapped[str | None] = _owner(nullable=True)  # filled in when they accept
+    email: Mapped[str] = mapped_column(String(320))  # only this confirmed address can accept
+    inviter_calls_member: Mapped[str] = mapped_column(String(30), default="")
+    member_calls_inviter: Mapped[str] = mapped_column(String(30), default="")
+    inviter_shares: Mapped[dict] = mapped_column(JSON, default=dict)
+    member_shares: Mapped[dict] = mapped_column(JSON, default=dict)
+    code_hash: Mapped[str | None] = mapped_column(String(64), index=True)  # cleared once used
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+    accepted_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
 
 
 class RateLimit(Base):

@@ -3,6 +3,12 @@ export const when = (iso) => new Date(iso).toLocaleString(undefined, { day: 'num
 export const distance = (m) => (m == null ? '' : m < 950 ? `${Math.round(m / 50) * 50} m` : `${(m / 1000).toFixed(1)} km`)
 export const tel = (number) => `tel:${String(number).replace(/[^\d+]/g, '')}`
 
+/** Names typed or signed up in small letters, the way they are written on paper: "sharan soni" becomes "Sharan Soni". */
+export const properName = (name = '') => {
+  const clean = name.trim().replace(/\s+/g, ' ')
+  return clean === clean.toLowerCase() ? clean.replace(/(^|[\s'’-])(\p{L})/gu, (_, gap, letter) => gap + letter.toUpperCase()) : clean
+}
+
 export const URGENCY = {
   self_care: { label: 'Fine to manage at home', short: 'Home care' },
   routine: { label: 'Book a routine visit', short: 'Routine visit' },

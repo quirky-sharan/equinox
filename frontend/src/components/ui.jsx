@@ -9,7 +9,30 @@ const SiteMenu = lazy(loadMenu)
 const noChange = () => () => {}
 
 export const Dots = ({ label = 'Loading' }) => <span className="dots" role="status" aria-label={label}><i /><i /><i /></span>
-export const Loading = ({ full }) => <div className={`loading ${full ? 'full' : ''}`}><Dots /></div>
+
+/** The outline of a page while its content is on the way, so the screen is never empty. */
+const Outline = () => (
+  <div className="page outline" aria-hidden>
+    <i className="bone title" /><i className="bone line" />
+    <i className="bone block" />
+    <div className="tiles"><i className="bone" /><i className="bone" /><i className="bone" /></div>
+  </div>
+)
+export const Loading = ({ full }) => (full
+  ? <div role="status" aria-label="Loading"><Outline /></div>
+  : <div className="loading"><Dots /></div>)
+
+/**
+ * The whole app in outline. Also written into app.html at build time, so it is on screen before any JavaScript has
+ * arrived. theme.js marks <html data-place="app"> inside the app; elsewhere (sign-in) the side bar stays out.
+ */
+export const BootShell = () => (
+  <div className="shell boot" role="status" aria-label="Loading Pulse">
+    <aside className="side" aria-hidden><LogoMark /><div className="stack" style={{ '--gap': '.75rem' }}>{[1, 2, 3, 4, 5, 6].map((n) => <i key={n} className="bone nav" />)}</div></aside>
+    <header className="top-bar" aria-hidden><LogoMark /></header>
+    <Outline />
+  </div>
+)
 
 /**
  * Every failure offers a way out: "Try again" when the caller can safely repeat the action,
@@ -32,15 +55,14 @@ export function ErrorNote({ error, retry }) {
   )
 }
 
-export const Logo = ({ to = '/' }) => (
-  <Link className="logo" to={to} aria-label="Pulse, home">
-    <svg viewBox="0 0 32 32" aria-hidden>
-      <rect width="32" height="32" rx="10" fill="var(--ink)" />
-      <path d="M6 17.5c3.2 0 3.6-7 6.4-7s3.4 11 6.4 11 3-4 7.2-4" fill="none" stroke="var(--bg)" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-    Pulse
-  </Link>
+const Mark = () => (
+  <svg viewBox="0 0 32 32" aria-hidden>
+    <rect width="32" height="32" rx="10" fill="var(--ink)" />
+    <path d="M6 17.5c3.2 0 3.6-7 6.4-7s3.4 11 6.4 11 3-4 7.2-4" fill="none" stroke="var(--bg)" strokeWidth="3" strokeLinecap="round" />
+  </svg>
 )
+const LogoMark = () => <span className="logo"><Mark /> Pulse</span>
+export const Logo = ({ to = '/' }) => <Link className="logo" to={to} aria-label="Pulse, home"><Mark /> Pulse</Link>
 
 /** Follows <html data-theme>, which theme.js sets before the first paint. */
 const watchTheme = (change) => {

@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     # Optional backups for when Groq's free quota runs out. Cloudflare is free and does not train on prompts.
     CLOUDFLARE_ACCOUNT_ID: str = ""
     CLOUDFLARE_API_TOKEN: str = ""
+    # Vercel AI Gateway: $5 of free credit a month. Used only with providers that do not train on prompts.
+    AI_GATEWAY_API_KEY: str = ""
     # OpenRouter's free models, as a last backup. Only ":free" models and the "openrouter/free" router are used.
     OPENROUTER_API_KEY: str = ""
     OPENROUTER_MODELS: str = "openrouter/free"
@@ -50,11 +52,20 @@ class Settings(BaseSettings):
     AI_CALL_CLINICS: str = "[]"  # JSON list of Clinic
     AI_CALL_USERS: str = ""      # comma-separated emails allowed to place AI calls
 
-    # Free-tier protection
-    ASSESSMENTS_PER_USER_PER_DAY: int = 5
-    # About what the free AI quotas carry. Every answer and the summary are one model request each (about 9 per check,
-    # up to 16). Free daily requests in December 2026: Groq ~300 (100 per model), Cloudflare ~150, OpenRouter ~50.
-    ASSESSMENTS_PER_DAY: int = 45
+    # One shared login for showing Pulse to people (see demo.py). example.com can't belong to anyone. Empty: no demo.
+    DEMO_EMAIL: str = "pulse.demo@example.com"
+
+    # Cloudflare Turnstile: proves a person, not a bot, is using the AI. Off until both keys are set.
+    TURNSTILE_SITE_KEY: str = ""
+    TURNSTILE_SECRET_KEY: str = ""
+
+    # Free-tier protection. Limits are per person, so nobody can use up the day for everyone else.
+    ASSESSMENTS_PER_USER_PER_DAY: int = 3
+    # Once this many checks have started in a day the free AI is getting low: everyone still gets their first check,
+    # but second and third ones wait until tomorrow.
+    ASSESSMENTS_BUSY_AFTER: int = 80
+    NEW_ACCOUNTS_PER_NETWORK_PER_DAY: int = 40  # generous: a college or phone network can share one address
+    REQUESTS_PER_MINUTE: int = 600  # per network address and server instance; a whole college can share one address
     AI_CALLS_PER_USER_PER_DAY: int = 3
 
     @field_validator("DATABASE_URL")

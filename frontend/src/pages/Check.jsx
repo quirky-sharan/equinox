@@ -3,9 +3,9 @@ import * as m from 'framer-motion/m'
 import { ArrowUp, Mic, Square, Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { CrisisCall, EmergencyCall } from '../components/HelpLines'
+import { Crisis, Emergency } from '../components/GetHelp'
 import { Item, Stagger } from '../components/motion'
-import { Dialog, Dots, ErrorNote, Loading, usePageTitle } from '../components/ui'
+import { Dots, ErrorNote, Loading, usePageTitle } from '../components/ui'
 import Doctor from '../doctor/Doctor'
 import { api } from '../lib/api'
 import { useSession } from '../lib/session'
@@ -39,37 +39,6 @@ function Begin() {
     )
   }
   return <Loading full />
-}
-
-function Crisis() {
-  const { me } = useSession()
-  return (
-    <div className="page narrow">
-      <div style={{ width: '12rem' }}><Doctor mood="concerned" /></div>
-      <h1 className="h1">I’m really glad <em>you said that.</em></h1>
-      <p className="lead">What you’re carrying sounds heavy, and you deserve a real person to talk to right now, not an AI. The people below are trained, kind, and used to hearing exactly this.</p>
-      <CrisisCall help={me.help} />
-      <div className="card stack">
-        <h2 className="h3">If you might act on it, or you’ve already hurt yourself</h2>
-        <EmergencyCall help={me.help} />
-        <p className="muted">If you can, move away from anything you could use to hurt yourself, and ask someone to stay with you.</p>
-      </div>
-      <p className="small muted">We didn’t save that message or send it to any AI.</p>
-    </div>
-  )
-}
-
-function Emergency({ flags, help, onContinue, busy, error }) {
-  return (
-    <Dialog title="Please get help now" closable={false}>
-      <p>What you described can be a sign of something serious:</p>
-      <ul className="ticks" style={{ marginTop: 0 }}>{flags.map((flag) => <li key={flag}><strong>{flag}</strong></li>)}</ul>
-      <EmergencyCall help={help} />
-      <p className="muted small">Don’t drive yourself. If you can, unlock the door and tell someone near you. <Link className="link" to="/app/care">Nearest hospitals</Link></p>
-      <ErrorNote error={error} retry={onContinue} />
-      <button className="link small" style={{ justifySelf: 'start' }} disabled={busy} onClick={onContinue}>This isn’t happening now, continue the check</button>
-    </Dialog>
-  )
 }
 
 function Conversation({ id }) {

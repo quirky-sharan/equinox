@@ -51,9 +51,19 @@ def test_rejects_forged_and_old_demo_tokens(_app):
         assert _app.get("/api/me", headers={"Authorization": f"Bearer {t}"}).status_code == 401
 
 
-def test_unverified_email_is_blocked(anyone):
-    r = anyone(email_verified=False).get("/me")
-    assert r.status_code == 403 and r.json()["detail"]["code"] == "email_unverified"
+def test_an_unconfirmed_email_locks_nobody_out_but_proves_nothing(anyone, ai):
+    p = anyone(email="caller@example.com", email_verified=False)  # on the AI calls list, but is it really them?
+    assert p.onboard().status_code == 200
+    me = p.get("/me").json()
+    assert me["email_confirmed"] is False and me["can_use_ai_calls"] is False
+    assert p.post("/assessments").status_code == 201
+    assert p.get("/appointments/clinics").status_code == 403
+    for path, body in (("/family/invites", {"email": "b@example.com", "relation": "Mother"}), ("/family/invites/look", {"code": "ABCDEFGH"}),
+                       ("/family/invites/accept", {"code": "ABCDEFGH", "relation": "Son"})):
+        r = p.post(path, json=body)
+        assert r.status_code == 403 and r.json()["detail"]["code"] == "email_unverified", path
+    confirmed = anyone(email="caller@example.com").get("/me").json()  # the same account, a newer token
+    assert confirmed["email_confirmed"] and confirmed["can_use_ai_calls"]
 
 
 # --- consent ---------------------------------------------------------------------------------------------

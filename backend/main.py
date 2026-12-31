@@ -10,7 +10,8 @@ from .config import settings
 from .countries import help_lines
 from .db import migrate
 from .legal import training_default
-from .routes import advice, appointments, assessments, care, me, plans, trends
+from .routes import advice, appointments, assessments, care, family, labs, me, plans, reminders, trends, visits
+from .security import too_fast
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)  # its request lines would include API keys in URLs
@@ -32,12 +33,14 @@ app = FastAPI(
     docs_url=None if settings.is_production else "/api/docs",
     openapi_url=None if settings.is_production else "/api/openapi.json", redoc_url=None,
 )
-for module in (me, assessments, appointments, care, trends, plans, advice):
+for module in (me, assessments, appointments, care, trends, plans, advice, reminders, labs, visits, family):
     app.include_router(module.router, prefix="/api")
 
 
 @app.middleware("http")
 async def guard(request: Request, call_next):
+    if request.url.path not in ("/api/health", "/api/appointments/webhook") and too_fast(request):
+        return JSONResponse({"detail": "Too many requests. Please wait a minute and try again."}, 429, {"Retry-After": "60"})
     limit = MAX_WEBHOOK_BODY if request.url.path == "/api/appointments/webhook" else MAX_BODY
     if "transfer-encoding" in request.headers:  # a body of unstated size would slip past the check below
         return JSONResponse({"detail": "Please send the request with its length."}, 411)

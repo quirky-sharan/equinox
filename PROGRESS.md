@@ -1,6 +1,6 @@
 # Progress
 
-Updated 25 December 2026. **Online on Vercel.** New versions go live when they reach the `main` branch.
+Updated 31 December 2026. **Online on Vercel.** New versions go live when they reach the `main` branch.
 
 | Part | Status |
 | --- | --- |
@@ -11,14 +11,24 @@ Updated 25 December 2026. **Online on Vercel.** New versions go live when they r
 | New design with 3D doctor, light and dark, phone and computer | Done. Needs a look on a real phone |
 | Going online | Done: website, API and database |
 | Cookie notice and policy, footer, profile reminder, backup AI models | Done. Cloudflare backup starts when its key is added |
-| Longer, unforced chat; try-again buttons; voice fix; calmer, more accurate results | Done 25 December. Not yet online |
+| Longer, unforced chat; try-again buttons; voice fix; calmer, more accurate results | Done 25 December. Online |
 | Backup AI: 5 Cloudflare models and OpenRouter free models | Done. Keys must be added in Vercel |
 | Medical knowledge: 31 question guides, 34 WHO fact sheets, test bench of 53 patient stories | Done |
-| Diet and lifestyle: 31 conditions with foods to avoid (by level of harm) and to eat, named for 8 world regions, myths, daily routine, exercise, sleep and precautions, from WHO, NHS, NIH and ICMR-NIN. Shown with results, and as its own page. AI writes one for anything else | Done 25 December. Not yet online |
-| Results in four tabs (possible causes, what to do, food and habits, doctor's notes) that slide in, stay put on refresh, and still print the doctor's page | Done 25 December. Not yet online |
-| "Can I eat this?": any food or drink, rated from avoid to good for you. Reviewed plans answer first, with no AI cost; AI answers the rest. Allergies and high-potassium foods are checked in code | Done 25 December. Not yet online |
-| Already diagnosed: add your medicines to see common side effects and what eases each, food and drink to watch, when to call a doctor, plus what to eat. Never gives doses or tells anyone to stop a medicine | Done 25 December. Not yet online |
-| Phones: a menu on public pages, a More tab in the app (diet, medicines, trends, sign out), smaller headings, roomier chat that makes way for the keyboard, "How it works" readable, bottom sheets instead of pop-ups; GSAP scroll animations and Framer Motion page and list transitions | Done 25 December. Not yet online. Checked in a phone-sized browser, not yet on a real phone |
+| Diet and lifestyle: 31 conditions with foods to avoid (by level of harm) and to eat, named for 8 world regions, myths, daily routine, exercise, sleep and precautions, from WHO, NHS, NIH and ICMR-NIN. Shown with results, and as its own page. AI writes one for anything else | Done 25 December. Online |
+| Results in four tabs (possible causes, what to do, food and habits, doctor's notes) that slide in, stay put on refresh, and still print the doctor's page | Done 25 December. Online |
+| "Can I eat this?": any food or drink, rated from avoid to good for you. Reviewed plans answer first, with no AI cost; AI answers the rest. Allergies and high-potassium foods are checked in code | Done 25 December. Online |
+| Already diagnosed: add your medicines to see common side effects and what eases each, food and drink to watch, when to call a doctor, plus what to eat. Never gives doses or tells anyone to stop a medicine | Done 25 December. Online |
+| Phones: a menu on public pages, a More tab in the app (diet, medicines, trends, sign out), smaller headings, roomier chat that makes way for the keyboard, "How it works" readable, bottom sheets instead of pop-ups; GSAP scroll animations and Framer Motion page and list transitions | Done 25 December. Online. Checked in a phone-sized browser, not yet on a real phone |
+| Limits per person (3 checks a day) instead of one cap for everyone, bot check, throwaway emails refused | Done 26 December. Online 31 December. The bot check starts when its keys are added |
+| More free AI: smarter routing over Groq, Cloudflare and OpenRouter, plus Vercel AI Gateway (optional) | Done 26 December. Online 31 December. No Vercel key yet, so that part is untested |
+| Right doctor for the problem, real ones nearby with one-tap call, booking sites, saved appointments; video consultation shows "not available in this version" | Done 26 December. Online 31 December |
+| Lab tests: suggested with a result, where to book, own list with results | Done 26 December. Online 31 December |
+| Medicine reminders with alarms in the phone's calendar | Done 26 December. Online 31 December |
+| Family: two accounts connect with a code and a confirmed email, and see what the other shares | Done 26 December. Online 31 December |
+| Doctor's report only prints once every question a doctor needs is answered | Done 26 December. Online 31 December |
+| Fixed: blank screen while loading, emergency number flashing 112, Indian food words in other countries, names in small letters, hospitals listed twice or mixed with clinics | Done 26 December. Online 31 December |
+| Sign-up no longer waits for a confirmation email that often lands in spam; only family sharing asks for it | Done 31 December. Online 31 December |
+| Demo login with sample data, wiped daily | Done 31 December. Online 31 December. The login itself is made in Firebase, see docs/YOUR-TODO.md |
 
 ## What was wrong, and what changed
 

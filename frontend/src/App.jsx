@@ -2,7 +2,8 @@ import { Analytics } from '@vercel/analytics/react'
 import { Component, Suspense, lazy, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { CookieNotice } from './components/Cookies'
-import { Loading } from './components/ui'
+import { BootShell } from './components/ui'
+import { PAGES } from './lib/pages'
 
 const Landing = lazy(() => import('./pages/Landing'))
 const Legal = lazy(() => import('./pages/Legal'))
@@ -13,26 +14,18 @@ const Private = lazy(() => import('./lib/session').then((m) => ({ default: m.Pri
 const SignIn = lazy(() => import('./pages/SignIn'))
 const Welcome = lazy(() => import('./pages/Welcome'))
 const AppShell = lazy(() => import('./components/AppShell'))
-const Home = lazy(() => import('./pages/Home'))
-const Check = lazy(() => import('./pages/Check'))
-const Result = lazy(() => import('./pages/Result'))
-const History = lazy(() => import('./pages/History'))
-const Appointments = lazy(() => import('./pages/Appointments'))
-const Care = lazy(() => import('./pages/Care'))
-const Trends = lazy(() => import('./pages/Trends'))
-const Profile = lazy(() => import('./pages/Profile'))
+const { Home, Check, Result, History, Appointments, Care, Trends, Profile, AppPlans, Medicines, Reminders, Tests, Family, Relative } =
+  Object.fromEntries(Object.entries(PAGES).map(([name, load]) => [name, lazy(load)]))
 const Plans = lazy(() => import('./pages/Plans'))
-const AppPlans = lazy(() => import('./pages/AppPlans'))
-const Medicines = lazy(() => import('./pages/Medicines'))
 
 /**
  * Visitor counts (Vercel Web Analytics: no cookies, nothing stored about the person). Only the page type is sent:
- * no query strings, and no assessment or booking ids.
+ * no query strings, and no assessment, booking or family ids.
  */
 const anonymous = (event) => {
   const url = new URL(event.url)
   url.search = ''
-  url.pathname = url.pathname.replace(/^\/app\/(check|results)\/[^/]+/, '/app/$1/[id]')
+  url.pathname = url.pathname.replace(/^\/app\/(check|results|family)\/.+/, '/app/$1/[id]')
   return { ...event, url: url.toString() }
 }
 
@@ -62,7 +55,7 @@ export default function App() {
   return (
     <Boundary>
       <ScrollToTop />
-      <Suspense fallback={<Loading full />}>
+      <Suspense fallback={<BootShell />}>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/terms" element={<Legal doc="terms" />} />
@@ -86,6 +79,11 @@ export default function App() {
                 <Route path="profile" element={<Profile />} />
                 <Route path="diet/:id?" element={<AppPlans />} />
                 <Route path="medicines" element={<Medicines />} />
+                <Route path="reminders" element={<Reminders />} />
+                <Route path="tests" element={<Tests />} />
+                <Route path="family" element={<Family />} />
+                <Route path="family/:id" element={<Relative />} />
+                <Route path="family/:id/check/:check" element={<Relative />} />
               </Route>
             </Route>
           </Route>

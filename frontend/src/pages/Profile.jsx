@@ -36,8 +36,8 @@ function Details() {
         <label className="field full"><span>Name</span><input required maxLength={100} autoComplete="name" {...field('name')} /></label>
         <label className="field"><span>Country</span><select {...field('country')}>{COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
         <label className="field"><span>Year of birth</span><input required type="number" min={1900} max={new Date().getFullYear() - 18} {...field('birth_year')} /></label>
-        <label className="field"><span>Sex</span><select {...field('sex')}><option value="">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></label>
-        <label className="field"><span>Blood group</span><select {...field('blood_group')}><option value="">Not sure</option>{BLOOD.map((b) => <option key={b}>{b}</option>)}</select></label>
+        <label className="field"><span>Sex</span><select {...field('sex')}><option value="">Choose</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option><option value="undisclosed">Prefer not to say</option></select></label>
+        <label className="field"><span>Blood group</span><select {...field('blood_group')}><option value="">Choose</option>{BLOOD.map((b) => <option key={b}>{b}</option>)}<option value="unknown">I don’t know</option></select></label>
         <label className="field"><span>Height (cm)</span><input type="number" min={50} max={260} {...field('height_cm')} /></label>
         <label className="field"><span>Weight (kg)</span><input type="number" min={20} max={400} step="0.1" {...field('weight_kg')} /></label>
         {LONG.map(([key, label, hint]) => <label key={key} className="field full"><span>{label}</span><textarea rows={2} maxLength={600} placeholder={hint} {...field(key)} style={{ minHeight: '3.4rem' }} /></label>)}
@@ -68,7 +68,7 @@ function DeleteAccount({ onClose }) {
   }
   return (
     <Dialog title="Delete your account?" onClose={onClose}>
-      <p>Your profile, checks, conversations, bookings and sign-in will be deleted for good. We can’t bring them back. Download your data first if you want a copy.</p>
+      <p>Your profile, checks, conversations, reminders, tests, appointments, family connections and sign-in will be deleted for good. We can’t bring them back. Download your data first if you want a copy.</p>
       <form className="stack" onSubmit={remove}>
         {usesPassword()
           ? <label className="field"><span>Your password, to confirm it’s you</span><input className="input" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
@@ -101,11 +101,11 @@ export default function Profile() {
         <h2 className="h2">Privacy</h2>
         <label className="switch">
           <span className="stack" style={{ '--gap': '.3rem' }}><strong>Help improve Pulse</strong><span className="small muted">Use my finished assessments, without my name, email or account number, to test and train Pulse. Turning this off also removes past ones from future use.</span></span>
-          <input type="checkbox" role="switch" checked={training.isPending ? training.variables : me.training_opt_in} disabled={training.isPending} onChange={(e) => training.mutate(e.target.checked)} />
+          <input type="checkbox" role="switch" checked={training.isPending ? training.variables : me.training_opt_in} disabled={training.isPending || me.demo} onChange={(e) => training.mutate(e.target.checked)} />
         </label>
         <ErrorNote error={training.error || download.error} retry={training.error ? () => training.mutate(training.variables) : () => download.mutate()} />
         <div className="row"><button className="btn quiet" disabled={download.isPending} onClick={() => download.mutate()}><Download size={18} aria-hidden /> Download my data</button>
-          <button className="btn quiet" onClick={() => setDeleting(true)}>Delete my account</button></div>
+          {!me.demo && <button className="btn quiet" onClick={() => setDeleting(true)}>Delete my account</button>}</div>
         <p className="small row" style={{ '--gap': '.2rem 1.2rem' }}><Link className="link" to="/privacy">Privacy policy</Link><Link className="link" to="/terms">Terms</Link><Link className="link" to="/cookies">Cookies</Link><Link className="link" to="/disclaimer">Medical disclaimer</Link><Link className="link" to="/app/trends">Trends</Link></p>
       </section>
       {deleting && <DeleteAccount onClose={() => setDeleting(false)} />}

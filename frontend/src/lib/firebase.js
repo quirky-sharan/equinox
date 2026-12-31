@@ -34,12 +34,16 @@ export async function idToken() {
 export const withGoogle = () => signInWithPopup(auth, google, browserPopupRedirectResolver)
 export const signIn = (email, password) => signInWithEmailAndPassword(auth, email, password)
 export const leave = () => signOut(auth)
-export const sendVerification = () => sendEmailVerification(auth.currentUser, { url: `${location.origin}/sign-in` })
+export const sendVerification = () => sendEmailVerification(auth.currentUser, { url: `${location.origin}/app/family` })
+
+let typed = ''
+/** The name from the sign-up form: the welcome page opens before Firebase has saved it. */
+export const nameTyped = () => typed
 
 export async function signUp(name, email, password) {
+  typed = name
   const { user } = await createUserWithEmailAndPassword(auth, email, password)
-  await updateProfile(user, { displayName: name })
-  await sendVerification()
+  await updateProfile(user, { displayName: name }).catch(() => {}) // the account exists either way
 }
 
 export async function resetPassword(email) {

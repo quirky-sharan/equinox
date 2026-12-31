@@ -3,9 +3,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { StrictMode } from 'react'
 import { prerenderToNodeStream } from 'react-dom/static'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
-import { HOME_TITLE } from './components/ui'
+import { BootShell, HOME_TITLE } from './components/ui'
 import { COOKIES, DISCLAIMER, PRIVACY, TERMS } from './legal/content'
 
 const HOME = 'Describe how you feel in your own words and language. Pulse, a free AI symptom checker, asks careful questions, explains what it could be with medical sources, and prepares a clear page for your doctor.'
@@ -18,6 +19,9 @@ export const PAGES = [
     .map(([path, doc]) => ({ path, file: `${path.slice(1)}.html`, title: `${doc.title} · Pulse`, description: doc.lead })),
   { path: '/404', file: '404.html', title: 'Page not found · Pulse', description: HOME, hidden: true },
 ]
+
+/** What signed-in pages show until the app itself has loaded. */
+export const boot = () => renderToStaticMarkup(<BootShell />)
 
 export async function render(path) {
   const { prelude } = await prerenderToNodeStream(

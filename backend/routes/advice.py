@@ -9,7 +9,7 @@ from ..ai import foodcheck, medicines, plans
 from ..ai.llm import ModelsUnavailable
 from ..db import get_db
 from ..models import User
-from ..security import consented_user, rate_limit
+from ..security import fair_limit, human_user
 
 router = APIRouter(tags=["advice"])
 _BUSY = "Pulse is very busy or has reached today's free AI limit. Please try again later."
@@ -30,7 +30,7 @@ class MedicineList(BaseModel):
 
 
 @router.post("/foods/check")
-def check_food(body: FoodQuestion, user: User = Depends(consented_user), db: Session = Depends(get_db)):
+def check_food(body: FoodQuestion, user: User = Depends(human_user), db: Session = Depends(get_db)):
     """The reviewed plan answers when it can; otherwise a model, within a small daily allowance."""
     profile = user.profile or {}
     allergies = profile.get("allergies", "")
@@ -44,9 +44,9 @@ def check_food(body: FoodQuestion, user: User = Depends(consented_user), db: Ses
     if plan_id:
         found = foodcheck.from_library(body.food, plan_id)
         if found:
-            return safe(found)
-    rate_limit(db, f"food:{user.id}", 12, 86400, "You've reached today's limit for food questions. Please try again tomorrow.")
-    rate_limit(db, "food:all", 80, 86400, _BUSY)
+            return safe(plans.localise(found, user.country))
+    fair_limit(db, "food", user, per_person=12, busy_after=120,
+               message="You've reached today's limit for food questions. Please try again tomorrow.")
     db.commit()  # releases the database connection while the model thinks
     condition = body.condition or (plans._get(plan_id) or {}).get("title", "")
     try:
@@ -59,9 +59,9 @@ def check_food(body: FoodQuestion, user: User = Depends(consented_user), db: Ses
 
 
 @router.post("/medicines/guide")
-def medicine_guide(body: MedicineList, user: User = Depends(consented_user), db: Session = Depends(get_db)):
-    rate_limit(db, f"meds:{user.id}", 4, 86400, "You've reached today's limit for medicine guides. Please try again tomorrow.")
-    rate_limit(db, "meds:all", 40, 86400, _BUSY)
+def medicine_guide(body: MedicineList, user: User = Depends(human_user), db: Session = Depends(get_db)):
+    fair_limit(db, "meds", user, per_person=4, busy_after=50,
+               message="You've reached today's limit for medicine guides. Please try again tomorrow.")
     db.commit()
     try:
         return medicines.guide(list(dict.fromkeys(body.medicines)), body.condition, user)

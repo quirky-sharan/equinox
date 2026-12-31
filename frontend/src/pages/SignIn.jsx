@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { ErrorNote, Logo, usePageTitle } from '../components/ui'
 import Doctor from '../doctor/Doctor'
-import { explain, refreshVerification, resetPassword, sendVerification, signIn, signUp, withGoogle } from '../lib/firebase'
+import { explain, resetPassword, signIn, signUp, withGoogle } from '../lib/firebase'
 import { useSession } from '../lib/session'
 import { safeNext } from '../lib/store'
 
@@ -21,34 +21,6 @@ const GoogleMark = () => (
   </svg>
 )
 
-function Verify() {
-  const { login, signOut } = useSession()
-  const [note, setNote] = useState('')
-  const [error, setError] = useState('')
-  const attempt = async (work, done) => {
-    setError('')
-    setNote('')
-    try { setNote((await work()) === false ? '' : done) } catch (e) { setError(explain(e)) }
-  }
-  return (
-    <>
-      <h1 className="h1">Check your <em>inbox</em></h1>
-      <p className="lead">We sent a link to <strong>{login.email}</strong>. Open it, then come back here.</p>
-      <p className="muted small">Nothing there? Look in spam or promotions.</p>
-      <ErrorNote error={error} />
-      {note && <p className="note" role="status">{note}</p>}
-      <button className="btn block" onClick={() => attempt(async () => {
-        if (await refreshVerification()) return false // the session updates and moves on by itself
-        throw Object.assign(new Error(), { code: 'pending' })
-      }).then(() => setError((e) => (e ? "Your email isn't confirmed yet. Open the link we sent, then try again." : e)))}>I’ve confirmed it</button>
-      <div className="row between small">
-        <button className="link" onClick={() => attempt(sendVerification, 'Sent again. It can take a minute.')}>Send it again</button>
-        <button className="link" onClick={signOut}>Use another email</button>
-      </div>
-    </>
-  )
-}
-
 export default function SignIn() {
   const { login } = useSession()
   const [params] = useSearchParams()
@@ -57,9 +29,9 @@ export default function SignIn() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
-  usePageTitle(login ? 'Confirm your email' : COPY[mode].page)
+  usePageTitle(COPY[mode].page)
 
-  if (login?.verified) return <Navigate to={safeNext(params)} replace />
+  if (login) return <Navigate to={safeNext(params)} replace />
 
   const attempt = async (work) => {
     setBusy(true)
@@ -83,34 +55,31 @@ export default function SignIn() {
     <div className="auth">
       <main className="auth-form">
         <Logo />
-        {login ? <Verify /> : (
+        <h1 className="h1">{COPY[mode].title}</h1>
+        {mode !== 'reset' && (
           <>
-            <h1 className="h1">{COPY[mode].title}</h1>
-            {mode !== 'reset' && (
-              <>
-                <button className="btn quiet block" disabled={busy} onClick={() => attempt(withGoogle)}><GoogleMark /> Continue with Google</button>
-                <div className="or">or</div>
-              </>
-            )}
-            <form className="stack" onSubmit={submit}>
-              {mode === 'up' && <label className="field"><span>Your name</span>{input('name', { autoComplete: 'name', maxLength: 100 })}</label>}
-              <label className="field"><span>Email</span>{input('email', { type: 'email', autoComplete: 'email' })}</label>
-              {mode !== 'reset' && (
-                <label className="field"><span>Password</span>
-                  {input('password', { type: 'password', autoComplete: mode === 'up' ? 'new-password' : 'current-password', minLength: mode === 'up' ? 10 : undefined })}
-                  {mode === 'up' && <small>At least 10 characters. A few random words work well.</small>}
-                </label>
-              )}
-              <ErrorNote error={error} />
-              {sent && <p className="note" role="status">If that address has an account, a reset link is on its way.</p>}
-              <button className="btn block" disabled={busy}>{busy ? 'One moment…' : COPY[mode].button}</button>
-            </form>
-            <div className="row between small">
-              {mode === 'in' && <><button className="link" onClick={() => switchTo('up')}>Create an account</button><button className="link" onClick={() => switchTo('reset')}>Forgot password?</button></>}
-              {mode !== 'in' && <button className="link" onClick={() => switchTo('in')}>I already have an account</button>}
-            </div>
+            <button className="btn quiet block" disabled={busy} onClick={() => attempt(withGoogle)}><GoogleMark /> Continue with Google</button>
+            <div className="or">or</div>
           </>
         )}
+        <form className="stack" onSubmit={submit}>
+          {mode === 'up' && <label className="field"><span>Your name</span>{input('name', { autoComplete: 'name', maxLength: 100 })}</label>}
+          <label className="field"><span>Email</span>{input('email', { type: 'email', autoComplete: 'email' })}
+            {mode === 'up' && <small>Use one you can open. You’ll need it if you forget your password.</small>}</label>
+          {mode !== 'reset' && (
+            <label className="field"><span>Password</span>
+              {input('password', { type: 'password', autoComplete: mode === 'up' ? 'new-password' : 'current-password', minLength: mode === 'up' ? 10 : undefined })}
+              {mode === 'up' && <small>At least 10 characters. A few random words work well.</small>}
+            </label>
+          )}
+          <ErrorNote error={error} />
+          {sent && <p className="note" role="status">If that address has an account, a reset link is on its way. If you don’t see it, look in spam.</p>}
+          <button className="btn block" disabled={busy}>{busy ? 'One moment…' : COPY[mode].button}</button>
+        </form>
+        <div className="row between small">
+          {mode === 'in' && <><button className="link" onClick={() => switchTo('up')}>Create an account</button><button className="link" onClick={() => switchTo('reset')}>Forgot password?</button></>}
+          {mode !== 'in' && <button className="link" onClick={() => switchTo('in')}>I already have an account</button>}
+        </div>
         <p className="small muted">Feeling seriously unwell? <Link className="link" to="/help">Get urgent help</Link> instead.</p>
       </main>
       <aside className="auth-side"><p className="h2">I’ll remember <em>so you don’t have to repeat it.</em></p><Doctor mood={busy ? 'thinking' : 'greet'} /></aside>

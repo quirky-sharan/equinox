@@ -75,7 +75,7 @@ Then open a pull request on GitHub and merge it into `main`.
 ## 8. Check it works
 
 1. `https://YOUR-ADDRESS/api/health` shows `{"status":"ok"}`. If not, open Vercel → your project → **Logs**.
-2. Create an account with email, confirm it, and complete a check.
+2. Create an account with email and complete a check. No confirmation is needed.
 3. Sign in with Google in a private window.
 4. Try the care finder on your phone.
 5. Delete a test account from the profile page.
@@ -104,6 +104,10 @@ If all three Groq models are busy, Pulse moves on to five Cloudflare models, the
 4. On the same page, **copy** the **Account ID**.
 5. In Vercel → **Settings → Environment Variables**, add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, then **Redeploy**.
 6. For OpenRouter: create a free account at https://openrouter.ai, open **Keys**, create a key, and add it in Vercel as `OPENROUTER_API_KEY`. No credit is needed: Pulse only uses free models.
+
+## 11. The bot check (recommended) and more free AI (optional)
+
+Step by step in [YOUR-TODO.md](YOUR-TODO.md). The names are `AI_GATEWAY_API_KEY`, `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
 
 ## If something goes wrong
 
